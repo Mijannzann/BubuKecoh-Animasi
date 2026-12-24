@@ -360,14 +360,25 @@
         <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
             <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition">✕</button>
             <h3 id="modal-title" class="text-xl font-bold text-zinc-900">Log Masuk Ahli</h3>
-            <p class="text-sm text-zinc-600">Masukkan e-mel anda untuk log masuk sebelum membeli atau membuka akses.</p>
+            <p class="text-sm text-zinc-600">Gunakan e-mel (Gmail) dan kata laluan anda. Tiada pengesahan e-mel diperlukan.</p>
+
+            <!-- Tab Log Masuk / Daftar Akaun -->
+            <div class="grid grid-cols-2 gap-1 p-1 bg-zinc-100 rounded-xl border border-zinc-200">
+                <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer">
+                    Log Masuk
+                </button>
+                <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer">
+                    Daftar Akaun Baru
+                </button>
+            </div>
 
             <div id="auth-msg" class="hidden text-sm p-3 rounded-lg border"></div>
 
-            <form id="auth-form" class="space-y-4">
-                <input type="email" id="auth-email" required="" placeholder="nama@emel.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
-                <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer">
-                    Teruskan
+            <form id="auth-form" class="space-y-3">
+                <input type="email" id="auth-email" required="" placeholder="nama@gmail.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <input type="password" id="auth-password" required="" minlength="6" placeholder="Kata laluan (min. 6 aksara)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <button type="submit" id="auth-submit-btn" class="w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer">
+                    Log Masuk
                 </button>
             </form>
         </div>
@@ -379,8 +390,8 @@
         // ============================================================
         const WHATSAPP_NUMBER = '60139129062';          // Nombor WhatsApp anda (format 60..., tanpa + atau -)
         const ADMIN_EMAIL = 'mijannzann@gmail.com'; // E-mel Admin khas anda (HANYA e-mel ini nampak Admin Mode)
-        const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
+        const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
         // ============================================================
 
         const PACKS = [
@@ -446,10 +457,30 @@
 
         let currentUser = null;
         let hasPaid = false;
+        let authMode = 'login';
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            if (mode === 'login') {
+                modalTitle.textContent = 'Log Masuk Ahli';
+                submitBtn.textContent = 'Log Masuk';
+                tabLogin.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
+                tabSignup.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
+            } else {
+                modalTitle.textContent = 'Daftar Akaun Baru';
+                submitBtn.textContent = 'Daftar Sekarang';
+                tabSignup.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
+                tabLogin.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
+            }
+            authMsg.classList.add('hidden');
+        }
 
         function openModal(mode) {
-            modalTitle.textContent = mode === 'login' ? 'Log Masuk Ahli' : 'Log Masuk Sebelum Membeli';
-            authMsg.classList.add('hidden');
+            switchAuthTab(mode === 'register' ? 'signup' : 'login');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -601,45 +632,56 @@
             const video = card.querySelector('video');
             const badge = card.querySelector('.sound-badge');
             if (!video) return;
-            if (video.muted) {
-                document.querySelectorAll('#contoh video').forEach(v => {
-                    v.muted = true;
-                    const b = v.parentElement.querySelector('.sound-badge');
-                    if (b) b.textContent = '🔇 Tekan untuk bunyi';
-                });
-                video.muted = false;
-                if (badge) badge.textContent = '🔊 Bunyi Aktif';
-            } else {
-                video.muted = true;
-                if (badge) badge.textContent = '🔇 Tekan untuk bunyi';
+
+            video.muted = !video.muted;
+            if (badge) {
+                badge.textContent = video.muted ? '🔇 Tekan untuk bunyi' : '🔊 Bunyi aktif';
+            }
+            if (!video.muted) {
+                video.play().catch(() => {});
             }
         }
 
-        // Pengendali Borang Log Masuk
+        // Pengendali Borang Log Masuk / Daftar (E-mel + Kata Laluan)
         document.getElementById('auth-form').addEventListener('submit', async function (e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value.trim().toLowerCase();
-            if (!email) return;
+            const password = document.getElementById('auth-password').value;
+            if (!email || !password) return;
 
             authMsg.classList.remove('hidden');
 
             if (!supabaseClient) {
                 currentUser = { email };
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = 'Log masuk demo berjaya! Mengalih ke papan pemuka...';
+                authMsg.textContent = authMode === 'signup' ? 'Daftar demo berjaya!' : 'Log masuk demo berjaya!';
                 setTimeout(async () => {
                     closeModal();
                     await checkAccessStatus();
                     memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                }, 500);
+                }, 400);
                 return;
             }
 
             try {
-                const { error } = await supabaseClient.auth.signInWithOtp({ email });
-                if (error) throw error;
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = 'Pautan log masuk telah dihantar ke e-mel anda! Sila buka e-mel untuk masuk.';
+                let result;
+                if (authMode === 'signup') {
+                    result = await supabaseClient.auth.signUp({ email, password });
+                } else {
+                    result = await supabaseClient.auth.signInWithPassword({ email, password });
+                }
+                if (result.error) throw result.error;
+
+                if (result.data && result.data.user) {
+                    currentUser = result.data.user;
+                    closeModal();
+                    await checkAccessStatus();
+                    memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
+                    authMsg.textContent = 'Akaun berjaya didaftarkan! Sila Log Masuk sekarang.';
+                    switchAuthTab('login');
+                }
             } catch (err) {
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
                 authMsg.textContent = 'Ralat: ' + err.message;
