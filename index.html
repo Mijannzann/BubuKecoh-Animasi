@@ -1,49 +1,72 @@
-<!DOCTYPE html>
-<html lang="ms" class="dark scroll-smooth">
-<head>
+<!doctype html>
+<html lang="ms" class="scroll-smooth"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akademi Kreatif — Bina Video Sinematik Dengan AI</title>
+    <title>Bubu Kecoh — Bina Video Sinematik Dengan AI</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #09090b; /* Zinc-950 */
-            color: #f4f4f5;
+            background-color: #f4f4f5; /* Kelabu cerah */
+            color: #18181b;
         }
         .glow-bg {
-            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15), transparent 60%);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.28), transparent 60%),
+                radial-gradient(#d4d4d8 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px;
+        }
+        /* Gaya moden & smooth ala-ala blok studio */
+        .bento-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -15px rgba(24, 24, 27, 0.14), 0 0 0 1px rgba(250, 204, 21, 0.55);
+        }
+        .btn-press {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.97);
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 overflow-x-hidden">
+<body class="antialiased selection:bg-yellow-400 selection:text-zinc-900 overflow-x-hidden">
 
     <!-- Navbar Sticky -->
-    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/80 backdrop-blur-xl transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-zinc-950 font-black">A</div>
-                <span>Akademi<span class="text-emerald-400">AI</span></span>
+            <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-zinc-900 group">
+                <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black overflow-hidden ring-2 ring-zinc-900/10 group-hover:ring-yellow-400 transition-all duration-300"><img decoding="async" src="http://interactivelink.my/wp-content/uploads/userfilehosting/4491/892400CC-0919-456A-94D9-965E66AE8D81.PNG" style="max-width:100%;height:auto;" alt="892400CC-0919-456A-94D9-965E66AE8D81.PNG" class="wrapped"><br></div>
+                <span>Bubu<span class="text-yellow-500">Kecoh</span></span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-                <a href="#contoh" class="hover:text-white transition">Contoh Video</a>
-                <a href="#cara" class="hover:text-white transition">Cara Kerja</a>
-                <a href="#kurikulum" class="hover:text-white transition">Kurikulum</a>
-                <a href="#harga" class="hover:text-white transition">Harga</a>
-                <a href="#faq" class="hover:text-white transition">FAQ</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
+                <a href="#contoh" class="hover:text-zinc-950 transition-colors duration-200">Contoh Video</a>
+                <a href="#cara" class="hover:text-zinc-950 transition-colors duration-200">Cara Kerja</a>
+                <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Kurikulum</a>
+                <a href="#harga" class="hover:text-zinc-950 transition-colors duration-200">Harga</a>
+                <a href="#faq" class="hover:text-zinc-950 transition-colors duration-200">FAQ</a>
             </nav>
 
             <div class="flex items-center gap-3">
-                <button id="nav-auth-btn" onclick="openModal('login')" class="text-sm font-medium text-zinc-300 hover:text-white px-3 py-2 transition">
+                <button id="nav-auth-btn" onclick="openModal('login')" class="btn-press text-sm font-medium text-zinc-700 hover:text-zinc-950 px-3 py-2 rounded-xl hover:bg-zinc-100 transition">
                     Log Masuk
                 </button>
-                <button onclick="handleBuyClick()" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+                <button onclick="handleBuyClick()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-yellow-400/25 border-b-2 border-yellow-600/30">
                     Dapatkan Akses
                 </button>
             </div>
@@ -53,57 +76,57 @@
     <!-- Hero Section -->
     <section class="relative glow-bg pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-emerald-400">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>340M+ Tontonan &bull; 750K+ Pengikut dalam 3 minggu</span>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse ring-4 ring-yellow-400/25"></span>
+                <span>340M+ Tontonan • 750K+ Pengikut dalam 3 minggu</span>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.1] text-white">
-                Hasilkan video kreatif dengan AI yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">menjana pendapatan.</span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] text-zinc-900">
+                Hasilkan video kreatif dengan AI yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-400">menjana pendapatan.</span>
             </h1>
 
-            <p class="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto">
+            <p class="text-lg sm:text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed">
                 Tiada kemahiran animasi diperlukan. Tiada kemahiran menyunting diperlukan. Ikuti panduan langkah demi langkah kami dari idea hingga menjadi video viral.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                <a href="#harga" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-base px-8 py-4 rounded-xl transition shadow-xl shadow-emerald-500/20">
-                    Dapatkan Akses Penuh &rarr;
+                <a href="#harga" class="btn-press w-full sm:w-auto bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-yellow-400/25 border-b-2 border-yellow-600/30">
+                    Dapatkan Akses Penuh →
                 </a>
-                <a href="#contoh" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 font-semibold text-base px-8 py-4 rounded-xl transition">
+                <a href="#contoh" class="btn-press w-full sm:w-auto bg-white/90 hover:bg-zinc-50 text-zinc-900 border border-zinc-300/90 font-semibold text-base px-8 py-4 rounded-2xl shadow-sm">
                     Lihat Contoh Video
                 </a>
             </div>
 
             <p class="text-xs text-zinc-500 pt-2">
-                20 Pek Animasi Lengkap + Video Tutorial &bull; Bayaran Sekali Sahaja
+                20 Pek Animasi Lengkap + Video Tutorial • Bayaran Sekali Sahaja
             </p>
         </div>
     </section>
 
     <!-- Bahagian Starter Kit -->
-    <section class="py-16 px-4 sm:px-6 border-t border-zinc-900">
+    <section class="py-16 px-4 sm:px-6 border-t border-zinc-200/80 bg-white">
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div class="space-y-4">
-                <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Termasuk &bull; Starter Kit</p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Setup kami. Video anda.</h2>
-                <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Termasuk • Starter Kit</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Setup kami. Video anda.</h2>
+                <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
                     Setup tepat yang kami gunakan untuk video kami sendiri. Watak yang sama, dunia yang sama, kualiti visual yang sama.
                 </p>
-                <ul class="space-y-2 text-sm text-zinc-300">
-                    <li>✓ Watak ekspresif, rambut & pakaian terperinci</li>
-                    <li>✓ Dunia, pencahayaan & syot kamera sinematik</li>
-                    <li>✓ Animasi & kesan bunyi siap guna</li>
+                <ul class="space-y-2.5 text-sm text-zinc-700">
+                    <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-yellow-400/25 text-yellow-700 flex items-center justify-center text-xs font-bold">✓</span> Watak ekspresif, rambut &amp; pakaian terperinci</li>
+                    <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-yellow-400/25 text-yellow-700 flex items-center justify-center text-xs font-bold">✓</span> Dunia, pencahayaan &amp; syot kamera sinematik</li>
+                    <li class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-yellow-400/25 text-yellow-700 flex items-center justify-center text-xs font-bold">✓</span> Animasi &amp; kesan bunyi siap guna</li>
                 </ul>
             </div>
 
             <div class="grid grid-cols-2 gap-4 items-center">
-                <img src="starter-kit-street.jpg" onerror="this.src='https://placehold.co/400x700/18181b/38bdf8?text=starter-kit-street.jpg'" alt="Dua watak di jalanan" class="rounded-2xl border border-zinc-800 w-full h-auto object-cover shadow-2xl">
+                <img src="starter-kit-street.jpg" onerror="this.src='https://placehold.co/400x700/f4f4f5/eab308?text=starter-kit-street.jpg'" alt="Dua watak di jalanan" class="bento-card rounded-3xl border border-zinc-200/90 w-full h-auto object-cover shadow-lg">
                 <div class="space-y-4">
-                    <img src="starter-kit-lineup.jpg" onerror="this.src='https://placehold.co/600x340/18181b/10b981?text=starter-kit-lineup.jpg'" alt="Barisan 5 watak Starter Kit" class="rounded-2xl border border-zinc-800 w-full h-auto object-cover shadow-2xl">
-                    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-400">
-                        <p class="font-bold text-white mb-1">Watak Sedia Ada</p>
-                        <p>5 watak ekspresif lengkap dengan pakaian, pencahayaan & persekitaran dunia 3D.</p>
+                    <img src="starter-kit-lineup.jpg" onerror="this.src='https://placehold.co/600x340/f4f4f5/eab308?text=starter-kit-lineup.jpg'" alt="Barisan 5 watak Starter Kit" class="bento-card rounded-3xl border border-zinc-200/90 w-full h-auto object-cover shadow-lg">
+                    <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-2xl p-4 text-xs text-zinc-600">
+                        <p class="font-bold text-zinc-900 mb-1">Watak Sedia Ada</p>
+                        <p>5 watak ekspresif lengkap dengan pakaian, pencahayaan &amp; persekitaran dunia 3D.</p>
                     </div>
                 </div>
             </div>
@@ -111,60 +134,60 @@
     </section>
 
     <!-- Contoh Video (Showcase) -->
-    <section id="contoh" class="py-16 px-4 sm:px-6 border-t border-zinc-900">
+    <section id="contoh" class="py-16 px-4 sm:px-6 border-t border-zinc-200/80 bg-zinc-100/80">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-white">Video Seperti Ini</h2>
-                <p class="text-zinc-400 mt-2">Dihasilkan sepenuhnya menggunakan aliran kerja yang sama. Tekan video untuk bunyi.</p>
+                <h2 class="text-3xl font-bold text-zinc-900">Video Seperti Ini</h2>
+                <p class="text-zinc-600 mt-2">Dihasilkan sepenuhnya menggunakan aliran kerja yang sama. Tekan video untuk bunyi.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <!-- Kad Video 1: Bunyi Tukul Tengah Malam -->
-                <div onclick="toggleVideoSound(this)" class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-gradient-to-b from-zinc-800 via-zinc-900 to-zinc-950 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-2xl">
+                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-400 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-800">demo-1.mp4</p>
-                        <p class="text-[11px] text-zinc-500 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
+                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-1.mp4</p>
+                        <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-1.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-zinc-950/75 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-700 sound-badge">
+                    <video src="demo-1.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
-                    <div class="relative z-10 m-4 bg-zinc-950/80 backdrop-blur-sm p-3.5 rounded-xl border border-zinc-800">
-                        <p class="text-xs text-emerald-400 font-semibold">16.2M Tontonan</p>
-                        <h3 class="font-bold text-white">Bunyi Tukul Tengah Malam</h3>
+                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                        <p class="text-xs text-yellow-600 font-bold">16.2M Tontonan</p>
+                        <h3 class="font-bold text-zinc-900">Bunyi Tukul Tengah Malam</h3>
                     </div>
                 </div>
                 <!-- Kad Video 2: Bandar Dalam Bandar -->
-                <div onclick="toggleVideoSound(this)" class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-gradient-to-b from-sky-950/60 via-zinc-900 to-zinc-950 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-2xl">
+                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-full bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-400 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-800">demo-2.mp4</p>
-                        <p class="text-[11px] text-zinc-500 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
+                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-2.mp4</p>
+                        <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-2.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-zinc-950/75 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-700 sound-badge">
+                    <video src="demo-2.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
-                    <div class="relative z-10 m-4 bg-zinc-950/80 backdrop-blur-sm p-3.5 rounded-xl border border-zinc-800">
-                        <p class="text-xs text-emerald-400 font-semibold">13.9M Tontonan</p>
-                        <h3 class="font-bold text-white">Bandar Dalam Bandar</h3>
+                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                        <p class="text-xs text-yellow-600 font-bold">13.9M Tontonan</p>
+                        <h3 class="font-bold text-zinc-900">Bandar Dalam Bandar</h3>
                     </div>
                 </div>
                 <!-- Kad Video 3: Bandar Atas Awan -->
-                <div onclick="toggleVideoSound(this)" class="group relative rounded-2xl overflow-hidden border border-zinc-800 bg-gradient-to-b from-purple-950/60 via-zinc-900 to-zinc-950 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-2xl">
+                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-400 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-800">demo-3.mp4</p>
-                        <p class="text-[11px] text-zinc-500 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
+                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-3.mp4</p>
+                        <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-3.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-zinc-950/75 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-700 sound-badge">
+                    <video src="demo-3.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
-                    <div class="relative z-10 m-4 bg-zinc-950/80 backdrop-blur-sm p-3.5 rounded-xl border border-zinc-800">
-                        <p class="text-xs text-emerald-400 font-semibold">9.4M Tontonan</p>
-                        <h3 class="font-bold text-white">Bandar Atas Awan</h3>
+                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                        <p class="text-xs text-yellow-600 font-bold">9.4M Tontonan</p>
+                        <h3 class="font-bold text-zinc-900">Bandar Atas Awan</h3>
                     </div>
                 </div>
             </div>
@@ -172,133 +195,132 @@
     </section>
 
     <!-- Cara Kerja (3 Langkah) -->
-    <section id="cara" class="py-20 px-4 sm:px-6 bg-zinc-900/40 border-y border-zinc-900">
+    <section id="cara" class="py-20 px-4 sm:px-6 bg-white border-y border-zinc-200/80">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-14">
-                <p class="text-emerald-400 text-sm font-semibold uppercase tracking-wider mb-2">Cara Kerja</p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Anda mengarah. AI buat kerja.</h2>
+                <p class="text-yellow-600 text-sm font-semibold uppercase tracking-wider mb-2">Cara Kerja</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Anda mengarah. AI buat kerja.</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/20">1</div>
-                    <h3 class="text-xl font-bold text-white">Tulis idea anda</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Taip satu idea cerita yang ringkas. AI akan menukarnya menjadi <i>hook</i>, skrip penuh, dan senarai syot kamera.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-400/25 text-yellow-700 font-bold flex items-center justify-center border border-yellow-400/50">1</div>
+                    <h3 class="text-xl font-bold text-zinc-900">Tulis idea anda</h3>
+                    <p class="text-zinc-600 text-sm leading-relaxed">Taip satu idea cerita yang ringkas. AI akan menukarnya menjadi <i>hook</i>, skrip penuh, dan senarai syot kamera.</p>
                 </div>
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/20">2</div>
-                    <h3 class="text-xl font-bold text-white">AI bina video</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Watak, dunia, suara latar, dan kesan bunyi: AI menghidupkan cerita anda tepat seperti yang anda bayangkan.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-400/25 text-yellow-700 font-bold flex items-center justify-center border border-yellow-400/50">2</div>
+                    <h3 class="text-xl font-bold text-zinc-900">AI bina video</h3>
+                    <p class="text-zinc-600 text-sm leading-relaxed">Watak, dunia, suara latar, dan kesan bunyi: AI menghidupkan cerita anda tepat seperti yang anda bayangkan.</p>
                 </div>
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/20">3</div>
-                    <h3 class="text-xl font-bold text-white">Muat naik & kongsi</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">Dapatkan video menegak yang siap. Hanya muat naik ke TikTok, YouTube Shorts, dan Instagram Reels.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-400/25 text-yellow-700 font-bold flex items-center justify-center border border-yellow-400/50">3</div>
+                    <h3 class="text-xl font-bold text-zinc-900">Muat naik &amp; kongsi</h3>
+                    <p class="text-zinc-600 text-sm leading-relaxed">Dapatkan video menegak yang siap. Hanya muat naik ke TikTok, YouTube Shorts, dan Instagram Reels.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Keputusan Sebenar (3 Minggu Pertama) -->
-    <section class="py-20 px-4 sm:px-6 border-b border-zinc-900">
+    <section class="py-20 px-4 sm:px-6 border-b border-zinc-200/80 bg-zinc-100/80">
         <div class="max-w-5xl mx-auto text-center space-y-10">
             <div class="space-y-2">
-                <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Keputusan Sebenar &bull; 3 Minggu Pertama</p>
-                <h2 class="text-4xl sm:text-5xl font-black text-white">340 juta tontonan</h2>
-                <p class="text-zinc-400 text-sm max-w-xl mx-auto">Hasil daripada aliran kerja video animasi AI yang sama merentasi pelbagai platform.</p>
+                <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Keputusan Sebenar • 3 Minggu Pertama</p>
+                <h2 class="text-4xl sm:text-5xl font-black text-zinc-900">340 juta tontonan</h2>
+                <p class="text-zinc-600 text-sm max-w-xl mx-auto">Hasil daripada aliran kerja video animasi AI yang sama merentasi pelbagai platform.</p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                    <p class="text-xs text-zinc-400">TikTok</p>
-                    <p class="text-2xl sm:text-3xl font-black text-white mt-1">250M+</p>
-                    <p class="text-xs text-emerald-400">tontonan</p>
+                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
+                    <p class="text-xs text-zinc-500">TikTok</p>
+                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">250M+</p>
+                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                    <p class="text-xs text-zinc-400">Instagram</p>
-                    <p class="text-2xl sm:text-3xl font-black text-white mt-1">90M+</p>
-                    <p class="text-xs text-emerald-400">tontonan</p>
+                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
+                    <p class="text-xs text-zinc-500">Instagram</p>
+                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">90M+</p>
+                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                    <p class="text-xs text-zinc-400">YouTube Shorts</p>
-                    <p class="text-2xl sm:text-3xl font-black text-white mt-1">10M+</p>
-                    <p class="text-xs text-emerald-400">tontonan</p>
+                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
+                    <p class="text-xs text-zinc-500">YouTube Shorts</p>
+                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">10M+</p>
+                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
                 </div>
-                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-                    <p class="text-xs text-zinc-400">Semua Platform</p>
-                    <p class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">750K+</p>
-                    <p class="text-xs text-zinc-400">pengikut</p>
+                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
+                    <p class="text-xs text-zinc-500">Semua Platform</p>
+                    <p class="text-2xl sm:text-3xl font-black text-yellow-500 mt-1">750K+</p>
+                    <p class="text-xs text-zinc-500">pengikut</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Apa Yang Anda Boleh Buat -->
-    <section class="py-16 px-4 sm:px-6 bg-zinc-900/30 border-b border-zinc-900">
+    <section class="py-16 px-4 sm:px-6 bg-white border-b border-zinc-200/80">
         <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-white text-center mb-10">Apa yang anda akan kuasai</h2>
+            <h2 class="text-3xl font-bold text-zinc-900 text-center mb-10">Apa yang anda akan kuasai</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white">Tukar idea jadi video siap</h3>
-                    <p class="text-zinc-400">Dari satu ayat ringkas menjadi video cerita animasi penuh, dari mula hingga akhir.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
+                    <h3 class="font-bold text-zinc-900">Tukar idea jadi video siap</h3>
+                    <p class="text-zinc-600">Dari satu ayat ringkas menjadi video cerita animasi penuh, dari mula hingga akhir.</p>
                 </div>
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white">Tulis hook yang memukau</h3>
-                    <p class="text-zinc-400">Pembukaan yang buat penonton berhenti scroll dan tonton sampai habis.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
+                    <h3 class="font-bold text-zinc-900">Tulis hook yang memukau</h3>
+                    <p class="text-zinc-600">Pembukaan yang buat penonton berhenti scroll dan tonton sampai habis.</p>
                 </div>
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 space-y-2">
-                    <h3 class="font-bold text-white">Bina siri watak konsisten</h3>
-                    <p class="text-zinc-400">Gaya visual yang sama untuk setiap episod supaya penonton tunggu sambungannya.</p>
+                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
+                    <h3 class="font-bold text-zinc-900">Bina siri watak konsisten</h3>
+                    <p class="text-zinc-600">Gaya visual yang sama untuk setiap episod supaya penonton tunggu sambungannya.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Kurikulum / Harga -->
-    <section id="kurikulum" class="py-20 px-4 sm:px-6">
-        <div id="harga" class="max-w-xl mx-auto text-center space-y-6 bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
-            <h2 class="text-3xl font-bold text-white">Akses Penuh 20 Pek Animasi</h2>
-            <p class="text-zinc-400 text-sm">Termasuk video panduan cara muat turun & guna skill.</p>
-            <div class="text-5xl font-black text-white">RM149 <span class="text-base font-medium text-zinc-400">/ sekali bayar</span></div>
-            <button onclick="handleBuyClick()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-4 rounded-xl transition cursor-pointer">
-                Beli & Muat Turun Fail ZIP
-            </button>
+    <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
+        <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border border-zinc-200/90 rounded-3xl p-8 shadow-lg">
+            <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
+            <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill.</p>
+            <div class="text-5xl font-black text-zinc-900">RM35&nbsp;<span class="text-base font-medium text-zinc-500">/ sekali bayar</span></div>
+            <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
+                Beli &amp; Muat Turun Fail Skill</button>
         </div>
     </section>
 
     <!-- Bahagian Papan Pemuka Ahli (Muncul selepas Log Masuk) -->
-    <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-800 bg-zinc-900/70">
-        <div class="max-w-4xl mx-auto bg-zinc-950 border border-emerald-500/40 rounded-3xl p-6 sm:p-8 text-center space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
+    <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-100">
+        <div class="max-w-4xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-800 text-xs font-semibold">
                 <span id="member-email-display">ahli@emel.com</span>
             </div>
-            <h2 class="text-2xl font-bold text-white">Papan Pemuka Ahli</h2>
+            <h2 class="text-2xl font-bold text-zinc-900">Papan Pemuka Ahli</h2>
 
             <!-- Status: Belum Bayar -->
             <div id="status-unpaid" class="space-y-4">
-                <p class="text-zinc-400 text-sm">Akaun anda sudah log masuk, tetapi anda belum melengkapkan pembayaran untuk membuka kunci fail dan video tutorial.</p>
-                <button onclick="processPayment()" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition cursor-pointer">
+                <p class="text-zinc-600 text-sm">Akaun anda sudah log masuk, tetapi anda belum melengkapkan pembayaran untuk membuka kunci fail dan video tutorial.</p>
+                <button onclick="processPayment()" class="bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition cursor-pointer">
                     Lengkapkan Pembayaran (RM149)
                 </button>
             </div>
 
             <!-- Status: Sudah Bayar -->
             <div id="status-paid" class="hidden space-y-8 text-left">
-                <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm text-center">
+                <div class="p-4 rounded-xl bg-yellow-400/15 border border-yellow-400/50 text-zinc-900 text-sm text-center font-medium">
                     ✓ Pembayaran disahkan! Anda kini mempunyai akses penuh. Tonton video panduan di bawah dan pilih fail untuk dimuat turun melalui Google Drive.
                 </div>
 
                 <!-- Video Cara Download & Guna Skill -->
                 <div class="space-y-3">
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span>🎬</span> Video Panduan: Cara Download & Guna Skill
+                    <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
+                        <span>🎬</span> Video Panduan: Cara Download &amp; Guna Skill
                     </h3>
-                    <div class="relative w-full rounded-2xl overflow-hidden border border-emerald-500/40 bg-zinc-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="relative w-full rounded-2xl overflow-hidden border border-yellow-400 bg-zinc-50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                         <div class="space-y-2 text-center sm:text-left">
-                            <span class="inline-block text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full uppercase">Tutorial Rasmi &bull; Google Drive</span>
-                            <h4 class="text-xl font-bold text-white">Tonton Video Cara Download & Guna Skill</h4>
-                            <p class="text-sm text-zinc-400 max-w-lg">Klik butang di sebelah untuk membuka folder Google Drive yang mengandungi video panduan lengkap langkah demi langkah.</p>
+                            <span class="inline-block text-[11px] font-semibold text-yellow-800 bg-yellow-400/20 px-3 py-1 rounded-full uppercase">Tutorial Rasmi • Google Drive</span>
+                            <h4 class="text-xl font-bold text-zinc-900">Tonton Video Cara Download &amp; Guna Skill</h4>
+                            <p class="text-sm text-zinc-600 max-w-lg">Klik butang di sebelah untuk membuka folder Google Drive yang mengandungi video panduan lengkap langkah demi langkah.</p>
                         </div>
-                        <a href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                        <a href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2">
                             <span>▶</span> Buka Video Tutorial
                         </a>
                     </div>
@@ -307,269 +329,269 @@
                 <!-- Senarai Jenis Fail & Contoh Gambar -->
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
                             <span>📁</span> Koleksi 20 Pek Animasi (Google Drive)
                         </h3>
-                        <span class="text-xs text-emerald-400 font-medium bg-emerald-500/10 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
+                        <span class="text-xs text-yellow-800 font-medium bg-yellow-400/20 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <!-- Fail 1 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/10b981?text=Animasi+Lowpoly" alt="Animasi Lowpoly" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Lowpoly" alt="Animasi Lowpoly" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-emerald-400 uppercase">Pek #01 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Lowply</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #01 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Lowply</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 2 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/38bdf8?text=Animasi+Block+Hangat" alt="Animasi Block Hangat" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Block+Hangat" alt="Animasi Block Hangat" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-sky-400 uppercase">Pek #02 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Block Hangat</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #02 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Block Hangat</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 3 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/f59e0b?text=Gaya+Stickman" alt="Gaya Stickman" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Gaya+Stickman" alt="Gaya Stickman" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-amber-400 uppercase">Pek #03 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Gaya Stickman</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #03 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Gaya Stickman</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 4 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/a855f7?text=Kelir+Malam" alt="Kelir Malam" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kelir+Malam" alt="Kelir Malam" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-purple-400 uppercase">Pek #04 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Kelir Malam</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #04 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kelir Malam</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 5 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/ec4899?text=Animasi+Plaza" alt="Animasi Plaza" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Plaza" alt="Animasi Plaza" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-pink-400 uppercase">Pek #05 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Plaza</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #05 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Plaza</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 6 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/10b981?text=Animasi+Balok+Chibi" alt="Animasi Balok Chibi" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Balok+Chibi" alt="Animasi Balok Chibi" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-emerald-400 uppercase">Pek #06 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Balok Chibi</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #06 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Balok Chibi</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 7 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/38bdf8?text=Animasi+Stickman" alt="Animasi Stickman" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Stickman" alt="Animasi Stickman" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-sky-400 uppercase">Pek #07 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Stickman</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #07 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Stickman</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 8 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/f59e0b?text=Animasi+Kacaurus" alt="Animasi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Kacaurus" alt="Animasi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-amber-400 uppercase">Pek #08 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Kacaurus</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #08 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Kacaurus</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 9 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/a855f7?text=Roblox+Style" alt="Roblox Style" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Roblox+Style" alt="Roblox Style" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-purple-400 uppercase">Pek #09 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Roblox Style</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #09 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Roblox Style</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 10 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/ec4899?text=Animal+Fact" alt="Animal Fact" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animal+Fact" alt="Animal Fact" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-pink-400 uppercase">Pek #10 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animal Fact</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #10 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animal Fact</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 11 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/10b981?text=Animasi+Minecraft" alt="Animasi Minecraft" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Minecraft" alt="Animasi Minecraft" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-emerald-400 uppercase">Pek #11 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Minecraft</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #11 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Minecraft</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 12 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/38bdf8?text=Animasi+Stickman+Lidi" alt="Animasi Stickman Lidi" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Stickman+Lidi" alt="Animasi Stickman Lidi" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-sky-400 uppercase">Pek #12 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Stickman Lidi</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #12 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Stickman Lidi</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 13 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/f59e0b?text=Animasi+Chibi" alt="Animasi Chibi" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Chibi" alt="Animasi Chibi" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-amber-400 uppercase">Pek #13 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Chibi</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #13 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Chibi</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 14 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/a855f7?text=Kisah+Video+Animasi" alt="Kisah Video Animasi" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kisah+Video+Animasi" alt="Kisah Video Animasi" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-purple-400 uppercase">Pek #14 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Kisah Video Animasi</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #14 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kisah Video Animasi</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 15 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/ec4899?text=Animasi+Desa+Lidi" alt="Animasi Desa Lidi" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Desa+Lidi" alt="Animasi Desa Lidi" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-pink-400 uppercase">Pek #15 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Desa Lidi</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #15 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Desa Lidi</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 16 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/10b981?text=Kartun+Gaya+Story+3D" alt="Kartun Gaya Story 3D" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kartun+Gaya+Story+3D" alt="Kartun Gaya Story 3D" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-emerald-400 uppercase">Pek #16 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Kartun Gaya Story 3D</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #16 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kartun Gaya Story 3D</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 17 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/38bdf8?text=Animasi+Kartun+Kampung" alt="Animasi Kartun Kampung" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Kartun+Kampung" alt="Animasi Kartun Kampung" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-sky-400 uppercase">Pek #17 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Kartun Kampung</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #17 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Kartun Kampung</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 18 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/f59e0b?text=Animasi+Chibi+Bulat" alt="Animasi Chibi Bulat" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Chibi+Bulat" alt="Animasi Chibi Bulat" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-amber-400 uppercase">Pek #18 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Chibi Bulat</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #18 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Chibi Bulat</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 19 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/a855f7?text=Animasi+Roblox+Sinematik" alt="Animasi Roblox Sinematik" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Roblox+Sinematik" alt="Animasi Roblox Sinematik" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-purple-400 uppercase">Pek #19 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Roblox Sinematik</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #19 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Roblox Sinematik</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
                         <!-- Fail 20 -->
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-emerald-500/50 transition">
-                            <img src="https://placehold.co/600x360/18181b/ec4899?text=Boneka+Chibi+Kacaurus" alt="Animasi Boneka Chibi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-800">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Boneka+Chibi+Kacaurus" alt="Animasi Boneka Chibi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-200">
                             <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                                 <div>
-                                    <span class="text-[11px] font-semibold text-pink-400 uppercase">Pek #20 &bull; Google Drive</span>
-                                    <h4 class="font-bold text-white mt-0.5">Animasi Boneka Chibi Kacaurus</h4>
+                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #20 • Google Drive</span>
+                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Boneka Chibi Kacaurus</h4>
                                 </div>
-                                <a href="https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder &rarr;
+                                <a href="https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                                    Buka Folder →
                                 </a>
                             </div>
                         </div>
@@ -578,28 +600,28 @@
             </div>
 
             <div class="pt-2">
-                <button onclick="logoutUser()" class="text-xs text-zinc-500 hover:text-zinc-300 underline cursor-pointer">Log Keluar</button>
+                <button onclick="logoutUser()" class="text-xs text-zinc-500 hover:text-zinc-900 underline cursor-pointer">Log Keluar</button>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-900 py-8 px-4 text-center text-xs text-zinc-500">
-        <p>&copy; 2026 AkademiAI. Dibina menggunakan GitHub, Vercel & Supabase.</p>
+    <footer class="border-t border-zinc-200 bg-white py-8 px-4 text-center text-xs text-zinc-500">
+        <p>© 2026 Bubu Kecoh.</p>
     </footer>
 
     <!-- Modal Log Masuk / Daftar (Integrasi Supabase) -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md p-6 space-y-4 relative">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">✕</button>
-            <h3 id="modal-title" class="text-xl font-bold text-white">Log Masuk Ahli</h3>
-            <p class="text-sm text-zinc-400">Masukkan e-mel anda untuk mengakses papan pemuka kursus.</p>
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 transition-opacity">
+        <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition">✕</button>
+            <h3 id="modal-title" class="text-xl font-bold text-zinc-900">Log Masuk Ahli</h3>
+            <p class="text-sm text-zinc-600">Masukkan e-mel anda untuk mengakses papan pemuka kursus.</p>
 
             <div id="auth-msg" class="hidden text-sm p-3 rounded-lg border"></div>
 
             <form id="auth-form" class="space-y-4">
-                <input type="email" id="auth-email" required placeholder="nama@emel.com" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer">
+                <input type="email" id="auth-email" required="" placeholder="nama@emel.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer">
                     Teruskan
                 </button>
             </form>
@@ -649,7 +671,7 @@
             if (!currentUser) {
                 openModal('register');
                 authMsg.classList.remove('hidden');
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-amber-500/10 border-amber-500/30 text-amber-300';
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/15 border-yellow-400/50 text-zinc-900';
                 authMsg.textContent = 'Sila log masuk dahulu sebelum membuat pembayaran agar fail ZIP boleh diikat pada akaun anda.';
                 return;
             }
@@ -724,7 +746,7 @@
             // Jika Supabase belum dikonfigurasi, guna mod demo tempatan
             if (!supabaseClient) {
                 currentUser = { email };
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
                 authMsg.textContent = 'Log masuk demo berjaya! Mengalih ke papan pemuka ahli...';
                 setTimeout(() => {
                     closeModal();
@@ -737,13 +759,13 @@
             try {
                 const { error } = await supabaseClient.auth.signInWithOtp({ email });
                 if (error) throw error;
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
                 authMsg.textContent = 'Pautan log masuk telah dihantar ke e-mel anda!';
             } catch (err) {
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-500/10 border-red-500/30 text-red-300';
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
                 authMsg.textContent = 'Ralat: ' + err.message;
             }
         });
     </script>
-</body>
-</html>
+
+</body></html>
