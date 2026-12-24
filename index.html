@@ -379,8 +379,8 @@
         // ============================================================
         const WHATSAPP_NUMBER = '60139129062';          // Nombor WhatsApp anda (format 60..., tanpa + atau -)
         const ADMIN_EMAIL = 'mijannzann@gmail.com'; // E-mel Admin khas anda (HANYA e-mel ini nampak Admin Mode)
-        const SUPABASE_URL = https://dhppajdxzigbkthfapcp.supabase.co;
-        const SUPABASE_ANON_KEY = sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV;
+        const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
         // ============================================================
 
         const PACKS = [
@@ -424,8 +424,12 @@
         `).join('');
 
         let supabaseClient = null;
-        if (SUPABASE_URL !== 'https://YOUR_PROJECT_ID.supabase.co') {
-            supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        try {
+            if (typeof supabase !== 'undefined' && SUPABASE_URL && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+                supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.error('Supabase init error:', err);
         }
 
         const modal = document.getElementById('auth-modal');
