@@ -21,7 +21,6 @@
                 radial-gradient(#d4d4d8 1px, transparent 1px);
             background-size: 100% 100%, 24px 24px;
         }
-        /* Gaya moden & smooth ala-ala blok studio */
         .bento-card {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
         }
@@ -50,7 +49,7 @@
     <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/80 backdrop-blur-xl transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-zinc-900 group">
-                <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black overflow-hidden ring-2 ring-zinc-900/10 group-hover:ring-yellow-400 transition-all duration-300"><img decoding="async" src="http://interactivelink.my/wp-content/uploads/userfilehosting/4491/892400CC-0919-456A-94D9-965E66AE8D81.PNG" style="max-width:100%;height:auto;" alt="892400CC-0919-456A-94D9-965E66AE8D81.PNG" class="wrapped"><br></div>
+                <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black overflow-hidden ring-2 ring-zinc-900/10 group-hover:ring-yellow-400 transition-all duration-300"><img decoding="async" src="http://interactivelink.my/wp-content/uploads/userfilehosting/4491/892400CC-0919-456A-94D9-965E66AE8D81.PNG" style="max-width:100%;height:auto;" alt="Logo Bubu Kecoh"></div>
                 <span>Bubu<span class="text-yellow-500">Kecoh</span></span>
             </a>
 
@@ -59,7 +58,6 @@
                 <a href="#cara" class="hover:text-zinc-950 transition-colors duration-200">Cara Kerja</a>
                 <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Kurikulum</a>
                 <a href="#harga" class="hover:text-zinc-950 transition-colors duration-200">Harga</a>
-                <a href="#faq" class="hover:text-zinc-950 transition-colors duration-200">FAQ</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -142,7 +140,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <!-- Kad Video 1: Bunyi Tukul Tengah Malam -->
                 <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
                         <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
@@ -158,7 +155,6 @@
                         <h3 class="font-bold text-zinc-900">Bunyi Tukul Tengah Malam</h3>
                     </div>
                 </div>
-                <!-- Kad Video 2: Bandar Dalam Bandar -->
                 <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
                         <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
@@ -174,7 +170,6 @@
                         <h3 class="font-bold text-zinc-900">Bandar Dalam Bandar</h3>
                     </div>
                 </div>
-                <!-- Kad Video 3: Bandar Atas Awan -->
                 <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
                     <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
                         <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3 group-hover:scale-110 transition-transform duration-300">▶</div>
@@ -255,58 +250,43 @@
         </div>
     </section>
 
-    <!-- Apa Yang Anda Boleh Buat -->
-    <section class="py-16 px-4 sm:px-6 bg-white border-b border-zinc-200/80">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-zinc-900 text-center mb-10">Apa yang anda akan kuasai</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
-                    <h3 class="font-bold text-zinc-900">Tukar idea jadi video siap</h3>
-                    <p class="text-zinc-600">Dari satu ayat ringkas menjadi video cerita animasi penuh, dari mula hingga akhir.</p>
-                </div>
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
-                    <h3 class="font-bold text-zinc-900">Tulis hook yang memukau</h3>
-                    <p class="text-zinc-600">Pembukaan yang buat penonton berhenti scroll dan tonton sampai habis.</p>
-                </div>
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-5 space-y-2">
-                    <h3 class="font-bold text-zinc-900">Bina siri watak konsisten</h3>
-                    <p class="text-zinc-600">Gaya visual yang sama untuk setiap episod supaya penonton tunggu sambungannya.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Kurikulum / Harga -->
     <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
         <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border border-zinc-200/90 rounded-3xl p-8 shadow-lg">
             <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
-            <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill.</p>
-            <div class="text-5xl font-black text-zinc-900">RM35&nbsp;<span class="text-base font-medium text-zinc-500">/ sekali bayar</span></div>
+            <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
+            <div class="text-5xl font-black text-zinc-900">RM35 <span class="text-base font-medium text-zinc-500">/ sekali bayar</span></div>
             <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
-                Beli &amp; Muat Turun Fail Skill</button>
+                Beli via WhatsApp (Log Masuk Dulu) →
+            </button>
         </div>
     </section>
 
-    <!-- Bahagian Papan Pemuka Ahli (Muncul selepas Log Masuk) -->
+    <!-- Bahagian Papan Pemuka Ahli & Admin -->
     <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-100">
-        <div class="max-w-4xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-xl">
+        <div class="max-w-4xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-800 text-xs font-semibold">
                 <span id="member-email-display">ahli@emel.com</span>
             </div>
             <h2 class="text-2xl font-bold text-zinc-900">Papan Pemuka Ahli</h2>
 
-            <!-- Status: Belum Bayar -->
+            <!-- Status: Belum Diaktifkan -->
             <div id="status-unpaid" class="space-y-4">
-                <p class="text-zinc-600 text-sm">Akaun anda sudah log masuk, tetapi anda belum melengkapkan pembayaran untuk membuka kunci fail dan video tutorial.</p>
-                <button onclick="processPayment()" class="bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition cursor-pointer">
-                    Lengkapkan Pembayaran (RM149)
-                </button>
+                <p class="text-zinc-600 text-sm max-w-lg mx-auto">Akaun anda sudah log masuk, tetapi akses belum diaktifkan. Tekan butang di bawah untuk membuat pembayaran di WhatsApp. Selepas pembayaran disahkan, Admin akan aktifkan akaun anda secara automatik.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="goToWhatsAppPayment()" class="btn-press bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-3.5 rounded-xl transition cursor-pointer shadow-md">
+                        💬 Hantar Bukti &amp; Bayar di WhatsApp (RM35)
+                    </button>
+                    <button onclick="checkAccessStatus()" class="btn-press bg-zinc-200 hover:bg-zinc-300 text-zinc-800 font-semibold px-5 py-3.5 rounded-xl text-sm transition cursor-pointer">
+                        🔄 Semak Status Akses
+                    </button>
+                </div>
             </div>
 
-            <!-- Status: Sudah Bayar -->
+            <!-- Status: Sudah Diaktifkan (Akses Penuh) -->
             <div id="status-paid" class="hidden space-y-8 text-left">
                 <div class="p-4 rounded-xl bg-yellow-400/15 border border-yellow-400/50 text-zinc-900 text-sm text-center font-medium">
-                    ✓ Pembayaran disahkan! Anda kini mempunyai akses penuh. Tonton video panduan di bawah dan pilih fail untuk dimuat turun melalui Google Drive.
+                    ✓ Akaun anda telah disahkan oleh Admin! Anda kini mempunyai akses penuh kepada tutorial dan kesemua 20 pek animasi.
                 </div>
 
                 <!-- Video Cara Download & Guna Skill -->
@@ -326,7 +306,7 @@
                     </div>
                 </div>
 
-                <!-- Senarai Jenis Fail & Contoh Gambar -->
+                <!-- Senarai 20 Pek (Dijana secara kemas) -->
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
@@ -334,269 +314,34 @@
                         </h3>
                         <span class="text-xs text-yellow-800 font-medium bg-yellow-400/20 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <!-- Fail 1 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Lowpoly" alt="Animasi Lowpoly" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #01 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Lowply</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 2 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Block+Hangat" alt="Animasi Block Hangat" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #02 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Block Hangat</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 3 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Gaya+Stickman" alt="Gaya Stickman" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #03 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Gaya Stickman</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 4 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kelir+Malam" alt="Kelir Malam" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #04 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kelir Malam</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 5 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Plaza" alt="Animasi Plaza" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #05 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Plaza</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 6 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Balok+Chibi" alt="Animasi Balok Chibi" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #06 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Balok Chibi</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 7 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Stickman" alt="Animasi Stickman" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #07 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Stickman</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 8 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Kacaurus" alt="Animasi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #08 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Kacaurus</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 9 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Roblox+Style" alt="Roblox Style" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #09 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Roblox Style</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 10 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animal+Fact" alt="Animal Fact" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #10 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animal Fact</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 11 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Minecraft" alt="Animasi Minecraft" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #11 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Minecraft</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 12 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Stickman+Lidi" alt="Animasi Stickman Lidi" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #12 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Stickman Lidi</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 13 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Chibi" alt="Animasi Chibi" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #13 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Chibi</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 14 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kisah+Video+Animasi" alt="Kisah Video Animasi" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #14 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kisah Video Animasi</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 15 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Desa+Lidi" alt="Animasi Desa Lidi" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #15 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Desa Lidi</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 16 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Kartun+Gaya+Story+3D" alt="Kartun Gaya Story 3D" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #16 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Kartun Gaya Story 3D</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 17 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Kartun+Kampung" alt="Animasi Kartun Kampung" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #17 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Kartun Kampung</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 18 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Chibi+Bulat" alt="Animasi Chibi Bulat" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #18 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Chibi Bulat</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 19 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Animasi+Roblox+Sinematik" alt="Animasi Roblox Sinematik" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #19 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Roblox Sinematik</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Fail 20 -->
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                            <img src="https://placehold.co/600x360/f4f4f5/eab308?text=Boneka+Chibi+Kacaurus" alt="Animasi Boneka Chibi Kacaurus" class="w-full h-36 object-cover border-b border-zinc-200">
-                            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #20 • Google Drive</span>
-                                    <h4 class="font-bold text-zinc-900 mt-0.5">Animasi Boneka Chibi Kacaurus</h4>
-                                </div>
-                                <a href="https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                                    Buka Folder →
-                                </a>
-                            </div>
-                        </div>
+                    <div id="packs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- PANEL ADMIN (Hanya muncul untuk e-mel ADMIN_EMAIL) -->
+            <div id="admin-panel" class="hidden text-left border-t-2 border-dashed border-zinc-300 pt-6 mt-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest bg-zinc-900 text-yellow-400 px-2.5 py-1 rounded-full">Admin Mode</span>
+                        <h3 class="text-lg font-bold text-zinc-900 mt-1">Urus &amp; Accept Akaun Pembeli</h3>
                     </div>
                 </div>
+
+                <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3">
+                    <p class="text-xs text-zinc-600">Masukkan e-mel pembeli yang sudah bayar di WhatsApp untuk terus aktifkan akses mereka:</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" id="admin-target-email" placeholder="emel.pembeli@gmail.com" class="flex-1 bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <button onclick="adminApproveEmail(true)" class="btn-press bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+                            ✓ Accept / Beri Akses
+                        </button>
+                        <button onclick="adminApproveEmail(false)" class="btn-press bg-red-500 hover:bg-red-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+                            ✕ Tarik Akses
+                        </button>
+                    </div>
+                    <p id="admin-msg" class="hidden text-xs font-medium p-2.5 rounded-lg"></p>
+                </div>
+
+                <div id="admin-users-list" class="space-y-2 text-xs"></div>
             </div>
 
             <div class="pt-2">
@@ -610,12 +355,12 @@
         <p>© 2026 Bubu Kecoh.</p>
     </footer>
 
-    <!-- Modal Log Masuk / Daftar (Integrasi Supabase) -->
+    <!-- Modal Log Masuk / Daftar -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 transition-opacity">
         <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
             <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition">✕</button>
             <h3 id="modal-title" class="text-xl font-bold text-zinc-900">Log Masuk Ahli</h3>
-            <p class="text-sm text-zinc-600">Masukkan e-mel anda untuk mengakses papan pemuka kursus.</p>
+            <p class="text-sm text-zinc-600">Masukkan e-mel anda untuk log masuk sebelum membeli atau membuka akses.</p>
 
             <div id="auth-msg" class="hidden text-sm p-3 rounded-lg border"></div>
 
@@ -629,33 +374,77 @@
     </div>
 
     <script>
-        // --- KONFIGURASI SUPABASE ---
-        // Gantikan dengan URL dan Anon Key daripada projek Supabase anda
+        // ============================================================
+        // 1. TETAPAN PENTING ANDA (TUKAR DI SINI)
+        // ============================================================
+        const WHATSAPP_NUMBER = '60139129062';          // Nombor WhatsApp anda (format 60..., tanpa + atau -)
+        const ADMIN_EMAIL = 'mijannzann@gmail.com'; // E-mel Admin khas anda (HANYA e-mel ini nampak Admin Mode)
         const SUPABASE_URL = https://dhppajdxzigbkthfapcp.supabase.co;
         const SUPABASE_ANON_KEY = sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV;
+        // ============================================================
+
+        const PACKS = [
+            { id: '01', name: 'Animasi Lowply', url: 'https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o' },
+            { id: '02', name: 'Animasi Block Hangat', url: 'https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay' },
+            { id: '03', name: 'Gaya Stickman', url: 'https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2' },
+            { id: '04', name: 'Kelir Malam', url: 'https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl' },
+            { id: '05', name: 'Animasi Plaza', url: 'https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ' },
+            { id: '06', name: 'Animasi Balok Chibi', url: 'https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-' },
+            { id: '07', name: 'Animasi Stickman', url: 'https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ' },
+            { id: '08', name: 'Animasi Kacaurus', url: 'https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr' },
+            { id: '09', name: 'Roblox Style', url: 'https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44' },
+            { id: '10', name: 'Animal Fact', url: 'https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV' },
+            { id: '11', name: 'Animasi Minecraft', url: 'https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr' },
+            { id: '12', name: 'Animasi Stickman Lidi', url: 'https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM' },
+            { id: '13', name: 'Animasi Chibi', url: 'https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g' },
+            { id: '14', name: 'Kisah Video Animasi', url: 'https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq' },
+            { id: '15', name: 'Animasi Desa Lidi', url: 'https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ' },
+            { id: '16', name: 'Kartun Gaya Story 3D', url: 'https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME' },
+            { id: '17', name: 'Animasi Kartun Kampung', url: 'https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj' },
+            { id: '18', name: 'Animasi Chibi Bulat', url: 'https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii' },
+            { id: '19', name: 'Animasi Roblox Sinematik', url: 'https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA' },
+            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
+        ];
+
+        // Render kad 20 pek animasi
+        const packsGrid = document.getElementById('packs-grid');
+        packsGrid.innerHTML = PACKS.map(p => `
+            <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
+                <img src="https://placehold.co/600x360/f4f4f5/eab308?text=${encodeURIComponent(p.name)}" alt="${p.name}" class="w-full h-36 object-cover border-b border-zinc-200">
+                <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #${p.id} • Google Drive</span>
+                        <h4 class="font-bold text-zinc-900 mt-0.5">${p.name}</h4>
+                    </div>
+                    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
+                        Buka Folder →
+                    </a>
+                </div>
+            </div>
+        `).join('');
 
         let supabaseClient = null;
         if (SUPABASE_URL !== 'https://YOUR_PROJECT_ID.supabase.co') {
             supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
 
-        // Kawalan Modal
         const modal = document.getElementById('auth-modal');
         const modalTitle = document.getElementById('modal-title');
         const authMsg = document.getElementById('auth-msg');
-        let currentMode = 'login';
-        let currentUser = null; // Menyimpan status log masuk pengguna
-        let hasPaid = false;    // Menyimpan status pembayaran
-
         const navAuthBtn = document.getElementById('nav-auth-btn');
         const memberDashboard = document.getElementById('member-dashboard');
         const memberEmailDisplay = document.getElementById('member-email-display');
         const statusUnpaid = document.getElementById('status-unpaid');
         const statusPaid = document.getElementById('status-paid');
+        const adminPanel = document.getElementById('admin-panel');
+        const adminMsg = document.getElementById('admin-msg');
+        const adminUsersList = document.getElementById('admin-users-list');
+
+        let currentUser = null;
+        let hasPaid = false;
 
         function openModal(mode) {
-            currentMode = mode;
-            modalTitle.textContent = mode === 'login' ? 'Log Masuk Ahli' : 'Daftar / Log Masuk Sebelum Membeli';
+            modalTitle.textContent = mode === 'login' ? 'Log Masuk Ahli' : 'Log Masuk Sebelum Membeli';
             authMsg.classList.add('hidden');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -666,45 +455,135 @@
             modal.classList.remove('flex');
         }
 
-        // Apabila pengguna klik butang Beli / Dapatkan Akses
+        // Logik butang Beli: Wajib login dulu -> kalau belum bayar, auto buka WhatsApp
         function handleBuyClick() {
             if (!currentUser) {
                 openModal('register');
                 authMsg.classList.remove('hidden');
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/15 border-yellow-400/50 text-zinc-900';
-                authMsg.textContent = 'Sila log masuk dahulu sebelum membuat pembayaran agar fail ZIP boleh diikat pada akaun anda.';
+                authMsg.textContent = 'Sila log masuk dahulu sebelum membeli supaya kami boleh aktifkan akses pada akaun anda selepas pembayaran di WhatsApp.';
                 return;
             }
-            // Jika sudah log masuk, terus ke papan pemuka ahli
+            if (hasPaid) {
+                memberDashboard.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                goToWhatsAppPayment();
+            }
+        }
+
+        function goToWhatsAppPayment() {
+            if (!currentUser) return openModal('login');
+            const msg = encodeURIComponent(`Salam Admin Bubu Kecoh, saya nak beli Akses Penuh 20 Pek Animasi (RM35).\n\nE-mel akaun saya: ${currentUser.email}\n\nBoleh berikan nombor akaun / QR untuk pembayaran?`);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
             memberDashboard.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Kemas kini paparan apabila status log masuk / bayaran berubah
+        // Semak status akses daripada Supabase (atau mod demo tempatan)
+        async function checkAccessStatus() {
+            if (!currentUser) return;
+            const email = currentUser.email.toLowerCase();
+
+            if (email === ADMIN_EMAIL.toLowerCase()) {
+                hasPaid = true;
+                updateDashboardUI();
+                return;
+            }
+
+            if (supabaseClient) {
+                const { data } = await supabaseClient
+                    .from('members')
+                    .select('is_approved')
+                    .eq('email', email)
+                    .maybeSingle();
+                hasPaid = !!(data && data.is_approved);
+            } else {
+                const demoApproved = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
+                hasPaid = demoApproved.includes(email);
+            }
+            updateDashboardUI();
+        }
+
         function updateDashboardUI() {
             if (currentUser) {
-                navAuthBtn.textContent = 'Akaun Saya';
+                const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                navAuthBtn.textContent = isAdmin ? 'Admin Mode' : 'Akaun Saya';
                 navAuthBtn.onclick = () => memberDashboard.scrollIntoView({ behavior: 'smooth' });
                 memberDashboard.classList.remove('hidden');
-                memberEmailDisplay.textContent = 'Log masuk sebagai: ' + currentUser.email;
+                memberEmailDisplay.textContent = (isAdmin ? '🛡️ ADMIN: ' : 'Log masuk sebagai: ') + currentUser.email;
 
-                if (hasPaid) {
+                if (hasPaid || isAdmin) {
                     statusUnpaid.classList.add('hidden');
                     statusPaid.classList.remove('hidden');
                 } else {
                     statusUnpaid.classList.remove('hidden');
                     statusPaid.classList.add('hidden');
                 }
+
+                if (isAdmin) {
+                    adminPanel.classList.remove('hidden');
+                    loadAdminUsersList();
+                } else {
+                    adminPanel.classList.add('hidden');
+                }
             } else {
                 navAuthBtn.textContent = 'Log Masuk';
                 navAuthBtn.onclick = () => openModal('login');
                 memberDashboard.classList.add('hidden');
+                adminPanel.classList.add('hidden');
             }
         }
 
-        // Simulasi Pembayaran (Nanti sambungkan ke ToyyibPay / Stripe / Billplz)
-        function processPayment() {
-            hasPaid = true;
-            updateDashboardUI();
+        // Fungsi Admin: Accept atau Tarik Akses e-mel pembeli
+        async function adminApproveEmail(approve) {
+            const target = document.getElementById('admin-target-email').value.trim().toLowerCase();
+            if (!target) return;
+
+            adminMsg.classList.remove('hidden');
+            if (supabaseClient) {
+                const { error } = await supabaseClient
+                    .from('members')
+                    .upsert({ email: target, is_approved: approve }, { onConflict: 'email' });
+                if (error) {
+                    adminMsg.className = 'text-xs font-medium p-2.5 rounded-lg bg-red-50 text-red-700 border border-red-200';
+                    adminMsg.textContent = 'Ralat: ' + error.message;
+                    return;
+                }
+            } else {
+                let list = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
+                if (approve && !list.includes(target)) list.push(target);
+                if (!approve) list = list.filter(e => e !== target);
+                localStorage.setItem('bubu_approved_emails', JSON.stringify(list));
+            }
+
+            adminMsg.className = 'text-xs font-medium p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+            adminMsg.textContent = approve
+                ? `Berjaya! Akaun ${target} kini sudah DITERIMA & dapat akses penuh.`
+                : `Akses untuk ${target} telah ditarik balik.`;
+            document.getElementById('admin-target-email').value = '';
+            loadAdminUsersList();
+        }
+
+        async function loadAdminUsersList() {
+            if (supabaseClient) {
+                const { data } = await supabaseClient.from('members').select('email, is_approved').order('email');
+                if (!data || data.length === 0) {
+                    adminUsersList.innerHTML = '<p class="text-zinc-500">Belum ada ahli dalam senarai.</p>';
+                    return;
+                }
+                adminUsersList.innerHTML = data.map(u => `
+                    <div class="flex items-center justify-between bg-white border border-zinc-200 rounded-xl px-3 py-2">
+                        <span class="font-medium text-zinc-800">${u.email}</span>
+                        <span class="px-2 py-0.5 rounded-full font-bold ${u.is_approved ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-200 text-zinc-600'}">
+                            ${u.is_approved ? 'AKTIF' : 'BELUM BAYAR'}
+                        </span>
+                    </div>
+                `).join('');
+            } else {
+                const list = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
+                adminUsersList.innerHTML = list.length
+                    ? list.map(e => `<div class="flex items-center justify-between bg-white border border-zinc-200 rounded-xl px-3 py-2"><span class="font-medium text-zinc-800">${e}</span><span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700">AKTIF (Demo)</span></div>`).join('')
+                    : '<p class="text-zinc-500">Mod Demo: Belum ada e-mel yang diaktifkan.</p>';
+            }
         }
 
         function logoutUser() {
@@ -714,14 +593,11 @@
             updateDashboardUI();
         }
 
-        // Kawalan bunyi untuk video contoh di muka depan
         function toggleVideoSound(card) {
             const video = card.querySelector('video');
             const badge = card.querySelector('.sound-badge');
             if (!video) return;
-
             if (video.muted) {
-                // Senyapkan video lain dahulu supaya bunyi tidak bertindih
                 document.querySelectorAll('#contoh video').forEach(v => {
                     v.muted = true;
                     const b = v.parentElement.querySelector('.sound-badge');
@@ -738,21 +614,20 @@
         // Pengendali Borang Log Masuk
         document.getElementById('auth-form').addEventListener('submit', async function (e) {
             e.preventDefault();
-            const email = document.getElementById('auth-email').value.trim();
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
             if (!email) return;
 
             authMsg.classList.remove('hidden');
 
-            // Jika Supabase belum dikonfigurasi, guna mod demo tempatan
             if (!supabaseClient) {
                 currentUser = { email };
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = 'Log masuk demo berjaya! Mengalih ke papan pemuka ahli...';
-                setTimeout(() => {
+                authMsg.textContent = 'Log masuk demo berjaya! Mengalih ke papan pemuka...';
+                setTimeout(async () => {
                     closeModal();
-                    updateDashboardUI();
+                    await checkAccessStatus();
                     memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                }, 600);
+                }, 500);
                 return;
             }
 
@@ -760,12 +635,22 @@
                 const { error } = await supabaseClient.auth.signInWithOtp({ email });
                 if (error) throw error;
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = 'Pautan log masuk telah dihantar ke e-mel anda!';
+                authMsg.textContent = 'Pautan log masuk telah dihantar ke e-mel anda! Sila buka e-mel untuk masuk.';
             } catch (err) {
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
                 authMsg.textContent = 'Ralat: ' + err.message;
             }
         });
+
+        // Auto-esan jika pengguna baru balik dari klik pautan e-mel Supabase
+        if (supabaseClient) {
+            supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+                if (session && session.user) {
+                    currentUser = session.user;
+                    await checkAccessStatus();
+                }
+            });
+        }
     </script>
 
 </body></html>
