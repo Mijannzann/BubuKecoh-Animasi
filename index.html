@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bubu Kecoh — Bina Video Sinematik Dengan AI</title>
+    <!-- Meta Open Graph (Preview Link Cantik di WhatsApp, Facebook, TikTok) -->
+    <meta name="description" content="Hasilkan video animasi kreatif dengan AI tanpa kemahiran animasi atau menyunting. Akses penuh 20 Pek Animasi + video panduan Bahasa Melayu.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bubu Kecoh — Bina Video Sinematik Dengan AI">
+    <meta property="og:description" content="340M+ tontonan dalam 3 minggu! Dapatkan 20 Pek Animasi Lengkap + Video Panduan dengan harga Promo Kaw Kaw RM39 (sekali bayar).">
+    <meta property="og:image" content="logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bubu Kecoh — Bina Video Sinematik Dengan AI">
+    <meta name="twitter:description" content="Akses penuh 20 Pek Animasi AI + Video Panduan Bahasa Melayu. Promo Kaw Kaw RM39 sahaja!">
+    <meta name="twitter:image" content="logo.png">
     <!-- Favicon (Logo di Tab Browser) -->
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
@@ -74,6 +84,12 @@
         .modal-animate {
             animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-yellow-400 selection:text-zinc-900 overflow-x-hidden">
@@ -91,7 +107,8 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
                 <a href="#contoh" class="hover:text-zinc-950 transition-colors duration-200">Contoh Video</a>
                 <a href="#cara" class="hover:text-zinc-950 transition-colors duration-200">Cara Kerja</a>
-                <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Kurikulum</a>
+                <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Koleksi Pek</a>
+                <a href="#faq" class="hover:text-zinc-950 transition-colors duration-200">FAQ</a>
                 <a href="#harga" class="hover:text-zinc-950 transition-colors duration-200">Harga</a>
             </nav>
 
@@ -276,15 +293,15 @@
         </div>
     </section>
 
-    <!-- Kurikulum / Harga -->
+    <!-- Koleksi Pek / Harga -->
     <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
         <div class="max-w-6xl mx-auto space-y-12">
             <!-- Bahagian Pratonton 20 Pek (Awam / Sebelum Beli) -->
             <div class="space-y-6">
                 <div class="text-center space-y-2 max-w-2xl mx-auto">
-                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Apa Yang Anda Dapat</p>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Pratonton 20 Pek Animasi</h2>
-                    <p class="text-zinc-600 text-sm sm:text-base">Lihat kesemua 20 pek animasi yang anda akan terima secara penuh selepas membuat pembayaran. Pautan muat turun Google Drive akan dibuka serta-merta selepas akaun anda disahkan.</p>
+                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Kandungan Akses Penuh</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Katalog 20 Pek Animasi</h2>
+                    <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun. Pautan Google Drive eksklusif akan dibuka serta-merta selepas akaun anda disahkan.</p>
                 </div>
                 <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
             </div>
@@ -354,13 +371,18 @@
                     </div>
                 </div>
 
-                <!-- Senarai 20 Pek (Bentuk Potret 9:16, 4 Lajur Desktop) -->
+                <!-- Senarai 20 Pek (Bentuk Potret 9:16, 4 Lajur Desktop) + Kotak Carian -->
                 <div class="space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                            <span>📁</span> Koleksi 20 Pek Animasi (Google Drive)
-                        </h3>
-                        <span class="text-xs text-yellow-800 font-medium bg-yellow-400/20 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
+                                <span>📁</span> Koleksi 20 Pek Animasi (Google Drive)
+                            </h3>
+                            <p class="text-xs text-zinc-500 mt-0.5">Klik mana-mana kad untuk muat turun atau cari mengikut nama pek.</p>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <input type="text" id="pack-search-input" oninput="filterMemberPacks()" placeholder="🔍 Cari pek (cth: Roblox, Stickman)..." class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
                     </div>
                     <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
                 </div>
@@ -414,9 +436,12 @@
                     <p id="admin-msg" class="hidden text-xs font-medium p-2.5 rounded-lg"></p>
                 </div>
 
-                <!-- Senarai Ahli Interaktif -->
-                <div class="space-y-2">
-                    <p class="text-xs font-bold text-zinc-700 uppercase tracking-wider">Senarai Ahli Terkini</p>
+                <!-- Senarai Ahli Interaktif + Kotak Carian E-mel -->
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p class="text-xs font-bold text-zinc-700 uppercase tracking-wider">Senarai Ahli Terkini</p>
+                        <input type="text" id="admin-search-input" oninput="filterAdminUsersList()" placeholder="🔍 Cari e-mel ahli..." class="w-full sm:w-64 bg-white border border-zinc-300 rounded-xl px-3.5 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
                     <div id="admin-users-list" class="space-y-2 text-xs max-h-96 overflow-y-auto pr-1"></div>
                 </div>
             </div>
@@ -427,10 +452,99 @@
         </div>
     </section>
 
+    <!-- Bahagian FAQ (Soalan Lazim) -->
+    <section id="faq" class="py-20 px-4 sm:px-6 border-t border-zinc-200/80 bg-white">
+        <div class="max-w-3xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Soalan Lazim</p>
+                <h2 class="text-3xl font-bold text-zinc-900">Ada soalan sebelum bermula?</h2>
+                <p class="text-zinc-600 text-sm">Jawapan ringkas untuk soalan yang paling kerap ditanya.</p>
+            </div>
+
+            <div class="space-y-3">
+                <details class="bento-card group rounded-2xl border border-zinc-200/90 p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between font-bold text-zinc-900 text-sm sm:text-base">
+                        <span>Perlu laptop ke? Guna telefon boleh ke?</span>
+                        <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        Guna telefon pintar pun boleh! Semua fail pek animasi disimpan di Google Drive dan boleh diakses melalui telefon atau laptop. Namun untuk kerja menyusun fail yang lebih selesa, laptop adalah satu kelebihan.
+                    </p>
+                </details>
+
+                <details class="bento-card group rounded-2xl border border-zinc-200/90 p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between font-bold text-zinc-900 text-sm sm:text-base">
+                        <span>Ada bayaran bulanan atau kos tersembunyi?</span>
+                        <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        Tiada bayaran bulanan kepada kami. Harga Promo Kaw Kaw <strong>RM39 adalah bayaran sekali sahaja</strong> untuk akses penuh kepada kesemua 20 Pek Animasi dan video panduan.
+                    </p>
+                </details>
+
+                <details class="bento-card group rounded-2xl border border-zinc-200/90 p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between font-bold text-zinc-900 text-sm sm:text-base">
+                        <span>Macam mana cara dapat akses selepas bayar?</span>
+                        <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        Daftar akaun dengan Gmail anda di website ini, kemudian tekan butang WhatsApp untuk hantar bukti pembayaran RM39. Admin akan terus tekan <em>Accept</em> dan kesemua 20 pautan Google Drive akan terbuka di Papan Pemuka Ahli anda.
+                    </p>
+                </details>
+
+                <details class="bento-card group rounded-2xl border border-zinc-200/90 p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between font-bold text-zinc-900 text-sm sm:text-base">
+                        <span>Saya tiada pengalaman animasi atau editing. Boleh ikut ke?</span>
+                        <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        Ya, sangat sesuai untuk pemula. Anda akan menerima video panduan langkah demi langkah dalam Bahasa Melayu tentang cara memuat turun dan menggunakan setiap pek.
+                    </p>
+                </details>
+
+                <details class="bento-card group rounded-2xl border border-zinc-200/90 p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between font-bold text-zinc-900 text-sm sm:text-base">
+                        <span>Kalau ada masalah teknikal, ada bantuan tak?</span>
+                        <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                        Ada! Anda boleh terus tekan butang WhatsApp bulat di penjuru bawah kanan bila-bila masa untuk berbincang dengan Admin.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="border-t border-zinc-200 bg-white py-8 px-4 text-center text-xs text-zinc-500">
-        <p>© 2026 Bubu Kecoh.</p>
+    <footer class="border-t border-zinc-200 bg-white py-8 px-4 text-center text-xs text-zinc-500 space-y-3">
+        <div class="flex items-center justify-center gap-4 flex-wrap font-medium">
+            <button onclick="openLegalModal('privacy')" class="hover:text-zinc-900 underline cursor-pointer">Dasar Privasi</button>
+            <span>•</span>
+            <button onclick="openLegalModal('terms')" class="hover:text-zinc-900 underline cursor-pointer">Terma &amp; Syarat</button>
+            <span>•</span>
+            <a href="https://wa.me/60139129062" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 underline">Hubungi WhatsApp</a>
+        </div>
+        <p>© 2026 Bubu Kecoh. Hak cipta terpelihara.</p>
     </footer>
+
+    <!-- Butang WhatsApp Terapung (Floating Button) -->
+    <a href="https://wa.me/60139129062?text=Salam%20Admin%20Bubu%20Kecoh%2C%20saya%20ada%20soalan%20tentang%2020%20Pek%20Animasi." target="_blank" rel="noopener noreferrer" aria-label="Tanya di WhatsApp" title="Ada soalan? Mesej kami di WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/40 transition-transform duration-200 hover:scale-110 active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="w-7 h-7">
+            <path d="M16.004 3C9.373 3 4 8.373 4 15.004c0 2.345.675 4.53 1.842 6.377L4 29l7.84-1.805a11.94 11.94 0 0 0 4.164.75c6.63 0 12.004-5.373 12.004-12.004C28.008 8.373 22.635 3 16.004 3zm0 21.82a9.82 9.82 0 0 1-3.917-.81l-.28-.12-4.653 1.072 1.096-4.537-.15-.29a9.82 9.82 0 0 1-1.918-5.131c0-5.417 4.408-9.825 9.826-9.825 5.417 0 9.825 4.408 9.825 9.825 0 5.418-4.408 9.816-9.825 9.816zm5.388-7.352c-.295-.148-1.747-.862-2.018-.96-.27-.099-.468-.148-.665.148-.197.295-.763.96-.935 1.158-.172.197-.345.222-.64.074-.296-.148-1.248-.46-2.377-1.466-.879-.784-1.472-1.752-1.644-2.047-.173-.295-.018-.455.13-.602.133-.133.295-.345.443-.517.148-.172.197-.295.295-.492.099-.197.05-.37-.025-.517-.074-.148-.665-1.602-.91-2.193-.24-.577-.484-.499-.665-.508l-.567-.01c-.197 0-.517.074-.788.37-.27.295-1.034 1.01-1.034 2.463 0 1.453 1.059 2.857 1.207 3.054.148.197 2.084 3.182 5.048 4.462.705.304 1.255.486 1.684.622.708.225 1.352.193 1.862.117.568-.085 1.747-.714 1.994-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.197-.565-.345z"/>
+        </svg>
+    </a>
+
+    <!-- Modal Dasar Privasi / Terma & Syarat -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4">
+        <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-lg p-6 space-y-4 relative shadow-2xl">
+            <button onclick="closeLegalModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition cursor-pointer">✕</button>
+            <h3 id="legal-modal-title" class="text-xl font-bold text-zinc-900">Dasar Privasi</h3>
+            <div id="legal-modal-content" class="text-sm text-zinc-600 space-y-2 leading-relaxed"></div>
+            <button onclick="closeLegalModal()" class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+                Tutup
+            </button>
+        </div>
+    </div>
 
     <!-- Modal Log Masuk / Daftar -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 transition-opacity">
@@ -519,13 +633,21 @@
             { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
         ];
 
-        // Jana kad 20 pek animasi dalam bentuk POTRET (aspect-[9/16]) untuk Ahli
-        const packsGrid = document.getElementById('packs-grid');
-        if (packsGrid) {
-            packsGrid.innerHTML = PACKS.map(pack => `
+        // Simpan data senarai ahli untuk carian pantas di Admin Mode
+        let allAdminUsers = [];
+
+        // Jana kad 20 pek animasi untuk Ahli (dengan sokongan carian)
+        function renderMemberPacks(packsList) {
+            const packsGrid = document.getElementById('packs-grid');
+            if (!packsGrid) return;
+            if (!packsList.length) {
+                packsGrid.innerHTML = '<div class="col-span-full bg-zinc-50 border border-zinc-200 rounded-2xl p-6 text-center text-sm text-zinc-500">Tiada pek animasi yang sepadan dengan carian anda.</div>';
+                return;
+            }
+            packsGrid.innerHTML = packsList.map(pack => `
                 <a href="${pack.url}" target="_blank" rel="noopener noreferrer" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm">
                     <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
-                        <img src="${pack.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="${pack.img}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-3.5 flex flex-col flex-1 justify-between space-y-2.5">
                         <div>
@@ -540,13 +662,22 @@
             `).join('');
         }
 
+        function filterMemberPacks() {
+            const q = (document.getElementById('pack-search-input')?.value || '').trim().toLowerCase();
+            if (!q) return renderMemberPacks(PACKS);
+            const filtered = PACKS.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q));
+            renderMemberPacks(filtered);
+        }
+
+        renderMemberPacks(PACKS);
+
         // Jana kad Pratonton 20 pek animasi (Awam / Terkunci sehingga beli)
         const previewPacksGrid = document.getElementById('preview-packs-grid');
         if (previewPacksGrid) {
             previewPacksGrid.innerHTML = PACKS.map(pack => `
                 <div onclick="handleBuyClick()" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm cursor-pointer">
                     <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
-                        <img src="${pack.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="${pack.img}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <span class="absolute top-2 left-2 bg-zinc-950/75 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                             PEK #${pack.id}
                         </span>
@@ -560,6 +691,39 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        // Modal Dasar Privasi & Terma
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const content = document.getElementById('legal-modal-content');
+            if (!modal || !title || !content) return;
+
+            if (type === 'privacy') {
+                title.textContent = 'Dasar Privasi';
+                content.innerHTML = `
+                    <p>Kami menghormati privasi anda. E-mel yang anda daftarkan di <strong>Bubu Kecoh</strong> hanya digunakan untuk tujuan log masuk ahli, pengesahan kod TAC, dan pengaktifan akses kepada 20 Pek Animasi.</p>
+                    <p>Kami tidak akan menjual, menyewa, atau berkongsi maklumat peribadi anda kepada pihak ketiga tanpa kebenaran anda.</p>
+                    <p>Jika anda ingin memadam akaun atau maklumat e-mel anda, sila hubungi Admin melalui WhatsApp rasmi kami.</p>
+                `;
+            } else {
+                title.textContent = 'Terma & Syarat Ringkas';
+                content.innerHTML = `
+                    <p>1. <strong>Akses Digital:</strong> Pembelian RM39 memberikan akses sekali bayar kepada video panduan dan pautan Google Drive bagi 20 Pek Animasi.</p>
+                    <p>2. <strong>Kegunaan Akaun:</strong> Akses adalah terhad kepada e-mel pembeli yang disahkan. Perkongsian pautan secara umum atau penjualan semula tanpa izin adalah dilarang.</p>
+                    <p>3. <strong>Pemulangan Wang:</strong> Oleh kerana ini adalah produk digital yang boleh diakses serta-merta selepas disahkan, semua pembayaran adalah muktamad.</p>
+                `;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // Inisialisasi Supabase
@@ -871,6 +1035,42 @@
             }
         }
 
+        function renderAdminUsersList(users) {
+            const listEl = document.getElementById('admin-users-list');
+            if (!listEl) return;
+            if (!users || users.length === 0) {
+                listEl.innerHTML = '<div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4 text-center text-zinc-500">Tiada rekod e-mel ditemui.</div>';
+                return;
+            }
+
+            listEl.innerHTML = users.map(u => {
+                const safeEmail = (u.email || '').replace(/'/g, "\\'");
+                const badge = u.is_approved
+                    ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">Aktif</span>'
+                    : '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">Disekat</span>';
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-semibold text-zinc-900 truncate">${u.email}</span>
+                            ${badge}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="adminApproveEmail(true, '${safeEmail}')" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">✓ Accept</button>
+                            <button onclick="adminApproveEmail(false, '${safeEmail}')" class="bg-amber-500 hover:bg-amber-400 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">⊘ Sekat</button>
+                            <button onclick="adminDeleteEmail('${safeEmail}')" class="bg-red-600 hover:bg-red-500 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">🗑 Keluarkan</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterAdminUsersList() {
+            const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            if (!q) return renderAdminUsersList(allAdminUsers);
+            const filtered = allAdminUsers.filter(u => (u.email || '').toLowerCase().includes(q));
+            renderAdminUsersList(filtered);
+        }
+
         async function loadAdminUsersList() {
             const listEl = document.getElementById('admin-users-list');
             const totalEl = document.getElementById('admin-stat-total');
@@ -883,9 +1083,10 @@
                     .from('members')
                     .select('*')
                     .order('updated_at', { ascending: false })
-                    .limit(100);
+                    .limit(500);
 
                 if (error || !data || data.length === 0) {
+                    allAdminUsers = [];
                     if (totalEl) totalEl.textContent = '0';
                     if (activeEl) activeEl.textContent = '0';
                     if (blockedEl) blockedEl.textContent = '0';
@@ -893,6 +1094,7 @@
                     return;
                 }
 
+                allAdminUsers = data;
                 const total = data.length;
                 const active = data.filter(u => u.is_approved).length;
                 const blocked = total - active;
@@ -900,25 +1102,7 @@
                 if (activeEl) activeEl.textContent = active;
                 if (blockedEl) blockedEl.textContent = blocked;
 
-                listEl.innerHTML = data.map(u => {
-                    const safeEmail = (u.email || '').replace(/'/g, "\\'");
-                    const badge = u.is_approved
-                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">Aktif</span>'
-                        : '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">Disekat</span>';
-                    return `
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="font-semibold text-zinc-900 truncate">${u.email}</span>
-                                ${badge}
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="adminApproveEmail(true, '${safeEmail}')" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">✓ Accept</button>
-                                <button onclick="adminApproveEmail(false, '${safeEmail}')" class="bg-amber-500 hover:bg-amber-400 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">⊘ Sekat</button>
-                                <button onclick="adminDeleteEmail('${safeEmail}')" class="bg-red-600 hover:bg-red-500 text-white font-bold px-2.5 py-1 rounded-lg cursor-pointer">🗑 Keluarkan</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                filterAdminUsersList();
             } catch (err) {
                 console.error('Ralat muat senarai admin:', err);
                 listEl.innerHTML = '<div class="bg-red-50 border border-red-200 rounded-xl p-4 text-center text-red-700">Gagal memuatkan senarai ahli.</div>';
