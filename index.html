@@ -442,11 +442,13 @@
             { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
         ];
 
-        // Render kad 20 pek animasi
+        // Render kad 20 pek animasi (bentuk potret menegak 9:16)
         const packsGrid = document.getElementById('packs-grid');
         packsGrid.innerHTML = PACKS.map(p => `
             <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                <img src="${p.img}" onerror="this.onerror=null;this.src='https://placehold.co/600x360/f4f4f5/eab308?text=${encodeURIComponent(p.name)}';" alt="${p.name}" class="w-full h-36 object-cover border-b border-zinc-200">
+                <div class="relative w-full aspect-[9/16] bg-zinc-200 overflow-hidden border-b border-zinc-200">
+                    <img src="${p.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(p.name)}';" alt="${p.name}" class="w-full h-full object-cover">
+                </div>
                 <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div>
                         <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #${p.id} • Google Drive</span>
