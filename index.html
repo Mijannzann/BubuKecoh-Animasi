@@ -388,12 +388,12 @@
                 </div>
             </form>
 
-            <!-- Borang Langkah 2: Sahkan Kod TAC / OTP 6-Digit -->
+            <!-- Borang Langkah 2: Sahkan Kod TAC / OTP 8-Digit -->
             <form id="tac-form" class="hidden space-y-3">
                 <div class="bg-yellow-400/15 border border-yellow-400/50 rounded-xl p-3 text-xs text-zinc-800">
-                    Kod pengesahan (TAC) 6-digit telah dihantar ke <strong id="tac-email-label"></strong>. Sila semak <i>Inbox</i> atau folder <i>Spam</i>.
+                    Kod pengesahan (TAC) telah dihantar ke <strong id="tac-email-label"></strong>. Sila semak <i>Inbox</i> atau folder <i>Spam</i>.
                 </div>
-                <input type="text" id="auth-tac" required="" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Masukkan 6-digit Kod TAC" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-[0.4em] text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <input type="text" id="auth-tac" required="" maxlength="8" inputmode="numeric" pattern="[0-9]{6,8}" placeholder="Masukkan Kod TAC (6–8 digit)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-[0.3em] text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                 <button type="submit" id="tac-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 rounded-xl transition cursor-pointer">
                     ✓ Sahkan Kod TAC &amp; Masuk
                 </button>
@@ -420,33 +420,33 @@
         // ============================================================
 
         const PACKS = [
-            { id: '01', name: 'Animasi Lowply', url: 'https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o' },
-            { id: '02', name: 'Animasi Block Hangat', url: 'https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay' },
-            { id: '03', name: 'Gaya Stickman', url: 'https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2' },
-            { id: '04', name: 'Kelir Malam', url: 'https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl' },
-            { id: '05', name: 'Animasi Plaza', url: 'https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ' },
-            { id: '06', name: 'Animasi Balok Chibi', url: 'https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-' },
-            { id: '07', name: 'Animasi Stickman', url: 'https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ' },
-            { id: '08', name: 'Animasi Kacaurus', url: 'https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr' },
-            { id: '09', name: 'Roblox Style', url: 'https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44' },
-            { id: '10', name: 'Animal Fact', url: 'https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV' },
-            { id: '11', name: 'Animasi Minecraft', url: 'https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr' },
-            { id: '12', name: 'Animasi Stickman Lidi', url: 'https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM' },
-            { id: '13', name: 'Animasi Chibi', url: 'https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g' },
-            { id: '14', name: 'Kisah Video Animasi', url: 'https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq' },
-            { id: '15', name: 'Animasi Desa Lidi', url: 'https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ' },
-            { id: '16', name: 'Kartun Gaya Story 3D', url: 'https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME' },
-            { id: '17', name: 'Animasi Kartun Kampung', url: 'https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj' },
-            { id: '18', name: 'Animasi Chibi Bulat', url: 'https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii' },
-            { id: '19', name: 'Animasi Roblox Sinematik', url: 'https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA' },
-            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
+            { id: '01', name: 'Animasi Lowply', img: 'pack-01.jpg', url: 'https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o' },
+            { id: '02', name: 'Animasi Block Hangat', img: 'pack-02.jpg', url: 'https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay' },
+            { id: '03', name: 'Gaya Stickman', img: 'pack-03.jpg', url: 'https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2' },
+            { id: '04', name: 'Kelir Malam', img: 'pack-04.jpg', url: 'https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl' },
+            { id: '05', name: 'Animasi Plaza', img: 'pack-05.jpg', url: 'https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ' },
+            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: 'https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-' },
+            { id: '07', name: 'Animasi Stickman', img: 'pack-07.jpg', url: 'https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ' },
+            { id: '08', name: 'Animasi Kacaurus', img: 'pack-08.jpg', url: 'https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr' },
+            { id: '09', name: 'Roblox Style', img: 'pack-09.jpg', url: 'https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44' },
+            { id: '10', name: 'Animal Fact', img: 'pack-10.jpg', url: 'https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV' },
+            { id: '11', name: 'Animasi Minecraft', img: 'pack-11.jpg', url: 'https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr' },
+            { id: '12', name: 'Animasi Stickman Lidi', img: 'pack-12.jpg', url: 'https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM' },
+            { id: '13', name: 'Animasi Chibi', img: 'pack-13.jpg', url: 'https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g' },
+            { id: '14', name: 'Kisah Video Animasi', img: 'pack-14.jpg', url: 'https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq' },
+            { id: '15', name: 'Animasi Desa Lidi', img: 'pack-15.jpg', url: 'https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ' },
+            { id: '16', name: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', url: 'https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME' },
+            { id: '17', name: 'Animasi Kartun Kampung', img: 'pack-17.jpg', url: 'https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj' },
+            { id: '18', name: 'Animasi Chibi Bulat', img: 'pack-18.jpg', url: 'https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii' },
+            { id: '19', name: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', url: 'https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA' },
+            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
         ];
 
         // Render kad 20 pek animasi
         const packsGrid = document.getElementById('packs-grid');
         packsGrid.innerHTML = PACKS.map(p => `
             <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                <img src="https://placehold.co/600x360/f4f4f5/eab308?text=${encodeURIComponent(p.name)}" alt="${p.name}" class="w-full h-36 object-cover border-b border-zinc-200">
+                <img src="${p.img}" onerror="this.onerror=null;this.src='https://placehold.co/600x360/f4f4f5/eab308?text=${encodeURIComponent(p.name)}';" alt="${p.name}" class="w-full h-36 object-cover border-b border-zinc-200">
                 <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div>
                         <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #${p.id} • Google Drive</span>
@@ -495,7 +495,7 @@
             authForm.classList.add('hidden');
             tacForm.classList.remove('hidden');
             modalTitle.textContent = 'Sahkan Kod TAC';
-            modalSubtitle.textContent = 'Masukkan 6-digit kod yang dihantar ke Gmail anda.';
+            modalSubtitle.textContent = 'Masukkan kod TAC yang dihantar ke Gmail anda.';
             document.getElementById('auth-tac').value = '';
             document.getElementById('auth-tac').focus();
         }
@@ -702,9 +702,10 @@
             }
         }
 
-        // Hantar semula kod TAC / OTP
+        // Hantar semula kod TAC ke Gmail pengguna
         async function resendTacCode() {
             if (!pendingEmail || !supabaseClient) return;
+
             authMsg.classList.remove('hidden');
             try {
                 const { error } = await supabaseClient.auth.resend({
