@@ -360,7 +360,7 @@
         <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
             <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition">✕</button>
             <h3 id="modal-title" class="text-xl font-bold text-zinc-900">Log Masuk Ahli</h3>
-            <p class="text-sm text-zinc-600">Gunakan e-mel (Gmail) dan kata laluan anda. Tiada pengesahan e-mel diperlukan.</p>
+            <p id="modal-subtitle" class="text-sm text-zinc-600">Gunakan e-mel (Gmail) dan kata laluan anda.</p>
 
             <!-- Tab Log Masuk / Daftar Akaun -->
             <div class="grid grid-cols-2 gap-1 p-1 bg-zinc-100 rounded-xl border border-zinc-200">
@@ -374,6 +374,7 @@
 
             <div id="auth-msg" class="hidden text-sm p-3 rounded-lg border"></div>
 
+            <!-- Borang Utama: Log Masuk / Daftar -->
             <form id="auth-form" class="space-y-3">
                 <input type="email" id="auth-email" required="" placeholder="nama@gmail.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                 <input type="password" id="auth-password" required="" minlength="6" placeholder="Kata laluan (min. 6 aksara)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
@@ -383,6 +384,25 @@
                 <div class="text-center pt-1">
                     <button type="button" onclick="openForgotPasswordWhatsApp()" class="text-xs text-zinc-500 hover:text-zinc-900 underline cursor-pointer">
                         Lupa kata laluan? Hubungi Admin di WhatsApp
+                    </button>
+                </div>
+            </form>
+
+            <!-- Borang Langkah 2: Sahkan Kod TAC / OTP 6-Digit -->
+            <form id="tac-form" class="hidden space-y-3">
+                <div class="bg-yellow-400/15 border border-yellow-400/50 rounded-xl p-3 text-xs text-zinc-800">
+                    Kod pengesahan (TAC) 6-digit telah dihantar ke <strong id="tac-email-label"></strong>. Sila semak <i>Inbox</i> atau folder <i>Spam</i>.
+                </div>
+                <input type="text" id="auth-tac" required="" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Masukkan 6-digit Kod TAC" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-[0.4em] text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <button type="submit" id="tac-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 rounded-xl transition cursor-pointer">
+                    ✓ Sahkan Kod TAC &amp; Masuk
+                </button>
+                <div class="flex items-center justify-between text-xs pt-1">
+                    <button type="button" onclick="resendTacCode()" class="text-yellow-700 hover:text-yellow-800 font-semibold underline cursor-pointer">
+                        Hantar semula kod
+                    </button>
+                    <button type="button" onclick="backToAuthForm()" class="text-zinc-500 hover:text-zinc-900 underline cursor-pointer">
+                        Tukar e-mel
                     </button>
                 </div>
             </form>
@@ -450,6 +470,10 @@
 
         const modal = document.getElementById('auth-modal');
         const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const authForm = document.getElementById('auth-form');
+        const tacForm = document.getElementById('tac-form');
+        const tacEmailLabel = document.getElementById('tac-email-label');
         const authMsg = document.getElementById('auth-msg');
         const navAuthBtn = document.getElementById('nav-auth-btn');
         const memberDashboard = document.getElementById('member-dashboard');
@@ -463,21 +487,44 @@
         let currentUser = null;
         let hasPaid = false;
         let authMode = 'login';
+        let pendingEmail = '';
+
+        function showTacStep(email) {
+            pendingEmail = email;
+            tacEmailLabel.textContent = email;
+            authForm.classList.add('hidden');
+            tacForm.classList.remove('hidden');
+            modalTitle.textContent = 'Sahkan Kod TAC';
+            modalSubtitle.textContent = 'Masukkan 6-digit kod yang dihantar ke Gmail anda.';
+            document.getElementById('auth-tac').value = '';
+            document.getElementById('auth-tac').focus();
+        }
+
+        function backToAuthForm() {
+            tacForm.classList.add('hidden');
+            authForm.classList.remove('hidden');
+            authMsg.classList.add('hidden');
+            switchAuthTab(authMode);
+        }
 
         function switchAuthTab(mode) {
             authMode = mode;
             const tabLogin = document.getElementById('tab-login');
             const tabSignup = document.getElementById('tab-signup');
             const submitBtn = document.getElementById('auth-submit-btn');
+            tacForm.classList.add('hidden');
+            authForm.classList.remove('hidden');
 
             if (mode === 'login') {
                 modalTitle.textContent = 'Log Masuk Ahli';
+                modalSubtitle.textContent = 'Gunakan e-mel (Gmail) dan kata laluan anda.';
                 submitBtn.textContent = 'Log Masuk';
                 tabLogin.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
                 tabSignup.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
             } else {
                 modalTitle.textContent = 'Daftar Akaun Baru';
-                submitBtn.textContent = 'Daftar Sekarang';
+                modalSubtitle.textContent = 'Kami akan hantar kod TAC 6-digit untuk sahkan Gmail anda.';
+                submitBtn.textContent = 'Hantar Kod TAC & Daftar';
                 tabSignup.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
                 tabLogin.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
             }
@@ -501,7 +548,7 @@
                 openModal('register');
                 authMsg.classList.remove('hidden');
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/15 border-yellow-400/50 text-zinc-900';
-                authMsg.textContent = 'Sila log masuk dahulu sebelum membeli supaya kami boleh aktifkan akses pada akaun anda selepas pembayaran di WhatsApp.';
+                authMsg.textContent = 'Sila daftar/log masuk dahulu sebelum membeli supaya kami boleh aktifkan akses pada akaun anda selepas pembayaran di WhatsApp.';
                 return;
             }
             if (hasPaid) {
@@ -655,8 +702,26 @@
             }
         }
 
-        // Pengendali Borang Log Masuk / Daftar (E-mel + Kata Laluan)
-        document.getElementById('auth-form').addEventListener('submit', async function (e) {
+        // Hantar semula kod TAC / OTP
+        async function resendTacCode() {
+            if (!pendingEmail || !supabaseClient) return;
+            authMsg.classList.remove('hidden');
+            try {
+                const { error } = await supabaseClient.auth.resend({
+                    type: 'signup',
+                    email: pendingEmail
+                });
+                if (error) throw error;
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-700';
+                authMsg.textContent = 'Kod TAC baru telah dihantar semula ke ' + pendingEmail;
+            } catch (err) {
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
+                authMsg.textContent = 'Ralat hantar semula: ' + err.message;
+            }
+        }
+
+        // Pengendali Borang Log Masuk / Daftar (E-mel + Kata Laluan -> Kod TAC)
+        authForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
@@ -665,9 +730,15 @@
             authMsg.classList.remove('hidden');
 
             if (!supabaseClient) {
+                if (authMode === 'signup') {
+                    authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
+                    authMsg.textContent = 'Mod Demo: Masukkan sebarang 6 digit untuk uji pengesahan TAC.';
+                    showTacStep(email);
+                    return;
+                }
                 currentUser = { email };
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = authMode === 'signup' ? 'Daftar demo berjaya!' : 'Log masuk demo berjaya!';
+                authMsg.textContent = 'Log masuk demo berjaya!';
                 setTimeout(async () => {
                     closeModal();
                     await checkAccessStatus();
@@ -677,23 +748,41 @@
             }
 
             try {
-                let result;
                 if (authMode === 'signup') {
-                    result = await supabaseClient.auth.signUp({ email, password });
-                } else {
-                    result = await supabaseClient.auth.signInWithPassword({ email, password });
-                }
-                if (result.error) throw result.error;
+                    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+                    if (error) throw error;
 
-                if (result.data && result.data.user) {
-                    currentUser = result.data.user;
-                    closeModal();
-                    await checkAccessStatus();
-                    memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                    // Jika pengguna baru perlu sahkan kod TAC / OTP
+                    if (data && data.user && !data.session) {
+                        authMsg.classList.add('hidden');
+                        showTacStep(email);
+                        return;
+                    }
+                    // Jika Confirm Email dimatikan di Supabase (terus ada session)
+                    if (data && data.user) {
+                        currentUser = data.user;
+                        closeModal();
+                        await checkAccessStatus();
+                        memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                    }
                 } else {
-                    authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                    authMsg.textContent = 'Akaun berjaya didaftarkan! Sila Log Masuk sekarang.';
-                    switchAuthTab('login');
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                    if (error) {
+                        // Jika akaun belum disahkan TAC lagi, terus bawa ke skrin TAC
+                        if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
+                            authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
+                            authMsg.textContent = 'Akaun ini belum disahkan. Sila masukkan kod TAC dari Gmail anda (atau tekan "Hantar semula kod").';
+                            showTacStep(email);
+                            return;
+                        }
+                        throw error;
+                    }
+                    if (data && data.user) {
+                        currentUser = data.user;
+                        closeModal();
+                        await checkAccessStatus();
+                        memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                    }
                 }
             } catch (err) {
                 authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
@@ -701,7 +790,43 @@
             }
         });
 
-        // Auto-esan jika pengguna baru balik dari klik pautan e-mel Supabase
+        // Pengendali Pengesahan Kod TAC / OTP 6-Digit
+        tacForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const token = document.getElementById('auth-tac').value.trim();
+            if (!pendingEmail || token.length !== 6) return;
+
+            authMsg.classList.remove('hidden');
+
+            if (!supabaseClient) {
+                currentUser = { email: pendingEmail };
+                closeModal();
+                await checkAccessStatus();
+                memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({
+                    email: pendingEmail,
+                    token: token,
+                    type: 'signup'
+                });
+                if (error) throw error;
+
+                if (data && data.user) {
+                    currentUser = data.user;
+                    closeModal();
+                    await checkAccessStatus();
+                    memberDashboard.scrollIntoView({ behavior: 'smooth' });
+                }
+            } catch (err) {
+                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
+                authMsg.textContent = 'Kod TAC tidak sah atau telah tamat tempoh: ' + err.message;
+            }
+        });
+
+        // Auto-esan sesi Supabase sedia ada
         if (supabaseClient) {
             supabaseClient.auth.onAuthStateChange(async (_event, session) => {
                 if (session && session.user) {
