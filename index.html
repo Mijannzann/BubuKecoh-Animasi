@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="ms" class="scroll-smooth"><head>
+<html lang="ms" class="scroll-smooth">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bubu Kecoh — Bina Video Sinematik Dengan AI</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f4f4f5; /* Kelabu cerah */
+            background-color: #f4f4f5;
             color: #18181b;
         }
         .glow-bg {
@@ -49,7 +50,9 @@
     <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/80 backdrop-blur-xl transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-zinc-900 group">
-                <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black overflow-hidden ring-2 ring-zinc-900/10 group-hover:ring-yellow-400 transition-all duration-300"><img decoding="async" src="http://interactivelink.my/wp-content/uploads/userfilehosting/4491/892400CC-0919-456A-94D9-965E66AE8D81.PNG" style="max-width:100%;height:auto;" alt="Logo Bubu Kecoh"></div>
+                <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black overflow-hidden ring-2 ring-zinc-900/10 group-hover:ring-yellow-400 transition-all duration-300">
+                    <img decoding="async" src="http://interactivelink.my/wp-content/uploads/userfilehosting/4491/892400CC-0919-456A-94D9-965E66AE8D81.PNG" onerror="this.style.display='none';this.parentElement.innerText='BK';" style="max-width:100%;height:auto;" alt="Logo Bubu Kecoh">
+                </div>
                 <span>Bubu<span class="text-yellow-500">Kecoh</span></span>
             </a>
 
@@ -61,10 +64,10 @@
             </nav>
 
             <div class="flex items-center gap-3">
-                <button id="nav-auth-btn" onclick="openModal('login')" class="btn-press text-sm font-medium text-zinc-700 hover:text-zinc-950 px-3 py-2 rounded-xl hover:bg-zinc-100 transition">
+                <button id="nav-auth-btn" onclick="openModal('login')" class="btn-press text-sm font-medium text-zinc-700 hover:text-zinc-950 px-3 py-2 rounded-xl hover:bg-zinc-100 transition cursor-pointer">
                     Log Masuk
                 </button>
-                <button onclick="handleBuyClick()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-yellow-400/25 border-b-2 border-yellow-600/30">
+                <button onclick="handleBuyClick()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-yellow-400/25 border-b-2 border-yellow-600/30 cursor-pointer">
                     Dapatkan Akses
                 </button>
             </div>
@@ -146,7 +149,7 @@
                         <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-1.mp4</p>
                         <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-1.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <video src="demo-1.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
                     <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
@@ -161,7 +164,7 @@
                         <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-2.mp4</p>
                         <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-2.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <video src="demo-2.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
                     <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
@@ -176,7 +179,7 @@
                         <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-3.mp4</p>
                         <p class="text-[11px] text-zinc-400 mt-2">Video akan auto-main bila diupload ke GitHub/Vercel</p>
                     </div>
-                    <video src="demo-3.mp4" autoplay="" loop="" muted="" playsinline="" class="absolute inset-0 w-full h-full object-cover"></video>
+                    <video src="demo-3.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
                     <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge transition">
                         🔇 Tekan untuk bunyi
                     </div>
@@ -264,7 +267,7 @@
 
     <!-- Bahagian Papan Pemuka Ahli & Admin -->
     <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-100">
-        <div class="max-w-4xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-xl">
+        <div class="max-w-5xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-800 text-xs font-semibold">
                 <span id="member-email-display">ahli@emel.com</span>
             </div>
@@ -306,7 +309,7 @@
                     </div>
                 </div>
 
-                <!-- Senarai 20 Pek (Dijana secara kemas) -->
+                <!-- Senarai 20 Pek (Bentuk Potret 9:16, 4 Lajur Desktop) -->
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
@@ -314,7 +317,7 @@
                         </h3>
                         <span class="text-xs text-yellow-800 font-medium bg-yellow-400/20 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
                     </div>
-                    <div id="packs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
                 </div>
             </div>
 
@@ -358,7 +361,7 @@
     <!-- Modal Log Masuk / Daftar -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 transition-opacity">
         <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition">✕</button>
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 flex items-center justify-center transition cursor-pointer">✕</button>
             <h3 id="modal-title" class="text-xl font-bold text-zinc-900">Log Masuk Ahli</h3>
             <p id="modal-subtitle" class="text-sm text-zinc-600">Gunakan e-mel (Gmail) dan kata laluan anda.</p>
 
@@ -376,8 +379,8 @@
 
             <!-- Borang Utama: Log Masuk / Daftar -->
             <form id="auth-form" class="space-y-3">
-                <input type="email" id="auth-email" required="" placeholder="nama@gmail.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
-                <input type="password" id="auth-password" required="" minlength="6" placeholder="Kata laluan (min. 6 aksara)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <input type="email" id="auth-email" required placeholder="nama@gmail.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <input type="password" id="auth-password" required minlength="6" placeholder="Kata laluan (min. 6 aksara)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                 <button type="submit" id="auth-submit-btn" class="w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer">
                     Log Masuk
                 </button>
@@ -388,12 +391,12 @@
                 </div>
             </form>
 
-            <!-- Borang Langkah 2: Sahkan Kod TAC / OTP 8-Digit -->
+            <!-- Borang Langkah 2: Sahkan Kod TAC / OTP 6-8 Digit -->
             <form id="tac-form" class="hidden space-y-3">
                 <div class="bg-yellow-400/15 border border-yellow-400/50 rounded-xl p-3 text-xs text-zinc-800">
                     Kod pengesahan (TAC) telah dihantar ke <strong id="tac-email-label"></strong>. Sila semak <i>Inbox</i> atau folder <i>Spam</i>.
                 </div>
-                <input type="text" id="auth-tac" required="" maxlength="8" inputmode="numeric" pattern="[0-9]{6,8}" placeholder="Masukkan Kod TAC (6–8 digit)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-[0.3em] text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <input type="text" id="auth-tac" required maxlength="8" inputmode="numeric" pattern="[0-9]{6,8}" placeholder="Masukkan Kod TAC" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-[0.3em] text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                 <button type="submit" id="tac-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 rounded-xl transition cursor-pointer">
                     ✓ Sahkan Kod TAC &amp; Masuk
                 </button>
@@ -411,10 +414,10 @@
 
     <script>
         // ============================================================
-        // 1. TETAPAN PENTING ANDA (TUKAR DI SINI)
+        // 1. TETAPAN PENTING ANDA
         // ============================================================
-        const WHATSAPP_NUMBER = '60139129062';          // Nombor WhatsApp anda (format 60..., tanpa + atau -)
-        const ADMIN_EMAIL = 'mijannzann@gmail.com'; // E-mel Admin khas anda (HANYA e-mel ini nampak Admin Mode)
+        const WHATSAPP_NUMBER = '60139129062';
+        const ADMIN_EMAIL = 'mijannzann@gmail.com';
         const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
         // ============================================================
@@ -425,419 +428,358 @@
             { id: '03', name: 'Gaya Stickman', img: 'pack-03.jpg', url: 'https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2' },
             { id: '04', name: 'Kelir Malam', img: 'pack-04.jpg', url: 'https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl' },
             { id: '05', name: 'Animasi Plaza', img: 'pack-05.jpg', url: 'https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ' },
-            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: 'https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-' },
-            { id: '07', name: 'Animasi Stickman', img: 'pack-07.jpg', url: 'https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ' },
-            { id: '08', name: 'Animasi Kacaurus', img: 'pack-08.jpg', url: 'https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr' },
-            { id: '09', name: 'Roblox Style', img: 'pack-09.jpg', url: 'https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44' },
-            { id: '10', name: 'Animal Fact', img: 'pack-10.jpg', url: 'https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV' },
-            { id: '11', name: 'Animasi Minecraft', img: 'pack-11.jpg', url: 'https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr' },
-            { id: '12', name: 'Animasi Stickman Lidi', img: 'pack-12.jpg', url: 'https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM' },
-            { id: '13', name: 'Animasi Chibi', img: 'pack-13.jpg', url: 'https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g' },
-            { id: '14', name: 'Kisah Video Animasi', img: 'pack-14.jpg', url: 'https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq' },
-            { id: '15', name: 'Animasi Desa Lidi', img: 'pack-15.jpg', url: 'https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ' },
-            { id: '16', name: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', url: 'https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME' },
-            { id: '17', name: 'Animasi Kartun Kampung', img: 'pack-17.jpg', url: 'https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj' },
-            { id: '18', name: 'Animasi Chibi Bulat', img: 'pack-18.jpg', url: 'https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii' },
-            { id: '19', name: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', url: 'https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA' },
-            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
+            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: 'https://drive.google.com/' },
+            { id: '07', name: 'Pek Animasi #07', img: 'pack-07.jpg', url: 'https://drive.google.com/' },
+            { id: '08', name: 'Pek Animasi #08', img: 'pack-08.jpg', url: 'https://drive.google.com/' },
+            { id: '09', name: 'Pek Animasi #09', img: 'pack-09.jpg', url: 'https://drive.google.com/' },
+            { id: '10', name: 'Pek Animasi #10', img: 'pack-10.jpg', url: 'https://drive.google.com/' },
+            { id: '11', name: 'Pek Animasi #11', img: 'pack-11.jpg', url: 'https://drive.google.com/' },
+            { id: '12', name: 'Pek Animasi #12', img: 'pack-12.jpg', url: 'https://drive.google.com/' },
+            { id: '13', name: 'Pek Animasi #13', img: 'pack-13.jpg', url: 'https://drive.google.com/' },
+            { id: '14', name: 'Pek Animasi #14', img: 'pack-14.jpg', url: 'https://drive.google.com/' },
+            { id: '15', name: 'Pek Animasi #15', img: 'pack-15.jpg', url: 'https://drive.google.com/' },
+            { id: '16', name: 'Pek Animasi #16', img: 'pack-16.jpg', url: 'https://drive.google.com/' },
+            { id: '17', name: 'Pek Animasi #17', img: 'pack-17.jpg', url: 'https://drive.google.com/' },
+            { id: '18', name: 'Pek Animasi #18', img: 'pack-18.jpg', url: 'https://drive.google.com/' },
+            { id: '19', name: 'Pek Animasi #19', img: 'pack-19.jpg', url: 'https://drive.google.com/' },
+            { id: '20', name: 'Pek Animasi #20', img: 'pack-20.jpg', url: 'https://drive.google.com/' }
         ];
 
-        // Render kad 20 pek animasi (bentuk potret menegak 9:16)
+        // Jana kad 20 pek animasi dalam bentuk POTRET (aspect-[9/16])
         const packsGrid = document.getElementById('packs-grid');
-        packsGrid.innerHTML = PACKS.map(p => `
-            <div class="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden flex flex-col hover:border-yellow-400 transition">
-                <div class="relative w-full aspect-[9/16] bg-zinc-200 overflow-hidden border-b border-zinc-200">
-                    <img src="${p.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(p.name)}';" alt="${p.name}" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                    <div>
-                        <span class="text-[11px] font-semibold text-yellow-700 uppercase">Pek #${p.id} • Google Drive</span>
-                        <h4 class="font-bold text-zinc-900 mt-0.5">${p.name}</h4>
+        if (packsGrid) {
+            packsGrid.innerHTML = PACKS.map(pack => `
+                <a href="${pack.url}" target="_blank" rel="noopener noreferrer" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm">
+                    <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
+                        <img src="${pack.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
-                    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl transition">
-                        Buka Folder →
-                    </a>
-                </div>
-            </div>
-        `).join('');
+                    <div class="p-3.5 flex flex-col flex-1 justify-between space-y-2.5">
+                        <div>
+                            <p class="text-[10px] font-bold text-yellow-700 uppercase tracking-wider">PEK #${pack.id} • GOOGLE DRIVE</p>
+                            <h4 class="text-sm font-bold text-zinc-900 mt-0.5 leading-snug">${pack.name}</h4>
+                        </div>
+                        <div class="w-full bg-yellow-400 group-hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2 rounded-xl text-center transition">
+                            Buka Folder →
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
 
+        // Inisialisasi Supabase
         let supabaseClient = null;
         try {
-            if (typeof supabase !== 'undefined' && SUPABASE_URL && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
-                supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
         } catch (err) {
-            console.error('Supabase init error:', err);
+            console.error('Ralat Supabase:', err);
         }
-
-        const modal = document.getElementById('auth-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalSubtitle = document.getElementById('modal-subtitle');
-        const authForm = document.getElementById('auth-form');
-        const tacForm = document.getElementById('tac-form');
-        const tacEmailLabel = document.getElementById('tac-email-label');
-        const authMsg = document.getElementById('auth-msg');
-        const navAuthBtn = document.getElementById('nav-auth-btn');
-        const memberDashboard = document.getElementById('member-dashboard');
-        const memberEmailDisplay = document.getElementById('member-email-display');
-        const statusUnpaid = document.getElementById('status-unpaid');
-        const statusPaid = document.getElementById('status-paid');
-        const adminPanel = document.getElementById('admin-panel');
-        const adminMsg = document.getElementById('admin-msg');
-        const adminUsersList = document.getElementById('admin-users-list');
 
         let currentUser = null;
-        let hasPaid = false;
         let authMode = 'login';
-        let pendingEmail = '';
+        let pendingTacEmail = '';
 
-        function showTacStep(email) {
-            pendingEmail = email;
-            tacEmailLabel.textContent = email;
-            authForm.classList.add('hidden');
-            tacForm.classList.remove('hidden');
-            modalTitle.textContent = 'Sahkan Kod TAC';
-            modalSubtitle.textContent = 'Masukkan kod TAC yang dihantar ke Gmail anda.';
-            document.getElementById('auth-tac').value = '';
-            document.getElementById('auth-tac').focus();
+        // Toggle bunyi video demo
+        function toggleVideoSound(container) {
+            const video = container.querySelector('video');
+            const badge = container.querySelector('.sound-badge');
+            if (!video) return;
+            video.muted = !video.muted;
+            if (badge) {
+                badge.textContent = video.muted ? '🔇 Tekan untuk bunyi' : '🔊 Bunyi aktif';
+            }
         }
 
-        function backToAuthForm() {
-            tacForm.classList.add('hidden');
-            authForm.classList.remove('hidden');
-            authMsg.classList.add('hidden');
-            switchAuthTab(authMode);
+        // Modal & Tab Auth
+        function openModal(mode = 'login') {
+            const modal = document.getElementById('auth-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchAuthTab(mode);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('auth-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function switchAuthTab(mode) {
             authMode = mode;
             const tabLogin = document.getElementById('tab-login');
             const tabSignup = document.getElementById('tab-signup');
+            const title = document.getElementById('modal-title');
             const submitBtn = document.getElementById('auth-submit-btn');
-            tacForm.classList.add('hidden');
+            const authForm = document.getElementById('auth-form');
+            const tacForm = document.getElementById('tac-form');
+
             authForm.classList.remove('hidden');
+            tacForm.classList.add('hidden');
+            hideAuthMsg();
 
             if (mode === 'login') {
-                modalTitle.textContent = 'Log Masuk Ahli';
-                modalSubtitle.textContent = 'Gunakan e-mel (Gmail) dan kata laluan anda.';
-                submitBtn.textContent = 'Log Masuk';
                 tabLogin.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
                 tabSignup.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
+                title.textContent = 'Log Masuk Ahli';
+                submitBtn.textContent = 'Log Masuk';
             } else {
-                modalTitle.textContent = 'Daftar Akaun Baru';
-                modalSubtitle.textContent = 'Kami akan hantar kod TAC 6-digit untuk sahkan Gmail anda.';
-                submitBtn.textContent = 'Hantar Kod TAC & Daftar';
                 tabSignup.className = 'py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm transition cursor-pointer';
                 tabLogin.className = 'py-2 text-xs font-bold rounded-lg text-zinc-500 hover:text-zinc-900 transition cursor-pointer';
+                title.textContent = 'Daftar Akaun Baru';
+                submitBtn.textContent = 'Hantar Kod TAC & Daftar';
             }
-            authMsg.classList.add('hidden');
         }
 
-        function openModal(mode) {
-            switchAuthTab(mode === 'register' ? 'signup' : 'login');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Logik butang Beli: Wajib login dulu -> kalau belum bayar, auto buka WhatsApp
-        function handleBuyClick() {
-            if (!currentUser) {
-                openModal('register');
-                authMsg.classList.remove('hidden');
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/15 border-yellow-400/50 text-zinc-900';
-                authMsg.textContent = 'Sila daftar/log masuk dahulu sebelum membeli supaya kami boleh aktifkan akses pada akaun anda selepas pembayaran di WhatsApp.';
-                return;
-            }
-            if (hasPaid) {
-                memberDashboard.scrollIntoView({ behavior: 'smooth' });
+        function showAuthMsg(text, isError = false) {
+            const el = document.getElementById('auth-msg');
+            if (!el) return;
+            el.textContent = text;
+            el.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-700', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+            if (isError) {
+                el.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
             } else {
-                goToWhatsAppPayment();
+                el.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
             }
         }
 
-        function goToWhatsAppPayment() {
-            if (!currentUser) return openModal('login');
-            const msg = encodeURIComponent(`Salam Admin Bubu Kecoh, saya nak beli Akses Penuh 20 Pek Animasi (RM35).\n\nE-mel akaun saya: ${currentUser.email}\n\nBoleh berikan nombor akaun / QR untuk pembayaran?`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-            memberDashboard.scrollIntoView({ behavior: 'smooth' });
+        function hideAuthMsg() {
+            const el = document.getElementById('auth-msg');
+            if (el) el.classList.add('hidden');
         }
 
-        function openForgotPasswordWhatsApp() {
-            const email = document.getElementById('auth-email').value.trim();
-            const text = email
-                ? `Salam Admin Bubu Kecoh, saya lupa kata laluan untuk akaun e-mel: ${email}. Boleh bantu reset?`
-                : 'Salam Admin Bubu Kecoh, saya lupa kata laluan akaun saya. Boleh bantu reset?';
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        function backToAuthForm() {
+            document.getElementById('tac-form').classList.add('hidden');
+            document.getElementById('auth-form').classList.remove('hidden');
+            hideAuthMsg();
         }
 
-        // Semak status akses daripada Supabase (atau mod demo tempatan)
-        async function checkAccessStatus() {
-            if (!currentUser) return;
-            const email = currentUser.email.toLowerCase();
-
-            if (email === ADMIN_EMAIL.toLowerCase()) {
-                hasPaid = true;
-                updateDashboardUI();
-                return;
-            }
-
-            if (supabaseClient) {
-                const { data } = await supabaseClient
-                    .from('members')
-                    .select('is_approved')
-                    .eq('email', email)
-                    .maybeSingle();
-                hasPaid = !!(data && data.is_approved);
-            } else {
-                const demoApproved = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
-                hasPaid = demoApproved.includes(email);
-            }
-            updateDashboardUI();
-        }
-
-        function updateDashboardUI() {
-            if (currentUser) {
-                const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-                navAuthBtn.textContent = isAdmin ? 'Admin Mode' : 'Akaun Saya';
-                navAuthBtn.onclick = () => memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                memberDashboard.classList.remove('hidden');
-                memberEmailDisplay.textContent = (isAdmin ? '🛡️ ADMIN: ' : 'Log masuk sebagai: ') + currentUser.email;
-
-                if (hasPaid || isAdmin) {
-                    statusUnpaid.classList.add('hidden');
-                    statusPaid.classList.remove('hidden');
-                } else {
-                    statusUnpaid.classList.remove('hidden');
-                    statusPaid.classList.add('hidden');
-                }
-
-                if (isAdmin) {
-                    adminPanel.classList.remove('hidden');
-                    loadAdminUsersList();
-                } else {
-                    adminPanel.classList.add('hidden');
-                }
-            } else {
-                navAuthBtn.textContent = 'Log Masuk';
-                navAuthBtn.onclick = () => openModal('login');
-                memberDashboard.classList.add('hidden');
-                adminPanel.classList.add('hidden');
-            }
-        }
-
-        // Fungsi Admin: Accept atau Tarik Akses e-mel pembeli
-        async function adminApproveEmail(approve) {
-            const target = document.getElementById('admin-target-email').value.trim().toLowerCase();
-            if (!target) return;
-
-            adminMsg.classList.remove('hidden');
-            if (supabaseClient) {
-                const { error } = await supabaseClient
-                    .from('members')
-                    .upsert({ email: target, is_approved: approve }, { onConflict: 'email' });
-                if (error) {
-                    adminMsg.className = 'text-xs font-medium p-2.5 rounded-lg bg-red-50 text-red-700 border border-red-200';
-                    adminMsg.textContent = 'Ralat: ' + error.message;
-                    return;
-                }
-            } else {
-                let list = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
-                if (approve && !list.includes(target)) list.push(target);
-                if (!approve) list = list.filter(e => e !== target);
-                localStorage.setItem('bubu_approved_emails', JSON.stringify(list));
-            }
-
-            adminMsg.className = 'text-xs font-medium p-2.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
-            adminMsg.textContent = approve
-                ? `Berjaya! Akaun ${target} kini sudah DITERIMA & dapat akses penuh.`
-                : `Akses untuk ${target} telah ditarik balik.`;
-            document.getElementById('admin-target-email').value = '';
-            loadAdminUsersList();
-        }
-
-        async function loadAdminUsersList() {
-            if (supabaseClient) {
-                const { data } = await supabaseClient.from('members').select('email, is_approved').order('email');
-                if (!data || data.length === 0) {
-                    adminUsersList.innerHTML = '<p class="text-zinc-500">Belum ada ahli dalam senarai.</p>';
-                    return;
-                }
-                adminUsersList.innerHTML = data.map(u => `
-                    <div class="flex items-center justify-between bg-white border border-zinc-200 rounded-xl px-3 py-2">
-                        <span class="font-medium text-zinc-800">${u.email}</span>
-                        <span class="px-2 py-0.5 rounded-full font-bold ${u.is_approved ? 'bg-emerald-100 text-emerald-700' : 'bg-zinc-200 text-zinc-600'}">
-                            ${u.is_approved ? 'AKTIF' : 'BELUM BAYAR'}
-                        </span>
-                    </div>
-                `).join('');
-            } else {
-                const list = JSON.parse(localStorage.getItem('bubu_approved_emails') || '[]');
-                adminUsersList.innerHTML = list.length
-                    ? list.map(e => `<div class="flex items-center justify-between bg-white border border-zinc-200 rounded-xl px-3 py-2"><span class="font-medium text-zinc-800">${e}</span><span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700">AKTIF (Demo)</span></div>`).join('')
-                    : '<p class="text-zinc-500">Mod Demo: Belum ada e-mel yang diaktifkan.</p>';
-            }
-        }
-
-        function logoutUser() {
-            if (supabaseClient) supabaseClient.auth.signOut();
-            currentUser = null;
-            hasPaid = false;
-            updateDashboardUI();
-        }
-
-        function toggleVideoSound(card) {
-            const video = card.querySelector('video');
-            const badge = card.querySelector('.sound-badge');
-            if (!video) return;
-
-            video.muted = !video.muted;
-            if (badge) {
-                badge.textContent = video.muted ? '🔇 Tekan untuk bunyi' : '🔊 Bunyi aktif';
-            }
-            if (!video.muted) {
-                video.play().catch(() => {});
-            }
-        }
-
-        // Hantar semula kod TAC ke Gmail pengguna
-        async function resendTacCode() {
-            if (!pendingEmail || !supabaseClient) return;
-
-            authMsg.classList.remove('hidden');
-            try {
-                const { error } = await supabaseClient.auth.resend({
-                    type: 'signup',
-                    email: pendingEmail
-                });
-                if (error) throw error;
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-700';
-                authMsg.textContent = 'Kod TAC baru telah dihantar semula ke ' + pendingEmail;
-            } catch (err) {
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
-                authMsg.textContent = 'Ralat hantar semula: ' + err.message;
-            }
-        }
-
-        // Pengendali Borang Log Masuk / Daftar (E-mel + Kata Laluan -> Kod TAC)
-        authForm.addEventListener('submit', async function (e) {
+        // Hantar borang Log Masuk / Daftar
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!supabaseClient) return showAuthMsg('Sistem pangkalan data gagal dimuatkan.', true);
+
             const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
-            if (!email || !password) return;
+            const btn = document.getElementById('auth-submit-btn');
 
-            authMsg.classList.remove('hidden');
-
-            if (!supabaseClient) {
-                if (authMode === 'signup') {
-                    authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                    authMsg.textContent = 'Mod Demo: Masukkan sebarang 6 digit untuk uji pengesahan TAC.';
-                    showTacStep(email);
-                    return;
-                }
-                currentUser = { email };
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                authMsg.textContent = 'Log masuk demo berjaya!';
-                setTimeout(async () => {
-                    closeModal();
-                    await checkAccessStatus();
-                    memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                }, 400);
-                return;
-            }
+            btn.disabled = true;
+            btn.textContent = 'Memproses...';
+            hideAuthMsg();
 
             try {
-                if (authMode === 'signup') {
+                if (authMode === 'login') {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    currentUser = data.user;
+                    closeModal();
+                    updateUIForLoggedInUser();
+                } else {
                     const { data, error } = await supabaseClient.auth.signUp({ email, password });
                     if (error) throw error;
-
-                    // Jika pengguna baru perlu sahkan kod TAC / OTP
-                    if (data && data.user && !data.session) {
-                        authMsg.classList.add('hidden');
-                        showTacStep(email);
-                        return;
-                    }
-                    // Jika Confirm Email dimatikan di Supabase (terus ada session)
-                    if (data && data.user) {
-                        currentUser = data.user;
-                        closeModal();
-                        await checkAccessStatus();
-                        memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                    }
-                } else {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                    if (error) {
-                        // Jika akaun belum disahkan TAC lagi, terus bawa ke skrin TAC
-                        if (error.message && error.message.toLowerCase().includes('email not confirmed')) {
-                            authMsg.className = 'text-sm p-3 rounded-lg border bg-yellow-400/20 border-yellow-400/60 text-zinc-900';
-                            authMsg.textContent = 'Akaun ini belum disahkan. Sila masukkan kod TAC dari Gmail anda (atau tekan "Hantar semula kod").';
-                            showTacStep(email);
-                            return;
-                        }
-                        throw error;
-                    }
-                    if (data && data.user) {
-                        currentUser = data.user;
-                        closeModal();
-                        await checkAccessStatus();
-                        memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                    }
+                    pendingTacEmail = email;
+                    document.getElementById('tac-email-label').textContent = email;
+                    document.getElementById('auth-form').classList.add('hidden');
+                    document.getElementById('tac-form').classList.remove('hidden');
+                    showAuthMsg('Kod TAC telah dihantar ke Gmail anda. Sila masukkan kod tersebut.', false);
                 }
             } catch (err) {
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
-                authMsg.textContent = 'Ralat: ' + err.message;
+                showAuthMsg(err.message || 'Berlaku ralat. Sila cuba lagi.', true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = authMode === 'login' ? 'Log Masuk' : 'Hantar Kod TAC & Daftar';
             }
         });
 
-        // Pengendali Pengesahan Kod TAC / OTP 6-Digit
-        tacForm.addEventListener('submit', async function (e) {
+        // Sahkan Kod TAC
+        document.getElementById('tac-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!supabaseClient || !pendingTacEmail) return;
+
             const token = document.getElementById('auth-tac').value.trim();
-            if (!pendingEmail || token.length !== 6) return;
-
-            authMsg.classList.remove('hidden');
-
-            if (!supabaseClient) {
-                currentUser = { email: pendingEmail };
-                closeModal();
-                await checkAccessStatus();
-                memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
+            const btn = document.getElementById('tac-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Mengesahkan...';
+            hideAuthMsg();
 
             try {
                 const { data, error } = await supabaseClient.auth.verifyOtp({
-                    email: pendingEmail,
+                    email: pendingTacEmail,
                     token: token,
                     type: 'signup'
                 });
                 if (error) throw error;
-
-                if (data && data.user) {
-                    currentUser = data.user;
-                    closeModal();
-                    await checkAccessStatus();
-                    memberDashboard.scrollIntoView({ behavior: 'smooth' });
-                }
+                currentUser = data.user;
+                closeModal();
+                updateUIForLoggedInUser();
             } catch (err) {
-                authMsg.className = 'text-sm p-3 rounded-lg border bg-red-50 border-red-300 text-red-700';
-                authMsg.textContent = 'Kod TAC tidak sah atau telah tamat tempoh: ' + err.message;
+                showAuthMsg('Kod TAC tidak sah atau telah tamat tempoh. Sila semak semula.', true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✓ Sahkan Kod TAC & Masuk';
             }
         });
 
-        // Auto-esan sesi Supabase sedia ada
-        if (supabaseClient) {
-            supabaseClient.auth.onAuthStateChange(async (_event, session) => {
-                if (session && session.user) {
-                    currentUser = session.user;
-                    await checkAccessStatus();
-                }
-            });
+        // Hantar semula Kod TAC
+        async function resendTacCode() {
+            if (!supabaseClient || !pendingTacEmail) return;
+            try {
+                const { error } = await supabaseClient.auth.resend({
+                    type: 'signup',
+                    email: pendingTacEmail
+                });
+                if (error) throw error;
+                showAuthMsg('Kod TAC baru telah dihantar semula ke ' + pendingTacEmail, false);
+            } catch (err) {
+                showAuthMsg(err.message || 'Gagal menghantar semula kod.', true);
+            }
         }
-    </script>
 
-</body></html>
+        function openForgotPasswordWhatsApp() {
+            const msg = encodeURIComponent('Salam Admin Bubu Kecoh, saya lupa kata laluan akaun saya.');
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        function handleBuyClick() {
+            if (currentUser) {
+                document.getElementById('member-dashboard').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                openModal('signup');
+            }
+        }
+
+        function goToWhatsAppPayment() {
+            const email = currentUser ? currentUser.email : '';
+            const msg = encodeURIComponent(`Salam Admin Bubu Kecoh! Saya nak beli akses penuh 20 Pek Animasi (RM35).\n\nE-mel akaun saya: ${email}`);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        async function updateUIForLoggedInUser() {
+            if (!currentUser) return;
+            const navBtn = document.getElementById('nav-auth-btn');
+            if (navBtn) navBtn.textContent = 'Akaun Saya';
+
+            const dashboard = document.getElementById('member-dashboard');
+            dashboard.classList.remove('hidden');
+            document.getElementById('member-email-display').textContent = currentUser.email;
+
+            if (currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                document.getElementById('admin-panel').classList.remove('hidden');
+                loadAdminUsersList();
+            } else {
+                document.getElementById('admin-panel').classList.add('hidden');
+            }
+
+            await checkAccessStatus();
+            dashboard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function checkAccessStatus() {
+            if (!supabaseClient || !currentUser) return;
+            const unpaidEl = document.getElementById('status-unpaid');
+            const paidEl = document.getElementById('status-paid');
+
+            if (currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                unpaidEl.classList.add('hidden');
+                paidEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('is_approved')
+                    .eq('email', currentUser.email.toLowerCase())
+                    .maybeSingle();
+
+                if (!error && data && data.is_approved === true) {
+                    unpaidEl.classList.add('hidden');
+                    paidEl.classList.remove('hidden');
+                } else {
+                    paidEl.classList.add('hidden');
+                    unpaidEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Ralat semak akses:', err);
+            }
+        }
+
+        async function adminApproveEmail(approve) {
+            const targetInput = document.getElementById('admin-target-email');
+            const msgEl = document.getElementById('admin-msg');
+            const email = targetInput.value.trim().toLowerCase();
+
+            if (!email) {
+                msgEl.textContent = 'Sila masukkan e-mel pembeli dahulu.';
+                msgEl.className = 'text-xs font-medium p-2.5 rounded-lg bg-red-50 text-red-700 block';
+                return;
+            }
+
+            try {
+                const { error } = await supabaseClient
+                    .from('members')
+                    .upsert({ email, is_approved: approve, updated_at: new Date().toISOString() }, { onConflict: 'email' });
+
+                if (error) throw error;
+                msgEl.textContent = approve
+                    ? `✓ Berjaya! Akses untuk ${email} telah diaktifkan.`
+                    : `✕ Akses untuk ${email} telah ditarik balik.`;
+                msgEl.className = 'text-xs font-medium p-2.5 rounded-lg bg-emerald-50 text-emerald-700 block';
+                targetInput.value = '';
+                loadAdminUsersList();
+            } catch (err) {
+                msgEl.textContent = 'Ralat: ' + (err.message || 'Gagal mengemas kini pangkalan data.');
+                msgEl.className = 'text-xs font-medium p-2.5 rounded-lg bg-red-50 text-red-700 block';
+            }
+        }
+
+        async function loadAdminUsersList() {
+            const listEl = document.getElementById('admin-users-list');
+            if (!listEl || !supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('members')
+                    .select('*')
+                    .order('updated_at', { ascending: false })
+                    .limit(20);
+
+                if (error || !data || data.length === 0) {
+                    listEl.innerHTML = '<p class="text-zinc-500">Belum ada rekod pembeli yang disahkan.</p>';
+                    return;
+                }
+                listEl.innerHTML = data.map(m => `
+                    <div class="flex items-center justify-between bg-white border border-zinc-200 rounded-xl px-3.5 py-2">
+                        <span class="font-medium text-zinc-800">${m.email}</span>
+                        <span class="font-bold ${m.is_approved ? 'text-emerald-600' : 'text-red-500'}">
+                            ${m.is_approved ? '✓ Aktif' : '✕ Disekat'}
+                        </span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function logoutUser() {
+            if (supabaseClient) await supabaseClient.auth.signOut();
+            currentUser = null;
+            document.getElementById('member-dashboard').classList.add('hidden');
+            const navBtn = document.getElementById('nav-auth-btn');
+            if (navBtn) navBtn.textContent = 'Log Masuk';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Semak sesi semasa halaman dibuka
+        window.addEventListener('load', async () => {
+            if (!supabaseClient) return;
+            const { data } = await supabaseClient.auth.getSession();
+            if (data && data.session && data.session.user) {
+                currentUser = data.session.user;
+                updateUIForLoggedInUser();
+            }
+        });
+    </script>
+</body>
+</html>
