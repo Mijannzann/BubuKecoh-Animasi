@@ -1,4 +1,5 @@
-<!doctype html>
+<!-- ... existing code ... -->
+    <!-- Hero Section --><!doctype html>
 <html lang="ms" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -255,100 +256,24 @@
 
     <!-- Kurikulum / Harga -->
     <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
-        <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border border-zinc-200/90 rounded-3xl p-8 shadow-lg">
-            <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
-            <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
-            <div class="text-5xl font-black text-zinc-900">RM35 <span class="text-base font-medium text-zinc-500">/ sekali bayar</span></div>
-            <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
-                Beli via WhatsApp (Log Masuk Dulu) →
-            </button>
-        </div>
-    </section>
-
-    <!-- Bahagian Papan Pemuka Ahli & Admin -->
-    <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-100">
-        <div class="max-w-5xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-800 text-xs font-semibold">
-                <span id="member-email-display">ahli@emel.com</span>
-            </div>
-            <h2 class="text-2xl font-bold text-zinc-900">Papan Pemuka Ahli</h2>
-
-            <!-- Status: Belum Diaktifkan -->
-            <div id="status-unpaid" class="space-y-4">
-                <p class="text-zinc-600 text-sm max-w-lg mx-auto">Akaun anda sudah log masuk, tetapi akses belum diaktifkan. Tekan butang di bawah untuk membuat pembayaran di WhatsApp. Selepas pembayaran disahkan, Admin akan aktifkan akaun anda secara automatik.</p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <button onclick="goToWhatsAppPayment()" class="btn-press bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-3.5 rounded-xl transition cursor-pointer shadow-md">
-                        💬 Hantar Bukti &amp; Bayar di WhatsApp (RM35)
-                    </button>
-                    <button onclick="checkAccessStatus()" class="btn-press bg-zinc-200 hover:bg-zinc-300 text-zinc-800 font-semibold px-5 py-3.5 rounded-xl text-sm transition cursor-pointer">
-                        🔄 Semak Status Akses
-                    </button>
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Bahagian Pratonton 20 Pek (Awam / Sebelum Beli) -->
+            <div class="space-y-6">
+                <div class="text-center space-y-2 max-w-2xl mx-auto">
+                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Apa Yang Anda Dapat</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Pratonton 20 Pek Animasi</h2>
+                    <p class="text-zinc-600 text-sm sm:text-base">Lihat kesemua 20 pek animasi yang anda akan terima secara penuh selepas membuat pembayaran. Pautan muat turun Google Drive akan dibuka serta-merta selepas akaun anda disahkan.</p>
                 </div>
+                <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
             </div>
 
-            <!-- Status: Sudah Diaktifkan (Akses Penuh) -->
-            <div id="status-paid" class="hidden space-y-8 text-left">
-                <div class="p-4 rounded-xl bg-yellow-400/15 border border-yellow-400/50 text-zinc-900 text-sm text-center font-medium">
-                    ✓ Akaun anda telah disahkan oleh Admin! Anda kini mempunyai akses penuh kepada tutorial dan kesemua 20 pek animasi.
-                </div>
-
-                <!-- Video Cara Download & Guna Skill -->
-                <div class="space-y-3">
-                    <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                        <span>🎬</span> Video Panduan: Cara Download &amp; Guna Skill
-                    </h3>
-                    <div class="relative w-full rounded-2xl overflow-hidden border border-yellow-400 bg-zinc-50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <div class="space-y-2 text-center sm:text-left">
-                            <span class="inline-block text-[11px] font-semibold text-yellow-800 bg-yellow-400/20 px-3 py-1 rounded-full uppercase">Tutorial Rasmi • Google Drive</span>
-                            <h4 class="text-xl font-bold text-zinc-900">Tonton Video Cara Download &amp; Guna Skill</h4>
-                            <p class="text-sm text-zinc-600 max-w-lg">Klik butang di sebelah untuk membuka folder Google Drive yang mengandungi video panduan lengkap langkah demi langkah.</p>
-                        </div>
-                        <a href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2">
-                            <span>▶</span> Buka Video Tutorial
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Senarai 20 Pek (Bentuk Potret 9:16, 4 Lajur Desktop) -->
-                <div class="space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                            <span>📁</span> Koleksi 20 Pek Animasi (Google Drive)
-                        </h3>
-                        <span class="text-xs text-yellow-800 font-medium bg-yellow-400/20 px-3 py-1 rounded-full w-fit">Klik mana-mana kad untuk muat turun</span>
-                    </div>
-                    <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-                </div>
-            </div>
-
-            <!-- PANEL ADMIN (Hanya muncul untuk e-mel ADMIN_EMAIL) -->
-            <div id="admin-panel" class="hidden text-left border-t-2 border-dashed border-zinc-300 pt-6 mt-6 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest bg-zinc-900 text-yellow-400 px-2.5 py-1 rounded-full">Admin Mode</span>
-                        <h3 class="text-lg font-bold text-zinc-900 mt-1">Urus &amp; Accept Akaun Pembeli</h3>
-                    </div>
-                </div>
-
-                <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3">
-                    <p class="text-xs text-zinc-600">Masukkan e-mel pembeli yang sudah bayar di WhatsApp untuk terus aktifkan akses mereka:</p>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="email" id="admin-target-email" placeholder="emel.pembeli@gmail.com" class="flex-1 bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
-                        <button onclick="adminApproveEmail(true)" class="btn-press bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
-                            ✓ Accept / Beri Akses
-                        </button>
-                        <button onclick="adminApproveEmail(false)" class="btn-press bg-red-500 hover:bg-red-400 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
-                            ✕ Tarik Akses
-                        </button>
-                    </div>
-                    <p id="admin-msg" class="hidden text-xs font-medium p-2.5 rounded-lg"></p>
-                </div>
-
-                <div id="admin-users-list" class="space-y-2 text-xs"></div>
-            </div>
-
-            <div class="pt-2">
-                <button onclick="logoutUser()" class="text-xs text-zinc-500 hover:text-zinc-900 underline cursor-pointer">Log Keluar</button>
+            <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border border-zinc-200/90 rounded-3xl p-8 shadow-lg">
+                <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
+                <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
+                <div class="text-5xl font-black text-zinc-900">RM35 <span class="text-base font-medium text-zinc-500">/ sekali bayar</span></div>
+                <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
+                    Beli via WhatsApp (Log Masuk Dulu) →
+                </button>
             </div>
         </div>
     </section>
@@ -445,7 +370,7 @@
             { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
         ];
 
-        // Jana kad 20 pek animasi dalam bentuk POTRET (aspect-[9/16])
+        // Jana kad 20 pek animasi dalam bentuk POTRET (aspect-[9/16]) untuk Ahli
         const packsGrid = document.getElementById('packs-grid');
         if (packsGrid) {
             packsGrid.innerHTML = PACKS.map(pack => `
@@ -463,6 +388,28 @@
                         </div>
                     </div>
                 </a>
+            `).join('');
+        }
+
+        // Jana kad Pratonton 20 pek animasi (Awam / Terkunci sehingga beli)
+        const previewPacksGrid = document.getElementById('preview-packs-grid');
+        if (previewPacksGrid) {
+            previewPacksGrid.innerHTML = PACKS.map(pack => `
+                <div onclick="handleBuyClick()" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm cursor-pointer">
+                    <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
+                        <img src="${pack.img}" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-2 left-2 bg-zinc-950/75 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            PEK #${pack.id}
+                        </span>
+                        <span class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm text-zinc-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                            🔒
+                        </span>
+                    </div>
+                    <div class="p-3 flex flex-col flex-1 justify-between">
+                        <h4 class="text-xs sm:text-sm font-bold text-zinc-900 leading-snug line-clamp-2">${pack.name}</h4>
+                        <p class="text-[10px] text-zinc-500 mt-1 font-medium">Akses selepas beli</p>
+                    </div>
+                </div>
             `).join('');
         }
 
