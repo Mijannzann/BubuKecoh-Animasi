@@ -378,7 +378,7 @@
                             <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
                                 <span>📦</span> Koleksi 20 Pek Animasi (Muat Turun Terus)
                             </h3>
-                            <p class="text-xs text-zinc-500 mt-0.5">Klik butang Pilih pada mana-mana kad untuk memuat turun fail .zip dan melihat panduan pasang di Claude AI.</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">Klik mana-mana kad untuk terus memuat turun fail .zip ke telefon/laptop anda.</p>
                         </div>
                         <div class="relative w-full sm:w-64">
                             <input type="text" id="pack-search-input" oninput="filterMemberPacks()" placeholder="🔍 Cari pek (cth: Roblox, Stickman)..." class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
@@ -546,45 +546,6 @@
         </div>
     </div>
 
-    <!-- Modal Detail Pek (Muat Turun & Cara Pasang di Claude AI) -->
-    <div id="pack-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
-        <div class="modal-animate bg-zinc-950 text-white border border-zinc-800 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 space-y-5 relative shadow-2xl">
-            <!-- Header Tajuk & Butang Tutup -->
-            <div class="flex items-center justify-between gap-3">
-                <h3 id="pack-modal-title" class="text-xl font-bold text-white leading-tight">Nama Pek</h3>
-                <button onclick="closePackModal()" aria-label="Tutup" class="shrink-0 w-10 h-10 rounded-xl border border-yellow-400/70 bg-zinc-900 hover:bg-zinc-800 text-yellow-400 font-bold flex items-center justify-center transition cursor-pointer">
-                    ✕
-                </button>
-            </div>
-
-            <!-- Gambar Pratonton Potret -->
-            <div class="w-40 sm:w-44 aspect-[9/16] rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-lg">
-                <img id="pack-modal-img" src="" alt="Pratonton Pek" class="w-full h-full object-cover">
-            </div>
-
-            <!-- Butang Besar Muat Turun Terus -->
-            <a id="pack-modal-download" href="#" download="" class="btn-press block w-full bg-red-600 hover:bg-red-500 text-white font-bold text-base py-3.5 rounded-2xl text-center shadow-lg shadow-red-600/30 transition">
-                ⬇ Muat Turun Skill
-            </a>
-
-            <!-- Cara Pasang di Claude AI -->
-            <div class="space-y-2.5 pt-1">
-                <h4 class="text-sm font-bold text-white">Cara pasang di Claude AI</h4>
-                <ol class="list-decimal list-inside space-y-1.5 text-sm text-zinc-300 leading-relaxed">
-                    <li>Muat turun failnya, <strong class="text-white">jangan diekstrak</strong> (biarkan dalam format .zip).</li>
-                    <li>Buka <strong class="text-white">Claude</strong>, masuk ke menu <strong class="text-white">Skills</strong> di dalam tetapan (Settings).</li>
-                    <li>Tekan tambah skill, lalu pilih fail <strong class="text-white">.zip</strong> yang baru dimuat turun.</li>
-                    <li>Mulakan perbualan baru dan sebut nama skill tersebut.</li>
-                </ol>
-            </div>
-
-            <!-- Nota Peribadi -->
-            <p class="text-xs text-zinc-500 pt-2 border-t border-zinc-800/80 leading-relaxed">
-                Fail ditanda untuk e-mel <span id="pack-modal-email" class="text-zinc-300 font-medium">anda</span>. Untuk kegunaan peribadi sahaja, tidak boleh dijual semula.
-            </p>
-        </div>
-    </div>
-
     <!-- Modal Log Masuk / Daftar -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 transition-opacity">
         <div class="modal-animate bg-white border border-zinc-200 rounded-3xl w-full max-w-md p-6 space-y-4 relative shadow-2xl">
@@ -641,54 +602,42 @@
 
     <script>
         // ============================================================
-        // 1. Konfigurasi Utama (Supabase, Admin & WhatsApp)
-        // PENTING: Gantikan SUPABASE_ANON_KEY dan ADMIN_EMAIL dengan nilai asal anda dari Supabase!
+        // 1. TETAPAN PENTING ANDA
         // ============================================================
-        const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
-        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-        const ADMIN_EMAIL = 'admin@bubukecoh.com';
         const WHATSAPP_NUMBER = '60139129062';
-        let allAdminUsers = [];
+        const ADMIN_EMAIL = 'mijannzann@gmail.com';
+        const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
+        const STORAGE_BASE_URL = `${SUPABASE_URL}/storage/v1/object/public/packs`;
+        // ============================================================
 
-        // ============================================================
-        // 2. Data 20 Pek Animasi (Muat Turun Terus Supabase Storage)
-        // ============================================================
-        const PACK_NAMES = [
-            'Pek Animasi #01', 'Pek Animasi #02', 'Pek Animasi #03', 'Pek Animasi #04', 'Pek Animasi #05',
-            'Pek Animasi #06', 'Pek Animasi #07', 'Pek Animasi #08', 'Pek Animasi #09', 'Pek Animasi #10',
-            'Pek Animasi #11', 'Pek Animasi #12', 'Pek Animasi #13', 'Pek Animasi #14', 'Pek Animasi #15',
-            'Pek Animasi #16', 'Pek Animasi #17', 'Pek Animasi #18', 'Pek Animasi #19', 'Pek Animasi #20'
+        const PACKS = [
+            { id: '01', name: 'Animasi Lowply', img: 'pack-01.jpg', url: `${STORAGE_BASE_URL}/pek-01.zip?download=pek-01.zip` },
+            { id: '02', name: 'Animasi Block Hangat', img: 'pack-02.jpg', url: `${STORAGE_BASE_URL}/pek-02.zip?download=pek-02.zip` },
+            { id: '03', name: 'Gaya Stickman', img: 'pack-03.jpg', url: `${STORAGE_BASE_URL}/pek-03.zip?download=pek-03.zip` },
+            { id: '04', name: 'Kelir Malam', img: 'pack-04.jpg', url: `${STORAGE_BASE_URL}/pek-04.zip?download=pek-04.zip` },
+            { id: '05', name: 'Animasi Plaza', img: 'pack-05.jpg', url: `${STORAGE_BASE_URL}/pek-05.zip?download=pek-05.zip` },
+            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: `${STORAGE_BASE_URL}/pek-06.zip?download=pek-06.zip` },
+            { id: '07', name: 'Animasi Stickman', img: 'pack-07.jpg', url: `${STORAGE_BASE_URL}/pek-07.zip?download=pek-07.zip` },
+            { id: '08', name: 'Animasi Kacaurus', img: 'pack-08.jpg', url: `${STORAGE_BASE_URL}/pek-08.zip?download=pek-08.zip` },
+            { id: '09', name: 'Roblox Style', img: 'pack-09.jpg', url: `${STORAGE_BASE_URL}/pek-09.zip?download=pek-09.zip` },
+            { id: '10', name: 'Animal Fact', img: 'pack-10.jpg', url: `${STORAGE_BASE_URL}/pek-10.zip?download=pek-10.zip` },
+            { id: '11', name: 'Animasi Minecraft', img: 'pack-11.jpg', url: `${STORAGE_BASE_URL}/pek-11.zip?download=pek-11.zip` },
+            { id: '12', name: 'Animasi Stickman Lidi', img: 'pack-12.jpg', url: `${STORAGE_BASE_URL}/pek-12.zip?download=pek-12.zip` },
+            { id: '13', name: 'Animasi Chibi', img: 'pack-13.jpg', url: `${STORAGE_BASE_URL}/pek-13.zip?download=pek-13.zip` },
+            { id: '14', name: 'Kisah Video Animasi', img: 'pack-14.jpg', url: `${STORAGE_BASE_URL}/pek-14.zip?download=pek-14.zip` },
+            { id: '15', name: 'Animasi Desa Lidi', img: 'pack-15.jpg', url: `${STORAGE_BASE_URL}/pek-15.zip?download=pek-15.zip` },
+            { id: '16', name: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', url: `${STORAGE_BASE_URL}/pek-16.zip?download=pek-16.zip` },
+            { id: '17', name: 'Animasi Kartun Kampung', img: 'pack-17.jpg', url: `${STORAGE_BASE_URL}/pek-17.zip?download=pek-17.zip` },
+            { id: '18', name: 'Animasi Chibi Bulat', img: 'pack-18.jpg', url: `${STORAGE_BASE_URL}/pek-18.zip?download=pek-18.zip` },
+            { id: '19', name: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', url: `${STORAGE_BASE_URL}/pek-19.zip?download=pek-19.zip` },
+            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: `${STORAGE_BASE_URL}/pek-20.zip?download=pek-20.zip` }
         ];
 
-        const PACKS = PACK_NAMES.map((name, index) => {
-            const id = String(index + 1).padStart(2, '0');
-            return {
-                id,
-                name,
-                img: `pack-${id}.jpg`,
-                url: `${SUPABASE_URL}/storage/v1/object/public/packs/pek-${id}.zip?download=pek-${id}.zip`
-            };
-        });
+        // Simpan data senarai ahli untuk carian pantas di Admin Mode
+        let allAdminUsers = [];
 
-        // ============================================================
-        // 3. Inisialisasi Supabase & Pemboleh Ubah Sesi
-        // ============================================================
-        let supabaseClient = null;
-        try {
-            if (window.supabase && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY') {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (err) {
-            console.error('Ralat Supabase:', err);
-        }
-
-        let currentUser = null;
-        let authMode = 'login';
-        let pendingTacEmail = '';
-
-        // ============================================================
-        // 4. Paparan Katalog & Modal Detail 20 Pek Animasi
-        // ============================================================
+        // Jana kad 20 pek animasi untuk Ahli (dengan sokongan carian & muat turun terus)
         function renderMemberPacks(packsList) {
             const packsGrid = document.getElementById('packs-grid');
             if (!packsGrid) return;
@@ -697,7 +646,7 @@
                 return;
             }
             packsGrid.innerHTML = packsList.map(pack => `
-                <div onclick="openPackModal('${pack.id}')" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm cursor-pointer">
+                <a href="${pack.url}" download="pek-${pack.id}.zip" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm">
                     <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
                         <img src="${pack.img}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
@@ -707,45 +656,11 @@
                             <h4 class="text-sm font-bold text-zinc-900 mt-0.5 leading-snug">${pack.name}</h4>
                         </div>
                         <div class="w-full bg-yellow-400 group-hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2 rounded-xl text-center transition">
-                            Pilih →
+                            ⬇ Muat Turun
                         </div>
                     </div>
-                </div>
+                </a>
             `).join('');
-        }
-
-        function openPackModal(packId) {
-            const pack = PACKS.find(p => p.id === packId);
-            const modal = document.getElementById('pack-detail-modal');
-            if (!pack || !modal) return;
-
-            document.getElementById('pack-modal-title').textContent = pack.name;
-            const imgEl = document.getElementById('pack-modal-img');
-            imgEl.onerror = function() {
-                this.onerror = null;
-                this.src = `https://placehold.co/450x800/18181b/eab308?text=${encodeURIComponent(pack.name)}`;
-            };
-            imgEl.src = pack.img;
-            imgEl.alt = pack.name;
-
-            const dlBtn = document.getElementById('pack-modal-download');
-            dlBtn.href = pack.url;
-            dlBtn.setAttribute('download', `pek-${pack.id}.zip`);
-
-            const emailEl = document.getElementById('pack-modal-email');
-            if (emailEl) {
-                emailEl.textContent = (currentUser && currentUser.email) ? currentUser.email : 'anda';
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closePackModal() {
-            const modal = document.getElementById('pack-detail-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
         }
 
         function filterMemberPacks() {
@@ -757,7 +672,7 @@
 
         renderMemberPacks(PACKS);
 
-        // Pratonton 20 pek (Awam / Sebelum Beli)
+        // Jana kad Pratonton 20 pek animasi (Awam / Terkunci sehingga beli)
         const previewPacksGrid = document.getElementById('preview-packs-grid');
         if (previewPacksGrid) {
             previewPacksGrid.innerHTML = PACKS.map(pack => `
@@ -779,9 +694,7 @@
             `).join('');
         }
 
-        // ============================================================
-        // 5. Modal Legal & Utiliti Video
-        // ============================================================
+        // Modal Dasar Privasi & Terma
         function openLegalModal(type) {
             const modal = document.getElementById('legal-modal');
             const title = document.getElementById('legal-modal-title');
@@ -814,6 +727,21 @@
             modal.classList.remove('flex');
         }
 
+        // Inisialisasi Supabase
+        let supabaseClient = null;
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.error('Ralat Supabase:', err);
+        }
+
+        let currentUser = null;
+        let authMode = 'login';
+        let pendingTacEmail = '';
+
+        // Toggle bunyi video demo
         function toggleVideoSound(container) {
             const video = container.querySelector('video');
             const badge = container.querySelector('.sound-badge');
@@ -824,9 +752,7 @@
             }
         }
 
-        // ============================================================
-        // 6. Log Masuk / Daftar & Pengesahan TAC
-        // ============================================================
+        // Modal & Tab Auth
         function openModal(mode = 'login') {
             const modal = document.getElementById('auth-modal');
             if (!modal) return;
@@ -891,11 +817,10 @@
             hideAuthMsg();
         }
 
+        // Hantar borang Log Masuk / Daftar
         document.getElementById('auth-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!supabaseClient) {
-                return showAuthMsg('Sila masukkan SUPABASE_ANON_KEY sebenar daripada papan pemuka Supabase anda ke dalam fail index.html.', true);
-            }
+            if (!supabaseClient) return showAuthMsg('Sistem pangkalan data gagal dimuatkan.', true);
 
             const email = document.getElementById('auth-email').value.trim().toLowerCase();
             const password = document.getElementById('auth-password').value;
@@ -929,6 +854,7 @@
             }
         });
 
+        // Sahkan Kod TAC
         document.getElementById('tac-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!supabaseClient || !pendingTacEmail) return;
@@ -957,6 +883,7 @@
             }
         });
 
+        // Hantar semula Kod TAC
         async function resendTacCode() {
             if (!supabaseClient || !pendingTacEmail) return;
             try {
@@ -990,9 +917,6 @@
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
         }
 
-        // ============================================================
-        // 7. Papan Pemuka Ahli & Panel Admin
-        // ============================================================
         function updateUIForLoggedInUser() {
             if (!currentUser) return;
             const navBtn = document.getElementById('nav-auth-btn');
@@ -1029,6 +953,7 @@
             const unpaidEl = document.getElementById('status-unpaid');
             const paidEl = document.getElementById('status-paid');
 
+            // Admin Mode khas untuk urus ahli sahaja (sorok video panduan & koleksi 20 pek)
             if (currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                 if (unpaidEl) unpaidEl.classList.add('hidden');
                 if (paidEl) paidEl.classList.add('hidden');
@@ -1161,12 +1086,7 @@
                     .order('updated_at', { ascending: false })
                     .limit(500);
 
-                if (error) {
-                    listEl.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-xl p-4 text-center text-red-700">Ralat Supabase: ${error.message}</div>`;
-                    return;
-                }
-
-                if (!data || data.length === 0) {
+                if (error || !data || data.length === 0) {
                     allAdminUsers = [];
                     if (totalEl) totalEl.textContent = '0';
                     if (activeEl) activeEl.textContent = '0';
@@ -1204,9 +1124,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ============================================================
-        // 8. Animasi Count-Up & Inisialisasi Halaman
-        // ============================================================
+        // Animasi nombor bergerak (count-up) untuk tontonan & pengikut
         function startCountUpAnimations() {
             const counters = document.querySelectorAll('.count-up');
             if (!counters.length) return;
@@ -1248,6 +1166,7 @@
             }
         }
 
+        // Semak sesi semasa halaman dibuka
         window.addEventListener('load', async () => {
             startCountUpAnimations();
             if (!supabaseClient) return;
