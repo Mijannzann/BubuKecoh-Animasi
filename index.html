@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bubu Kecoh — Bina Video Animasi Dengan AI</title>
+    <title>Bubu Kecoh — Bina Video Sinematik Dengan AI</title>
     <!-- Meta Open Graph (Preview Link Cantik di WhatsApp, Facebook, TikTok) -->
     <meta name="description" content="Hasilkan video animasi kreatif dengan AI tanpa kemahiran animasi atau menyunting. Akses penuh 20 Pek Animasi + video panduan Bahasa Melayu.">
     <meta property="og:type" content="website">
@@ -301,7 +301,7 @@
                 <div class="text-center space-y-2 max-w-2xl mx-auto">
                     <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Kandungan Akses Penuh</p>
                     <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Katalog 20 Pek Animasi</h2>
-                    <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun. Pautan Google Drive eksklusif akan dibuka serta-merta selepas akaun anda disahkan.</p>
+                    <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun terus selepas akaun anda disahkan.</p>
                 </div>
                 <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
             </div>
@@ -376,9 +376,9 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                                <span>📁</span> Koleksi 20 Pek Animasi (Google Drive)
+                                <span>📦</span> Koleksi 20 Pek Animasi (Muat Turun Terus)
                             </h3>
-                            <p class="text-xs text-zinc-500 mt-0.5">Klik mana-mana kad untuk muat turun atau cari mengikut nama pek.</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">Klik mana-mana kad untuk terus memuat turun fail .zip ke telefon/laptop anda.</p>
                         </div>
                         <div class="relative w-full sm:w-64">
                             <input type="text" id="pack-search-input" oninput="filterMemberPacks()" placeholder="🔍 Cari pek (cth: Roblox, Stickman)..." class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
@@ -468,7 +468,7 @@
                         <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
                     </summary>
                     <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
-                        Guna telefon pintar pun boleh! Semua fail pek animasi disimpan di Google Drive dan boleh diakses melalui telefon atau laptop. Namun untuk kerja menyusun fail yang lebih selesa, laptop adalah satu kelebihan.
+                        Guna telefon pintar pun boleh! Semua fail pek animasi boleh dimuat turun terus melalui telefon atau laptop. Namun untuk kerja menyusun fail yang lebih selesa, laptop adalah satu kelebihan.
                     </p>
                 </details>
 
@@ -488,7 +488,7 @@
                         <span class="text-yellow-600 font-black text-lg transition-transform duration-200 group-open:rotate-45">+</span>
                     </summary>
                     <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
-                        Daftar akaun dengan Gmail anda di website ini, kemudian tekan butang WhatsApp untuk hantar bukti pembayaran RM39. Admin akan terus tekan <em>Accept</em> dan kesemua 20 pautan Google Drive akan terbuka di Papan Pemuka Ahli anda.
+                        Daftar akaun dengan Gmail anda di website ini, kemudian tekan butang WhatsApp untuk hantar bukti pembayaran RM39. Admin akan terus tekan <em>Accept</em> dan kesemua 20 butang muat turun terus akan terbuka di Papan Pemuka Ahli anda.
                     </p>
                 </details>
 
@@ -608,35 +608,36 @@
         const ADMIN_EMAIL = 'mijannzann@gmail.com';
         const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
+        const STORAGE_BASE_URL = `${SUPABASE_URL}/storage/v1/object/public/packs`;
         // ============================================================
 
         const PACKS = [
-            { id: '01', name: 'Animasi Lowply', img: 'pack-01.jpg', url: 'https://drive.google.com/drive/folders/1nFgBYqcAD1Mh8OAV6qcCigKNOW_FuV2o' },
-            { id: '02', name: 'Animasi Block Hangat', img: 'pack-02.jpg', url: 'https://drive.google.com/drive/folders/1cSQj_kOE6YsS3a8sL8mO2_rRm8L__3Ay' },
-            { id: '03', name: 'Gaya Stickman', img: 'pack-03.jpg', url: 'https://drive.google.com/drive/folders/1chm92kyjtwwrQGKzncgN3b0YH81bGgR2' },
-            { id: '04', name: 'Kelir Malam', img: 'pack-04.jpg', url: 'https://drive.google.com/drive/folders/1Q8m2tDUCkSPmESBwo3Ozg8b1-i-CCPvl' },
-            { id: '05', name: 'Animasi Plaza', img: 'pack-05.jpg', url: 'https://drive.google.com/drive/folders/1-r5o7agwyJGYKaOISFGvc3VxCofb4GCZ' },
-            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: 'https://drive.google.com/drive/folders/1vX9hj5laSXIhOl0jEDa-_9pl1VHCnHj-' },
-            { id: '07', name: 'Animasi Stickman', img: 'pack-07.jpg', url: 'https://drive.google.com/drive/folders/1bGz9lXQNxRGff480VvbLHxSX8nYroWFZ' },
-            { id: '08', name: 'Animasi Kacaurus', img: 'pack-08.jpg', url: 'https://drive.google.com/drive/folders/1_-UlWtEyc_elFg95wkZCtPhkau9EBMWr' },
-            { id: '09', name: 'Roblox Style', img: 'pack-09.jpg', url: 'https://drive.google.com/drive/folders/1vNRv8ACEVQzm6uxW-WhwOyUCt0QGAz44' },
-            { id: '10', name: 'Animal Fact', img: 'pack-10.jpg', url: 'https://drive.google.com/drive/folders/1i0NQNCtjYFa69RaSC1_qQByVYyHZq4zV' },
-            { id: '11', name: 'Animasi Minecraft', img: 'pack-11.jpg', url: 'https://drive.google.com/drive/folders/1j7pN4dPH7axri6fHX8k7y1G91LRmiZgr' },
-            { id: '12', name: 'Animasi Stickman Lidi', img: 'pack-12.jpg', url: 'https://drive.google.com/drive/folders/1-gzHd2ofD77-phz_XsdqoP11Yase4bDM' },
-            { id: '13', name: 'Animasi Chibi', img: 'pack-13.jpg', url: 'https://drive.google.com/drive/folders/1m8wmFdObbZ5luTeNq_fj7FKLYNZ-Yg8g' },
-            { id: '14', name: 'Kisah Video Animasi', img: 'pack-14.jpg', url: 'https://drive.google.com/drive/folders/1fWN4b3t0enZXlAQ-aHyypEQxYP6EhZhq' },
-            { id: '15', name: 'Animasi Desa Lidi', img: 'pack-15.jpg', url: 'https://drive.google.com/drive/folders/1JPx3BdrrregBu7Ml9H7kLupR7LQ0IqsZ' },
-            { id: '16', name: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', url: 'https://drive.google.com/drive/folders/1J14B2Azo8zTKNV427Hr9OdgJ124In8ME' },
-            { id: '17', name: 'Animasi Kartun Kampung', img: 'pack-17.jpg', url: 'https://drive.google.com/drive/folders/1GmznqQwMzB9sckx3YLtdTIaauZR0xMDj' },
-            { id: '18', name: 'Animasi Chibi Bulat', img: 'pack-18.jpg', url: 'https://drive.google.com/drive/folders/1ShFXPYWwr8UjqWB791wO9A3s04j5gdii' },
-            { id: '19', name: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', url: 'https://drive.google.com/drive/folders/1rrEaxoTyuWTEnjRXylKegoHlgiVPiwwA' },
-            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: 'https://drive.google.com/drive/folders/1KhW2eiBqzRLBNzzBqH4FSrGLiytS4JwI' }
+            { id: '01', name: 'Animasi Lowply', img: 'pack-01.jpg', url: `${STORAGE_BASE_URL}/pek-01.zip?download=pek-01.zip` },
+            { id: '02', name: 'Animasi Block Hangat', img: 'pack-02.jpg', url: `${STORAGE_BASE_URL}/pek-02.zip?download=pek-02.zip` },
+            { id: '03', name: 'Gaya Stickman', img: 'pack-03.jpg', url: `${STORAGE_BASE_URL}/pek-03.zip?download=pek-03.zip` },
+            { id: '04', name: 'Kelir Malam', img: 'pack-04.jpg', url: `${STORAGE_BASE_URL}/pek-04.zip?download=pek-04.zip` },
+            { id: '05', name: 'Animasi Plaza', img: 'pack-05.jpg', url: `${STORAGE_BASE_URL}/pek-05.zip?download=pek-05.zip` },
+            { id: '06', name: 'Animasi Balok Chibi', img: 'pack-06.jpg', url: `${STORAGE_BASE_URL}/pek-06.zip?download=pek-06.zip` },
+            { id: '07', name: 'Animasi Stickman', img: 'pack-07.jpg', url: `${STORAGE_BASE_URL}/pek-07.zip?download=pek-07.zip` },
+            { id: '08', name: 'Animasi Kacaurus', img: 'pack-08.jpg', url: `${STORAGE_BASE_URL}/pek-08.zip?download=pek-08.zip` },
+            { id: '09', name: 'Roblox Style', img: 'pack-09.jpg', url: `${STORAGE_BASE_URL}/pek-09.zip?download=pek-09.zip` },
+            { id: '10', name: 'Animal Fact', img: 'pack-10.jpg', url: `${STORAGE_BASE_URL}/pek-10.zip?download=pek-10.zip` },
+            { id: '11', name: 'Animasi Minecraft', img: 'pack-11.jpg', url: `${STORAGE_BASE_URL}/pek-11.zip?download=pek-11.zip` },
+            { id: '12', name: 'Animasi Stickman Lidi', img: 'pack-12.jpg', url: `${STORAGE_BASE_URL}/pek-12.zip?download=pek-12.zip` },
+            { id: '13', name: 'Animasi Chibi', img: 'pack-13.jpg', url: `${STORAGE_BASE_URL}/pek-13.zip?download=pek-13.zip` },
+            { id: '14', name: 'Kisah Video Animasi', img: 'pack-14.jpg', url: `${STORAGE_BASE_URL}/pek-14.zip?download=pek-14.zip` },
+            { id: '15', name: 'Animasi Desa Lidi', img: 'pack-15.jpg', url: `${STORAGE_BASE_URL}/pek-15.zip?download=pek-15.zip` },
+            { id: '16', name: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', url: `${STORAGE_BASE_URL}/pek-16.zip?download=pek-16.zip` },
+            { id: '17', name: 'Animasi Kartun Kampung', img: 'pack-17.jpg', url: `${STORAGE_BASE_URL}/pek-17.zip?download=pek-17.zip` },
+            { id: '18', name: 'Animasi Chibi Bulat', img: 'pack-18.jpg', url: `${STORAGE_BASE_URL}/pek-18.zip?download=pek-18.zip` },
+            { id: '19', name: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', url: `${STORAGE_BASE_URL}/pek-19.zip?download=pek-19.zip` },
+            { id: '20', name: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', url: `${STORAGE_BASE_URL}/pek-20.zip?download=pek-20.zip` }
         ];
 
         // Simpan data senarai ahli untuk carian pantas di Admin Mode
         let allAdminUsers = [];
 
-        // Jana kad 20 pek animasi untuk Ahli (dengan sokongan carian)
+        // Jana kad 20 pek animasi untuk Ahli (dengan sokongan carian & muat turun terus)
         function renderMemberPacks(packsList) {
             const packsGrid = document.getElementById('packs-grid');
             if (!packsGrid) return;
@@ -645,17 +646,17 @@
                 return;
             }
             packsGrid.innerHTML = packsList.map(pack => `
-                <a href="${pack.url}" target="_blank" rel="noopener noreferrer" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm">
+                <a href="${pack.url}" download="pek-${pack.id}.zip" class="bento-card group flex flex-col bg-white border border-zinc-200 rounded-2xl overflow-hidden hover:border-yellow-400 shadow-sm">
                     <div class="relative w-full aspect-[9/16] bg-zinc-100 overflow-hidden">
                         <img src="${pack.img}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/450x800/f4f4f5/eab308?text=${encodeURIComponent(pack.name)}';" alt="${pack.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
                     <div class="p-3.5 flex flex-col flex-1 justify-between space-y-2.5">
                         <div>
-                            <p class="text-[10px] font-bold text-yellow-700 uppercase tracking-wider">PEK #${pack.id} • GOOGLE DRIVE</p>
+                            <p class="text-[10px] font-bold text-yellow-700 uppercase tracking-wider">PEK #${pack.id} • FAIL .ZIP</p>
                             <h4 class="text-sm font-bold text-zinc-900 mt-0.5 leading-snug">${pack.name}</h4>
                         </div>
                         <div class="w-full bg-yellow-400 group-hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2 rounded-xl text-center transition">
-                            Buka Folder →
+                            ⬇ Muat Turun
                         </div>
                     </div>
                 </a>
@@ -710,7 +711,7 @@
             } else {
                 title.textContent = 'Terma & Syarat Ringkas';
                 content.innerHTML = `
-                    <p>1. <strong>Akses Digital:</strong> Pembelian RM39 memberikan akses sekali bayar kepada video panduan dan pautan Google Drive bagi 20 Pek Animasi.</p>
+                    <p>1. <strong>Akses Digital:</strong> Pembelian RM39 memberikan akses sekali bayar kepada video panduan dan fail muat turun terus bagi 20 Pek Animasi.</p>
                     <p>2. <strong>Kegunaan Akaun:</strong> Akses adalah terhad kepada e-mel pembeli yang disahkan. Perkongsian pautan secara umum atau penjualan semula tanpa izin adalah dilarang.</p>
                     <p>3. <strong>Pemulangan Wang:</strong> Oleh kerana ini adalah produk digital yang boleh diakses serta-merta selepas disahkan, semua pembayaran adalah muktamad.</p>
                 `;
