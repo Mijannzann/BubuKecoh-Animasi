@@ -791,16 +791,11 @@
             } catch (err) {
                 const msg = (err && err.message) ? err.message : '';
                 if (msg.toLowerCase().includes('magic link') || msg.toLowerCase().includes('disabled')) {
-                    // Fallback lancar: terus ke langkah cipta kata laluan (signUp) tanpa sekat pengguna
-                    document.getElementById('reg-step-1').classList.add('hidden');
-                    document.getElementById('reg-step-2').classList.add('hidden');
-                    document.getElementById('reg-step-3').classList.remove('hidden');
-                    okBox.innerText = 'Sila cipta kata laluan anda di bawah untuk terus mendaftar & ke WhatsApp.';
-                    okBox.classList.remove('hidden');
+                    errBox.innerText = 'Gagal hantar TAC: Sila pastikan suis "Enable Magic Link / Email OTP" di Supabase (Authentication → Sign In / Providers → Email) sudah ON dan tekan Save.';
                 } else {
                     errBox.innerText = 'Gagal hantar TAC: ' + (msg || 'Ralat tidak diketahui.');
-                    errBox.classList.remove('hidden');
                 }
+                errBox.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
                 btn.innerText = 'Hantar Kod TAC ke Gmail →';
