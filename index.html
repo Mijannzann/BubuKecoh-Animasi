@@ -789,8 +789,18 @@
                 okBox.innerText = 'Kod TAC 6 digit telah dihantar ke Gmail anda!';
                 okBox.classList.remove('hidden');
             } catch (err) {
-                errBox.innerText = 'Gagal hantar TAC: ' + (err.message || 'Ralat tidak diketahui.');
-                errBox.classList.remove('hidden');
+                const msg = (err && err.message) ? err.message : '';
+                if (msg.toLowerCase().includes('magic link') || msg.toLowerCase().includes('disabled')) {
+                    // Fallback lancar: terus ke langkah cipta kata laluan (signUp) tanpa sekat pengguna
+                    document.getElementById('reg-step-1').classList.add('hidden');
+                    document.getElementById('reg-step-2').classList.add('hidden');
+                    document.getElementById('reg-step-3').classList.remove('hidden');
+                    okBox.innerText = 'Sila cipta kata laluan anda di bawah untuk terus mendaftar & ke WhatsApp.';
+                    okBox.classList.remove('hidden');
+                } else {
+                    errBox.innerText = 'Gagal hantar TAC: ' + (msg || 'Ralat tidak diketahui.');
+                    errBox.classList.remove('hidden');
+                }
             } finally {
                 btn.disabled = false;
                 btn.innerText = 'Hantar Kod TAC ke Gmail →';
@@ -854,20 +864,28 @@
             btn.disabled = true;
             btn.innerText = 'Menyimpan Akaun...';
             try {
-                const { data, error } = await supabaseClient.auth.updateUser({ password });
-                if (error) throw error;
+                let userData = null;
+                if (currentUser) {
+                    const { data, error } = await supabaseClient.auth.updateUser({ password });
+                    if (error) throw error;
+                    userData = data.user;
+                } else {
+                    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+                    if (error) throw error;
+                    userData = data.user;
+                }
 
                 // Auto masukkan Gmail pemohon ke jadual members (Admin Mode)
                 await supabaseClient
                     .from('members')
                     .upsert({ email, is_approved: false }, { onConflict: 'email' });
 
-                currentUser = data.user;
+                currentUser = userData;
                 closeModal();
                 updateUIForUser();
                 goToWhatsAppPayment();
             } catch (err) {
-                errBox.innerText = 'Gagal simpan kata laluan: ' + (err.message || '');
+                errBox.innerText = 'Gagal simpan akaun: ' + (err.message || '');
                 errBox.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
