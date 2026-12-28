@@ -1020,15 +1020,37 @@
         async function sendTacCode() {
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const msg = document.getElementById('auth-msg');
-            if (!email) { msg.textContent = 'Sila masukkan Gmail anda.'; return; }
+            const btn = document.getElementById('btn-send-tac');
+            if (!email) {
+                msg.textContent = 'Sila masukkan Gmail anda.';
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
+            btn.disabled = true;
             msg.textContent = 'Menghantar Kod TAC...';
-            const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-            if (error) { msg.textContent = 'Gagal hantar TAC: ' + error.message; return; }
+            msg.className = 'text-xs font-bold text-center text-zinc-600';
+
+            const { error } = await supabaseClient.auth.signInWithOtp({
+                email,
+                options: {
+                    shouldCreateUser: true
+                }
+            });
+
+            btn.disabled = false;
+            if (error) {
+                const errText = error.message.toLowerCase().includes('magic link')
+                    ? 'Sila pastikan "Enable Magic Link / Email OTP" telah dihidupkan & disimpan (Save) di Supabase → Authentication → Providers → Email.'
+                    : error.message;
+                msg.textContent = 'Gagal hantar TAC: ' + errText;
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
 
             // Rekod Gmail pemohon ke jadual members (status menunggu) supaya Admin nampak segera
             await supabaseClient.from('members').upsert({ email, is_approved: email === ADMIN_EMAIL }, { onConflict: 'email', ignoreDuplicates: true });
 
-            msg.textContent = '✅ Kod TAC 6 digit telah dihantar ke Gmail anda!';
+            msg.textContent = '✅ Kod TAC 6 digit telah dihantar ke Gmail anda! (Sila semak Inbox/Spam)';
             msg.className = 'text-xs font-bold text-center text-emerald-600';
             document.getElementById('reg-step-1').classList.add('hidden');
             document.getElementById('reg-step-2').classList.remove('hidden');
@@ -1039,15 +1061,30 @@
             const token = document.getElementById('reg-tac').value.trim();
             const password = document.getElementById('reg-password').value;
             const msg = document.getElementById('auth-msg');
+            const btn = document.getElementById('btn-verify-tac');
             if (!token || password.length < 6) {
                 msg.textContent = 'Sila isi Kod TAC & kata laluan (minima 6 aksara).';
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
+            btn.disabled = true;
             msg.textContent = 'Mengesahkan Kod TAC...';
+            msg.className = 'text-xs font-bold text-center text-zinc-600';
+
             const { data, error } = await supabaseClient.auth.verifyOtp({ email, token, type: 'email' });
-            if (error) { msg.textContent = 'Kod TAC tidak sah: ' + error.message; return; }
-            await supabaseClient.auth.updateUser({ password });
+            if (error) {
+                btn.disabled = false;
+                msg.textContent = 'Kod TAC tidak sah: ' + error.message;
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
+            const { error: pwErr } = await supabaseClient.auth.updateUser({ password });
+            btn.disabled = false;
+            if (pwErr) {
+                msg.textContent = 'Gagal tetapkan kata laluan: ' + pwErr.message;
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
             await supabaseClient.from('members').upsert({ email, is_approved: email === ADMIN_EMAIL }, { onConflict: 'email', ignoreDuplicates: true });
             closeModal();
             updateUIForUser(data.user);
