@@ -789,12 +789,8 @@
                 okBox.innerText = 'Kod TAC 6 digit telah dihantar ke Gmail anda!';
                 okBox.classList.remove('hidden');
             } catch (err) {
-                const msg = (err && err.message) ? err.message : '';
-                if (msg.toLowerCase().includes('magic link') || msg.toLowerCase().includes('disabled')) {
-                    errBox.innerText = 'Gagal hantar TAC: Sila pastikan suis "Enable Magic Link / Email OTP" di Supabase (Authentication → Sign In / Providers → Email) sudah ON dan tekan Save.';
-                } else {
-                    errBox.innerText = 'Gagal hantar TAC: ' + (msg || 'Ralat tidak diketahui.');
-                }
+                const msg = (err && err.message) ? err.message : 'Ralat tidak diketahui.';
+                errBox.innerText = 'Gagal hantar TAC: ' + msg;
                 errBox.classList.remove('hidden');
             } finally {
                 btn.disabled = false;
