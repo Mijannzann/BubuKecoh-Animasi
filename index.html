@@ -275,41 +275,41 @@
                     </div>
                     <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-6 shadow-sm">
                         <p class="text-xs font-semibold text-zinc-500">Pengikut di TikTok</p>
-                        <p id="stat-tiktok-followers" class="count-up text-3xl sm:text-4xl font-black text-yellow-500 mt-1" data-target="750K+">750K+</p>
-                        <p class="text-xs text-zinc-500 mt-1">pengikut</p>
+            <!-- Daftar Akaun Baru (3 Langkah Tepat: Gmail → Sahkan Kod TAC → Cipta Kata Laluan) -->
+            <div id="register-flow" class="hidden space-y-4">
+                <!-- Langkah 1: Hantar Kod TAC -->
+                <div id="reg-step-1" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">1. E-mel (Gmail Anda)</label>
+                        <input id="reg-email" type="email" required placeholder="nama@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Katalog 20 Pek & Harga -->
-        <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
-            <div class="max-w-6xl mx-auto space-y-12">
-                <div class="space-y-6">
-                    <div class="text-center space-y-2 max-w-2xl mx-auto">
-                        <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Kandungan Akses Penuh</p>
-                        <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Katalog 20 Pek Animasi</h2>
-                        <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun terus selepas akaun anda disahkan.</p>
-                    </div>
-                    <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+                    <button type="button" id="btn-send-tac" onclick="sendTacCode()" class="btn-press w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-extrabold text-sm cursor-pointer">
+                        Hantar Kod TAC ke Gmail →
+                    </button>
                 </div>
 
-                <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border-2 border-yellow-400 rounded-3xl p-8 shadow-xl">
-                    <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md animate-pulse">
-                        🔥 Promo Kaw Kaw • Jimat RM50!
+                <!-- Langkah 2: Isi & Sahkan Kod TAC -->
+                <div id="reg-step-2" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">2. Kod TAC 6 Digit (Semak Gmail)</label>
+                        <input id="reg-tac" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm text-center tracking-widest font-bold outline-none focus:ring-2 focus:ring-yellow-400">
                     </div>
-                    <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
-                    <p class="text-zinc-600 text-sm">Termasuk 3 video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
-                    <div class="flex items-baseline justify-center gap-3 flex-wrap">
-                        <span class="text-2xl font-bold text-zinc-400 line-through decoration-red-500 decoration-2">RM89</span>
-                        <div class="text-5xl sm:text-6xl font-black text-zinc-900">RM39</div>
-                        <span class="text-sm font-semibold text-zinc-500">/ sekali bayar</span>
+                    <button type="button" id="btn-verify-tac-only" onclick="verifyTacOnly()" class="btn-press w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-extrabold text-sm cursor-pointer">
+                        Sahkan Kod TAC →
+                    </button>
+                    <button type="button" onclick="resetRegisterFlow()" class="w-full text-[11px] font-bold text-zinc-500 hover:text-zinc-900 cursor-pointer">
+                        ← Tukar Gmail / Hantar semula kod
+                    </button>
+                </div>
+
+                <!-- Langkah 3: Cipta Kata Laluan (Selepas TAC Disahkan) -->
+                <div id="reg-step-3" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">3. Cipta Kata Laluan</label>
+                        <input id="reg-password" type="password" minlength="6" placeholder="Minima 6 aksara" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
                     </div>
-                    <p class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-3 py-1 rounded-full">
-                        Potongan harga promo kaw kaw — terhad untuk masa ini sahaja!
-                    </p>
-                    <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
-                        Beli via WhatsApp Sekarang (RM39) →
+                    <button type="button" id="btn-finish-register" onclick="finishRegisterWithPassword()" class="btn-press w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-extrabold text-sm cursor-pointer">
+                        Simpan Kata Laluan &amp; Daftar Akaun
                     </button>
                 </div>
             </div>
@@ -617,7 +617,7 @@
         let customPacks = [];
         let membersChannel = null;
         let membersPollTimer = null;
-        let useDirectSignUpFallback = false;
+        let verifiedTacUser = null;
         // ============================================================
         // 2. Senarai 20 Pek Animasi Asal
         // ============================================================
@@ -1011,17 +1011,17 @@
         }
 
         function resetRegisterFlow() {
-            useDirectSignUpFallback = false;
+            verifiedTacUser = null;
             const s1 = document.getElementById('reg-step-1');
             const s2 = document.getElementById('reg-step-2');
-            const tacWrap = document.getElementById('reg-tac-wrap');
-            const verifyBtn = document.getElementById('btn-verify-tac');
+            const s3 = document.getElementById('reg-step-3');
             if (s1) s1.classList.remove('hidden');
             if (s2) s2.classList.add('hidden');
-            if (tacWrap) tacWrap.classList.remove('hidden');
-            if (verifyBtn) verifyBtn.textContent = 'Sahkan TAC & Daftar Akaun';
+            if (s3) s3.classList.add('hidden');
             const tacInput = document.getElementById('reg-tac');
             if (tacInput) tacInput.value = '';
+            const pwInput = document.getElementById('reg-password');
+            if (pwInput) pwInput.value = '';
         }
 
         async function handleLogin(e) {
@@ -1069,76 +1069,23 @@
             btn.disabled = false;
 
             if (error) {
-                if ((error.message || '').toLowerCase().includes('magic link')) {
-                    // Auto-fallback: teruskan ke langkah cipta kata laluan (signUp) supaya pelanggan tidak tersekat
-                    useDirectSignUpFallback = true;
-                    document.getElementById('reg-step-1').classList.add('hidden');
-                    document.getElementById('reg-step-2').classList.remove('hidden');
-                    document.getElementById('reg-tac-wrap').classList.add('hidden');
-                    document.getElementById('btn-verify-tac').textContent = 'Daftar Akaun & Teruskan ke WhatsApp';
-                    msg.textContent = '✅ Sila cipta kata laluan untuk terus mendaftar akaun anda.';
-                    msg.className = 'text-xs font-bold text-center text-emerald-600';
-                    return;
-                }
                 msg.textContent = 'Gagal hantar TAC: ' + error.message;
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
 
-            useDirectSignUpFallback = false;
             document.getElementById('reg-step-1').classList.add('hidden');
             document.getElementById('reg-step-2').classList.remove('hidden');
-            document.getElementById('reg-tac-wrap').classList.remove('hidden');
-            document.getElementById('btn-verify-tac').textContent = 'Sahkan TAC & Daftar Akaun';
+            document.getElementById('reg-step-3').classList.add('hidden');
             msg.textContent = '✅ Kod TAC 6 digit telah dihantar! Sila semak Gmail anda.';
             msg.className = 'text-xs font-bold text-center text-emerald-600';
         }
 
-        async function verifyTacAndRegister() {
+        async function verifyTacOnly() {
             const email = document.getElementById('reg-email').value.trim().toLowerCase();
             const token = document.getElementById('reg-tac').value.trim();
-            const password = document.getElementById('reg-password').value;
             const msg = document.getElementById('auth-msg');
-            const btn = document.getElementById('btn-verify-tac');
-
-            if (password.length < 6) {
-                msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 6 aksara.';
-                msg.className = 'text-xs font-bold text-center text-red-600';
-                return;
-            }
-
-            // Mod Auto-Fallback (signUp biasa jika Magic Link masih disekat Supabase)
-            if (useDirectSignUpFallback) {
-                btn.disabled = true;
-                msg.textContent = 'Mendaftarkan akaun anda...';
-                msg.className = 'text-xs font-bold text-center text-zinc-600';
-
-                const { data, error } = await supabaseClient.auth.signUp({ email, password });
-                btn.disabled = false;
-
-                if (error) {
-                    msg.textContent = 'Gagal daftar: ' + error.message;
-                    msg.className = 'text-xs font-bold text-center text-red-600';
-                    return;
-                }
-
-                await supabaseClient.from('members').upsert(
-                    { email, is_approved: email === ADMIN_EMAIL },
-                    { onConflict: 'email', ignoreDuplicates: true }
-                );
-
-                msg.textContent = '✅ Pendaftaran berjaya! Membuka WhatsApp...';
-                msg.className = 'text-xs font-bold text-center text-emerald-600';
-
-                setTimeout(() => {
-                    closeModal();
-                    if (data?.user) {
-                        updateUIForUser(data.user);
-                    }
-                    goToWhatsAppPayment();
-                }, 600);
-                return;
-            }
+            const btn = document.getElementById('btn-verify-tac-only');
 
             if (token.length !== 6) {
                 msg.textContent = 'Sila masukkan Kod TAC 6 digit dari Gmail anda.';
@@ -1147,7 +1094,7 @@
             }
 
             btn.disabled = true;
-            msg.textContent = 'Mengesahkan Kod TAC & menyimpan kata laluan...';
+            msg.textContent = 'Mengesahkan Kod TAC...';
             msg.className = 'text-xs font-bold text-center text-zinc-600';
 
             const { data, error } = await supabaseClient.auth.verifyOtp({
@@ -1155,13 +1102,36 @@
                 token,
                 type: 'email'
             });
+            btn.disabled = false;
 
             if (error) {
-                btn.disabled = false;
                 msg.textContent = 'Kod TAC tidak sah: ' + error.message;
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
+
+            verifiedTacUser = data?.user || null;
+            document.getElementById('reg-step-2').classList.add('hidden');
+            document.getElementById('reg-step-3').classList.remove('hidden');
+            msg.textContent = '✅ Kod TAC disahkan! Sekarang sila cipta kata laluan anda.';
+            msg.className = 'text-xs font-bold text-center text-emerald-600';
+        }
+
+        async function finishRegisterWithPassword() {
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const msg = document.getElementById('auth-msg');
+            const btn = document.getElementById('btn-finish-register');
+
+            if (password.length < 6) {
+                msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 6 aksara.';
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
+
+            btn.disabled = true;
+            msg.textContent = 'Menyimpan kata laluan & mendaftarkan akaun...';
+            msg.className = 'text-xs font-bold text-center text-zinc-600';
 
             const { error: pwError } = await supabaseClient.auth.updateUser({ password });
             btn.disabled = false;
@@ -1171,7 +1141,7 @@
                 return;
             }
 
-            // Rekod Gmail pemohon ke jadual members supaya terus nampak di Admin Mode
+            // Rekod Gmail pemohon ke jadual members supaya terus masuk ke Admin Mode untuk disahkan
             await supabaseClient.from('members').upsert(
                 { email, is_approved: email === ADMIN_EMAIL },
                 { onConflict: 'email', ignoreDuplicates: true }
@@ -1182,8 +1152,8 @@
 
             setTimeout(() => {
                 closeModal();
-                if (data?.user) {
-                    updateUIForUser(data.user);
+                if (verifiedTacUser) {
+                    updateUIForUser(verifiedTacUser);
                 }
                 goToWhatsAppPayment();
             }, 600);
