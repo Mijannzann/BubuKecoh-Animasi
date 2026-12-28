@@ -777,11 +777,24 @@
             btn.disabled = true;
             btn.innerText = 'Menghantar Kod TAC...';
             try {
-                const { error } = await supabaseClient.auth.signInWithOtp({
+                // Guna kata laluan sementara rawak supaya Supabase hantar Kod 6 digit melalui "Confirm signup" (tanpa perlu Magic Link)
+                const tempPassword = 'Bk!' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+                const { error } = await supabaseClient.auth.signUp({
                     email,
-                    options: { shouldCreateUser: true }
+                    password: tempPassword
                 });
-                if (error) throw error;
+                if (error) {
+                    // Jika e-mel sudah pernah cuba daftar tapi belum sah, cuba hantar semula kod signup
+                    if (error.message && error.message.toLowerCase().includes('already')) {
+                        const { error: resendErr } = await supabaseClient.auth.resend({
+                            type: 'signup',
+                            email
+                        });
+                        if (resendErr) throw resendErr;
+                    } else {
+                        throw error;
+                    }
+                }
 
                 document.getElementById('reg-email-preview').innerText = email;
                 document.getElementById('reg-step-1').classList.add('hidden');
@@ -819,7 +832,7 @@
                 const { data, error } = await supabaseClient.auth.verifyOtp({
                     email,
                     token,
-                    type: 'email'
+                    type: 'signup'
                 });
                 if (error) throw error;
 
