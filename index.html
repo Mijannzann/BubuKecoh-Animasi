@@ -414,6 +414,32 @@
                     <p id="admin-msg" class="hidden text-xs font-semibold"></p>
                 </div>
 
+                <!-- Tambah Pek Animasi Baru -->
+                <div class="bg-yellow-50/70 border-2 border-yellow-400/70 rounded-2xl p-4 space-y-3">
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-wider text-yellow-800">➕ Tambah Pek Animasi Baru</p>
+                        <p class="text-[11px] text-zinc-600 mt-0.5">Muat naik fail <b>.zip</b> dan gambar muka depan terus ke website tanpa ganggu kod.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="new-pack-title" placeholder="Tajuk Pek (cth: Animasi Kucing 3D)" class="bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <input type="text" id="new-pack-id" placeholder="Nombor Pek (cth: 21)" class="bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="bg-white border border-dashed border-zinc-400 rounded-xl p-3 text-xs text-zinc-600 cursor-pointer hover:border-yellow-500 transition">
+                            <span class="font-bold text-zinc-800 block mb-1">🖼 Gambar Muka Depan (.jpg/.png)</span>
+                            <input type="file" id="new-pack-img" accept="image/*" class="w-full text-[11px]">
+                        </label>
+                        <label class="bg-white border border-dashed border-zinc-400 rounded-xl p-3 text-xs text-zinc-600 cursor-pointer hover:border-yellow-500 transition">
+                            <span class="font-bold text-zinc-800 block mb-1">📦 Fail Skill (.zip)</span>
+                            <input type="file" id="new-pack-zip" accept=".zip" class="w-full text-[11px]">
+                        </label>
+                    </div>
+                    <button type="button" id="btn-upload-pack" onclick="adminUploadNewPack()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-black text-xs py-3 rounded-xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
+                        ⬆ Muat Naik &amp; Terbitkan Pek Baru
+                    </button>
+                    <p id="admin-pack-msg" class="hidden text-xs font-semibold"></p>
+                </div>
+
                 <!-- Carian & Jadual Ahli -->
                 <div class="space-y-3">
                     <input type="text" id="admin-search-input" oninput="filterAdminUsers()" placeholder="🔍 Cari e-mel pembeli..." class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
@@ -626,13 +652,43 @@
             };
         });
 
+        let CUSTOM_PACKS = [];
+
+        function getAllPacks() {
+            return [...PACKS, ...CUSTOM_PACKS];
+        }
+
+        async function loadCustomPacks() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('custom_packs')
+                    .select('*')
+                    .order('pack_id', { ascending: true });
+                if (error) {
+                    console.warn('Jadual custom_packs belum tersedia:', error.message);
+                    return;
+                }
+                CUSTOM_PACKS = (data || []).map(p => ({
+                    id: String(p.pack_id),
+                    title: p.title,
+                    img: p.img_url || '',
+                    url: p.zip_url
+                }));
+                renderPreviewPacks();
+                if (currentUser) renderMemberPacks(getAllPacks());
+            } catch (err) {
+                console.warn('Ralat muat custom_packs:', err);
+            }
+        }
+
         // ============================================================
         // 3. Render Kad Katalog Awam & Ahli
         // ============================================================
         function renderPreviewPacks() {
             const grid = document.getElementById('preview-packs-grid');
             if (!grid) return;
-            grid.innerHTML = PACKS.map(p => `
+            grid.innerHTML = getAllPacks().map(p => `
                 <div class="bento-card rounded-2xl overflow-hidden border border-zinc-200 bg-white flex flex-col">
                     <div class="aspect-[9/16] bg-zinc-200 relative overflow-hidden">
                         <img src="${p.img}" loading="lazy" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
@@ -645,7 +701,7 @@
             `).join('');
         }
 
-        function renderMemberPacks(list = PACKS) {
+        function renderMemberPacks(list = getAllPacks()) {
             const grid = document.getElementById('packs-grid');
             if (!grid) return;
             if (!list.length) {
@@ -670,11 +726,11 @@
 
         function filterMemberPacks() {
             const q = (document.getElementById('pack-search-input')?.value || '').toLowerCase();
-            renderMemberPacks(PACKS.filter(p => p.title.toLowerCase().includes(q) || p.id.includes(q)));
+            renderMemberPacks(getAllPacks().filter(p => p.title.toLowerCase().includes(q) || p.id.includes(q)));
         }
 
         function openPackDetail(id) {
-            const p = PACKS.find(item => item.id === id);
+            const p = getAllPacks().find(item => item.id === id);
             if (!p) return;
             document.getElementById('detail-modal-title').innerText = p.title;
             document.getElementById('detail-modal-img').src = p.img;
@@ -1084,12 +1140,75 @@
             loadAdminUsersList();
         }
 
+        async function adminUploadNewPack() {
+            const title = document.getElementById('new-pack-title').value.trim();
+            const packId = document.getElementById('new-pack-id').value.trim() || String(getAllPacks().length + 1).padStart(2, '0');
+            const imgFile = document.getElementById('new-pack-img').files[0];
+            const zipFile = document.getElementById('new-pack-zip').files[0];
+            const msgEl = document.getElementById('admin-pack-msg');
+            const btn = document.getElementById('btn-upload-pack');
+
+            const showPackMsg = (text, isErr = false) => {
+                msgEl.innerText = text;
+                msgEl.className = `text-xs font-semibold ${isErr ? 'text-red-600' : 'text-emerald-600'}`;
+                msgEl.classList.remove('hidden');
+            };
+
+            if (!title) return showPackMsg('Sila masukkan tajuk pek.', true);
+            if (!zipFile) return showPackMsg('Sila pilih fail .zip untuk pek ini.', true);
+            if (!supabaseClient) return showPackMsg('Sambungan Supabase gagal.', true);
+
+            btn.disabled = true;
+            btn.innerText = 'Sedang memuat naik...';
+            msgEl.classList.add('hidden');
+
+            try {
+                const safeId = packId.replace(/[^a-zA-Z0-9_-]/g, '');
+                const zipPath = `pek-${safeId}.zip`;
+                const { error: zipErr } = await supabaseClient.storage
+                    .from('packs')
+                    .upload(zipPath, zipFile, { upsert: true });
+                if (zipErr) throw new Error('Gagal muat naik fail .zip: ' + zipErr.message);
+
+                const zipUrl = `${SUPABASE_URL}/storage/v1/object/public/packs/${zipPath}?download=${zipPath}`;
+                let imgUrl = '';
+
+                if (imgFile) {
+                    const ext = imgFile.name.split('.').pop().toLowerCase() || 'jpg';
+                    const imgPath = `pack-${safeId}.${ext}`;
+                    const { error: imgErr } = await supabaseClient.storage
+                        .from('packs')
+                        .upload(imgPath, imgFile, { upsert: true });
+                    if (imgErr) throw new Error('Gagal muat naik gambar: ' + imgErr.message);
+                    imgUrl = `${SUPABASE_URL}/storage/v1/object/public/packs/${imgPath}`;
+                }
+
+                const { error: dbErr } = await supabaseClient
+                    .from('custom_packs')
+                    .upsert({ pack_id: safeId, title, img_url: imgUrl, zip_url: zipUrl }, { onConflict: 'pack_id' });
+                if (dbErr) throw new Error('Gagal simpan ke jadual custom_packs: ' + dbErr.message);
+
+                showPackMsg(`Berjaya terbitkan pek #${safeId} — ${title}!`);
+                document.getElementById('new-pack-title').value = '';
+                document.getElementById('new-pack-id').value = '';
+                document.getElementById('new-pack-img').value = '';
+                document.getElementById('new-pack-zip').value = '';
+                await loadCustomPacks();
+            } catch (err) {
+                showPackMsg(err.message || 'Ralat semasa muat naik pek.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '⬆ Muat Naik & Terbitkan Pek Baru';
+            }
+        }
+
         // ============================================================
         // 7. Inisialisasi
         // ============================================================
         document.addEventListener('DOMContentLoaded', async () => {
             renderPreviewPacks();
             if (supabaseClient) {
+                await loadCustomPacks();
                 const { data } = await supabaseClient.auth.getSession();
                 if (data?.session?.user) {
                     currentUser = data.session.user;
