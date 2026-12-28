@@ -1002,7 +1002,7 @@
             const { data, error } = await supabaseClient
                 .from('members')
                 .select('*')
-                .order('created_at', { ascending: false });
+                .order('email', { ascending: true });
 
             if (error) {
                 listEl.innerHTML = `<p class="text-xs text-red-600 p-3 bg-red-50 rounded-xl border border-red-200">Ralat Supabase: ${error.message}</p>`;
