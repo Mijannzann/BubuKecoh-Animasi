@@ -88,7 +88,7 @@
         details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
-<body class="antialiased selection:bg-yellow-400 selection:text-zinc-900 overflow-x-hidden">
+<body class="antialiased selection:bg-yellow-400 selection:text-zinc-900 overflow-x-hidden min-h-screen flex flex-col">
 
     <!-- Navbar Sticky -->
     <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/80 backdrop-blur-xl transition-all duration-300">
@@ -100,7 +100,7 @@
                 <span>Bubu<span class="text-yellow-500">Kecoh</span></span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
+            <nav id="public-nav" class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-600">
                 <a href="#contoh" class="hover:text-zinc-950 transition-colors duration-200">Contoh Video</a>
                 <a href="#cara" class="hover:text-zinc-950 transition-colors duration-200">Cara Kerja</a>
                 <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Koleksi Pek</a>
@@ -112,208 +112,247 @@
                 <button id="nav-auth-btn" onclick="openModal('login')" class="btn-press text-sm font-medium text-zinc-700 hover:text-zinc-950 px-3 py-2 rounded-xl hover:bg-zinc-100 transition cursor-pointer">
                     Log Masuk
                 </button>
-                <button onclick="handleBuyClick()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-yellow-400/25 border-b-2 border-yellow-600/30 cursor-pointer">
+                <button id="nav-logout-btn" onclick="handleLogout()" class="hidden btn-press text-sm font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 px-3.5 py-2 rounded-xl transition cursor-pointer">
+                    Log Keluar
+                </button>
+                <button id="nav-buy-btn" onclick="handleBuyClick()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-yellow-400/25 border-b-2 border-yellow-600/30 cursor-pointer">
                     Dapatkan Akses
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative glow-bg pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 overflow-hidden">
-        <div class="pointer-events-none absolute -top-12 -left-16 w-56 h-56 rounded-full bg-yellow-400/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute top-24 -right-16 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl"></div>
+    <!-- ========================================================== -->
+    <!-- LANDING PAGE (DISEMBUNYIKAN AUTOMATIK SELEPAS LOG MASUK)   -->
+    <!-- ========================================================== -->
+    <main id="landing-content" class="flex-1">
 
-        <div class="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse ring-4 ring-yellow-400/25"></span>
-                <span>340M+ Tontonan • 750K+ Pengikut dalam 3 minggu</span>
-            </div>
+        <!-- Hero Section -->
+        <section class="relative glow-bg pt-20 pb-16 sm:pt-28 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+            <div class="pointer-events-none absolute -top-12 -left-16 w-56 h-56 rounded-full bg-yellow-400/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-24 -right-16 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl"></div>
 
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] text-zinc-900">
-                Hasilkan video Animasi 3D dengan AI yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-400">menjana pendapatan.</span>
-            </h1>
+            <div class="max-w-4xl mx-auto text-center space-y-6 relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse ring-4 ring-yellow-400/25"></span>
+                    <span id="hero-badge-stats">340M+ Tontonan • 750K+ Pengikut dalam 3 minggu</span>
+                </div>
 
-            <p class="text-lg sm:text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-                Tiada kemahiran animasi diperlukan. Tiada kemahiran menyunting diperlukan. Ikuti panduan langkah demi langkah kami dari idea hingga menjadi video viral.
-            </p>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] text-zinc-900">
+                    Hasilkan video Animasi 3D dengan AI yang <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-500 to-yellow-400">menjana pendapatan.</span>
+                </h1>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                <a href="#harga" class="btn-press w-full sm:w-auto bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-yellow-400/25 border-b-2 border-yellow-600/30">
-                    Dapatkan Akses Penuh →
-                </a>
-                <a href="#contoh" class="btn-press w-full sm:w-auto bg-white/90 hover:bg-zinc-50 text-zinc-900 border border-zinc-300/90 font-semibold text-base px-8 py-4 rounded-2xl shadow-sm">
-                    Lihat Contoh Video
-                </a>
-            </div>
-
-            <p class="text-xs text-zinc-500 pt-2">
-                20 Pek Animasi Lengkap + Video Tutorial • Bayaran Sekali Sahaja
-            </p>
-
-            <!-- Trust Signals -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-4">
-                <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
-                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
-                    <span>Akses Segera Lepas Sah</span>
-                </div>
-                <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
-                    <span class="w-6 h-6 rounded-lg bg-yellow-100 text-yellow-700 flex items-center justify-center font-bold">🇲🇾</span>
-                    <span>Panduan Bahasa Melayu</span>
-                </div>
-                <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
-                    <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold">💬</span>
-                    <span>Sokongan WhatsApp Admin</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contoh Video -->
-    <section id="contoh" class="py-16 px-4 sm:px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-zinc-900">Video Seperti Ini</h2>
-                <p class="text-zinc-600 mt-2">Dihasilkan sepenuhnya menggunakan aliran kerja yang sama. Tekan video untuk bunyi.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-1.mp4</p>
-                    </div>
-                    <video src="demo-1.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
-                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
-                        <p class="text-xs text-yellow-600 font-bold">16.2M Tontonan</p>
-                        <h3 class="font-bold text-zinc-900">Bunyi Tukul Tengah Malam</h3>
-                    </div>
-                </div>
-                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-2.mp4</p>
-                    </div>
-                    <video src="demo-2.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
-                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
-                        <p class="text-xs text-yellow-600 font-bold">13.9M Tontonan</p>
-                        <h3 class="font-bold text-zinc-900">Bandar Dalam Bandar</h3>
-                    </div>
-                </div>
-                <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
-                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
-                        <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-3.mp4</p>
-                    </div>
-                    <video src="demo-3.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
-                    <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
-                    <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
-                        <p class="text-xs text-yellow-600 font-bold">9.4M Tontonan</p>
-                        <h3 class="font-bold text-zinc-900">Bandar Atas Awan</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cara Kerja -->
-    <section id="cara" class="py-20 px-4 sm:px-6">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-14">
-                <p class="text-yellow-600 text-sm font-semibold uppercase tracking-wider mb-2">Cara Kerja</p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Anda mengarah. AI buat kerja.</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
-                    <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">1</div>
-                    <h3 class="text-xl font-bold text-zinc-900">Tulis idea anda</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">Taip satu idea cerita yang ringkas. AI akan menukarnya menjadi <i>hook</i>, skrip penuh, dan senarai syot kamera.</p>
-                </div>
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
-                    <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">2</div>
-                    <h3 class="text-xl font-bold text-zinc-900">AI bina video</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">Watak, dunia, suara latar, dan kesan bunyi: AI menghidupkan cerita anda tepat seperti yang anda bayangkan.</p>
-                </div>
-                <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
-                    <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">3</div>
-                    <h3 class="text-xl font-bold text-zinc-900">Muat naik &amp; kongsi</h3>
-                    <p class="text-zinc-600 text-sm leading-relaxed">Dapatkan video menegak yang siap. Hanya muat naik ke TikTok, YouTube Shorts, dan Instagram Reels.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistik -->
-    <section class="py-20 px-4 sm:px-6">
-        <div class="max-w-5xl mx-auto text-center space-y-10">
-            <div class="space-y-2">
-                <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Keputusan Sebenar • 3 Minggu Pertama</p>
-                <h2 class="text-4xl sm:text-5xl font-black text-zinc-900">340 juta tontonan</h2>
-                <p class="text-zinc-600 text-sm max-w-xl mx-auto">Hasil daripada aliran kerja video animasi AI yang sama merentasi pelbagai platform.</p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
-                    <p class="text-xs text-zinc-500">TikTok</p>
-                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">250M+</p>
-                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
-                </div>
-                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
-                    <p class="text-xs text-zinc-500">Instagram</p>
-                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">90M+</p>
-                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
-                </div>
-                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
-                    <p class="text-xs text-zinc-500">YouTube Shorts</p>
-                    <p class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">10M+</p>
-                    <p class="text-xs text-yellow-600 font-semibold">tontonan</p>
-                </div>
-                <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-5 shadow-sm">
-                    <p class="text-xs text-zinc-500">Semua Platform</p>
-                    <p class="text-2xl sm:text-3xl font-black text-yellow-500 mt-1">750K+</p>
-                    <p class="text-xs text-zinc-500">pengikut</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Katalog 20 Pek & Harga -->
-    <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
-        <div class="max-w-6xl mx-auto space-y-12">
-            <div class="space-y-6">
-                <div class="text-center space-y-2 max-w-2xl mx-auto">
-                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Kandungan Akses Penuh</p>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Katalog 20 Pek Animasi</h2>
-                    <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun terus selepas akaun anda disahkan.</p>
-                </div>
-                <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
-            </div>
-
-            <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border-2 border-yellow-400 rounded-3xl p-8 shadow-xl">
-                <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md animate-pulse">
-                    🔥 Promo Kaw Kaw • Jimat RM50!
-                </div>
-                <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
-                <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
-                <div class="flex items-baseline justify-center gap-3 flex-wrap">
-                    <span class="text-2xl font-bold text-zinc-400 line-through decoration-red-500 decoration-2">RM89</span>
-                    <div class="text-5xl sm:text-6xl font-black text-zinc-900">RM39</div>
-                    <span class="text-sm font-semibold text-zinc-500">/ sekali bayar</span>
-                </div>
-                <p class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-3 py-1 rounded-full">
-                    Potongan harga promo kaw kaw — terhad untuk masa ini sahaja!
+                <p class="text-lg sm:text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed">
+                    Tiada kemahiran animasi diperlukan. Tiada kemahiran menyunting diperlukan. Ikuti panduan langkah demi langkah kami dari idea hingga menjadi video viral.
                 </p>
-                <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
-                    Beli via WhatsApp Sekarang (RM39) →
-                </button>
-            </div>
-        </div>
-    </section>
 
-    <!-- Papan Pemuka Ahli & Admin -->
-    <section id="member-dashboard" class="hidden py-16 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-100">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#harga" class="btn-press w-full sm:w-auto bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-yellow-400/25 border-b-2 border-yellow-600/30">
+                        Dapatkan Akses Penuh →
+                    </a>
+                    <a href="#contoh" class="btn-press w-full sm:w-auto bg-white/90 hover:bg-zinc-50 text-zinc-900 border border-zinc-300/90 font-semibold text-base px-8 py-4 rounded-2xl shadow-sm">
+                        Lihat Contoh Video
+                    </a>
+                </div>
+
+                <p class="text-xs text-zinc-500 pt-2">
+                    20 Pek Animasi Lengkap + Video Tutorial • Bayaran Sekali Sahaja
+                </p>
+
+                <!-- Trust Signals -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-4">
+                    <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
+                        <span>Akses Segera Lepas Sah</span>
+                    </div>
+                    <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
+                        <span class="w-6 h-6 rounded-lg bg-yellow-100 text-yellow-700 flex items-center justify-center font-bold">🇲🇾</span>
+                        <span>Panduan Bahasa Melayu</span>
+                    </div>
+                    <div class="bento-card rounded-2xl border border-zinc-200/80 px-4 py-3 flex items-center justify-center gap-2.5 text-xs font-semibold text-zinc-800">
+                        <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold">💬</span>
+                        <span>Sokongan WhatsApp Admin</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contoh Video -->
+        <section id="contoh" class="py-16 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-zinc-900">Video Seperti Ini</h2>
+                    <p class="text-zinc-600 mt-2">Dihasilkan sepenuhnya menggunakan aliran kerja yang sama. Tekan video untuk bunyi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                            <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
+                            <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-1.mp4</p>
+                        </div>
+                        <video src="demo-1.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+                        <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
+                        <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                            <p class="text-xs text-yellow-600 font-bold">16.2M Tontonan</p>
+                            <h3 class="font-bold text-zinc-900">Bunyi Tukul Tengah Malam</h3>
+                        </div>
+                    </div>
+                    <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                            <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
+                            <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-2.mp4</p>
+                        </div>
+                        <video src="demo-2.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+                        <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
+                        <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                            <p class="text-xs text-yellow-600 font-bold">13.9M Tontonan</p>
+                            <h3 class="font-bold text-zinc-900">Bandar Dalam Bandar</h3>
+                        </div>
+                    </div>
+                    <div onclick="toggleVideoSound(this)" class="bento-card group relative rounded-3xl overflow-hidden border border-zinc-300/80 bg-gradient-to-b from-zinc-700 via-zinc-800 to-zinc-900 aspect-[9/16] flex flex-col justify-end cursor-pointer shadow-lg">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                            <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 flex items-center justify-center text-yellow-400 text-2xl mb-3">▶</div>
+                            <p class="text-xs font-mono text-zinc-200 bg-zinc-950/70 px-3 py-1 rounded-lg border border-zinc-700">demo-3.mp4</p>
+                        </div>
+                        <video src="demo-3.mp4" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+                        <div class="absolute top-3 right-3 z-20 bg-white/90 backdrop-blur-md text-zinc-900 text-[11px] font-semibold px-3 py-1.5 rounded-full border border-zinc-200/90 sound-badge">🔇 Tekan untuk bunyi</div>
+                        <div class="relative z-10 m-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-zinc-200/90">
+                            <p class="text-xs text-yellow-600 font-bold">9.4M Tontonan</p>
+                            <h3 class="font-bold text-zinc-900">Bandar Atas Awan</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Kerja -->
+        <section id="cara" class="py-20 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-14">
+                    <p class="text-yellow-600 text-sm font-semibold uppercase tracking-wider mb-2">Cara Kerja</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Anda mengarah. AI buat kerja.</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                        <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">1</div>
+                        <h3 class="text-xl font-bold text-zinc-900">Tulis idea anda</h3>
+                        <p class="text-zinc-600 text-sm leading-relaxed">Taip satu idea cerita yang ringkas. AI akan menukarnya menjadi <i>hook</i>, skrip penuh, dan senarai syot kamera.</p>
+                    </div>
+                    <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                        <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">2</div>
+                        <h3 class="text-xl font-bold text-zinc-900">AI bina video</h3>
+                        <p class="text-zinc-600 text-sm leading-relaxed">Watak, dunia, suara latar, dan kesan bunyi: AI menghidupkan cerita anda tepat seperti yang anda bayangkan.</p>
+                    </div>
+                    <div class="bento-card bg-zinc-50 border border-zinc-200/90 rounded-3xl p-6 space-y-3">
+                        <div class="icon-3d w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 to-yellow-500 text-zinc-950 font-black flex items-center justify-center border border-yellow-200">3</div>
+                        <h3 class="text-xl font-bold text-zinc-900">Muat naik &amp; kongsi</h3>
+                        <p class="text-zinc-600 text-sm leading-relaxed">Dapatkan video menegak yang siap. Hanya muat naik ke TikTok, YouTube Shorts, dan Instagram Reels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistik (3 Lajur Bergerak Berterusan & Boleh Edit di Admin) -->
+        <section class="py-20 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto text-center space-y-10">
+                <div class="space-y-2">
+                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Keputusan Sebenar</p>
+                    <h2 id="stat-headline" class="text-4xl sm:text-5xl font-black text-zinc-900">340 juta tontonan</h2>
+                    <p class="text-zinc-600 text-sm max-w-xl mx-auto">Hasil daripada aliran kerja video animasi AI yang sama merentasi pelbagai platform.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-6 shadow-sm">
+                        <p class="text-xs font-semibold text-zinc-500">TikTok Views</p>
+                        <p id="stat-tiktok-views" class="count-up text-3xl sm:text-4xl font-black text-zinc-900 mt-1" data-target="250M+">250M+</p>
+                        <p class="text-xs text-yellow-600 font-semibold mt-1">tontonan</p>
+                    </div>
+                    <div class="bento-card bg-white border border-yellow-300 rounded-3xl p-6 shadow-sm">
+                        <p class="text-xs font-semibold text-zinc-500">YouTube Shorts Views</p>
+                        <p id="stat-yt-views" class="count-up text-3xl sm:text-4xl font-black text-zinc-900 mt-1" data-target="90M+">90M+</p>
+                        <p class="text-xs text-yellow-600 font-semibold mt-1">tontonan</p>
+                    </div>
+                    <div class="bento-card bg-white border border-zinc-200/90 rounded-3xl p-6 shadow-sm">
+                        <p class="text-xs font-semibold text-zinc-500">Pengikut di TikTok</p>
+                        <p id="stat-tiktok-followers" class="count-up text-3xl sm:text-4xl font-black text-yellow-500 mt-1" data-target="750K+">750K+</p>
+                        <p class="text-xs text-zinc-500 mt-1">pengikut</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog 20 Pek & Harga -->
+        <section id="kurikulum" class="py-20 px-4 sm:px-6 bg-zinc-100/80">
+            <div class="max-w-6xl mx-auto space-y-12">
+                <div class="space-y-6">
+                    <div class="text-center space-y-2 max-w-2xl mx-auto">
+                        <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Kandungan Akses Penuh</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-zinc-900">Katalog 20 Pek Animasi</h2>
+                        <p class="text-zinc-600 text-sm sm:text-base">Terokai kesemua 20 pek animasi premium yang sedia untuk dimuat turun terus selepas akaun anda disahkan.</p>
+                    </div>
+                    <div id="preview-packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+                </div>
+
+                <div id="harga" class="bento-card max-w-xl mx-auto text-center space-y-6 bg-white border-2 border-yellow-400 rounded-3xl p-8 shadow-xl">
+                    <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md animate-pulse">
+                        🔥 Promo Kaw Kaw • Jimat RM50!
+                    </div>
+                    <h2 class="text-3xl font-bold text-zinc-900">Akses Penuh 20 Pek Animasi</h2>
+                    <p class="text-zinc-600 text-sm">Termasuk video panduan cara muat turun &amp; guna skill. Pembayaran terus melalui WhatsApp.</p>
+                    <div class="flex items-baseline justify-center gap-3 flex-wrap">
+                        <span class="text-2xl font-bold text-zinc-400 line-through decoration-red-500 decoration-2">RM89</span>
+                        <div class="text-5xl sm:text-6xl font-black text-zinc-900">RM39</div>
+                        <span class="text-sm font-semibold text-zinc-500">/ sekali bayar</span>
+                    </div>
+                    <p class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-3 py-1 rounded-full">
+                        Potongan harga promo kaw kaw — terhad untuk masa ini sahaja!
+                    </p>
+                    <button onclick="handleBuyClick()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-4 rounded-2xl cursor-pointer shadow-md border-b-2 border-yellow-600/30">
+                        Beli via WhatsApp Sekarang (RM39) →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-20 px-4 sm:px-6 bg-white/70">
+            <div class="max-w-3xl mx-auto space-y-8">
+                <div class="text-center space-y-2">
+                    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Soalan Lazim</p>
+                    <h2 class="text-3xl font-bold text-zinc-900">Ada soalan sebelum bermula?</h2>
+                </div>
+                <div class="space-y-3">
+                    <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
+                        <summary class="font-bold text-zinc-900 flex items-center justify-between">
+                            <span>Perlu laptop ke? Guna telefon boleh?</span>
+                            <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
+                        </summary>
+                        <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Boleh! Semua fail pek animasi boleh dimuat turun terus ke telefon atau laptop dan digunakan bersama Claude AI.</p>
+                    </details>
+                    <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
+                        <summary class="font-bold text-zinc-900 flex items-center justify-between">
+                            <span>Adakah ini bayaran bulanan?</span>
+                            <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
+                        </summary>
+                        <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Tidak. Anda hanya bayar RM39 sekali sahaja untuk akses seumur hidup.</p>
+                    </details>
+                    <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
+                        <summary class="font-bold text-zinc-900 flex items-center justify-between">
+                            <span>Bagaimana cara saya terima fail selepas bayar?</span>
+                            <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
+                        </summary>
+                        <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Daftar akaun menggunakan Kod TAC dari Gmail anda, kemudian hantar mesej ke WhatsApp Admin untuk pembayaran. Selepas disahkan, semua 20 pek &amp; video tutorial akan terus terbuka di Papan Pemuka anda.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- PAPAN PEMUKA AHLI & ADMIN (DIPAPARKAN SELEPAS LOG MASUK)   -->
+    <!-- ========================================================== -->
+    <section id="member-dashboard" class="hidden flex-1 py-12 px-4 sm:px-6 bg-zinc-100">
         <div class="max-w-5xl mx-auto bg-white border-2 border-yellow-400 rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/20 text-yellow-800 text-xs font-semibold">
                 <span id="member-email-display">ahli@emel.com</span>
@@ -322,7 +361,7 @@
 
             <!-- Status: Belum Diaktifkan -->
             <div id="status-unpaid" class="space-y-4">
-                <p class="text-zinc-600 text-sm max-w-lg mx-auto">Akaun anda sudah log masuk, tetapi akses belum diaktifkan. Tekan butang di bawah untuk membuat pembayaran di WhatsApp. Selepas pembayaran disahkan, Admin akan aktifkan akaun anda secara automatik.</p>
+                <p class="text-zinc-600 text-sm max-w-lg mx-auto">Akaun anda sudah log masuk, tetapi akses belum diaktifkan. Tekan butang di bawah untuk membuat pembayaran di WhatsApp. Selepas pembayaran disahkan, Admin akan aktifkan akaun anda.</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button onclick="goToWhatsAppPayment()" class="btn-press bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-3.5 rounded-xl cursor-pointer shadow-md">
                         💬 Hantar Bukti &amp; Bayar di WhatsApp (RM39)
@@ -336,34 +375,47 @@
             <!-- Status: Sudah Diaktifkan -->
             <div id="status-paid" class="hidden space-y-8 text-left">
                 <div class="p-4 rounded-xl bg-yellow-400/15 border border-yellow-400/50 text-zinc-900 text-sm text-center font-medium">
-                    ✓ Akaun anda telah disahkan oleh Admin! Anda kini mempunyai akses penuh kepada tutorial dan kesemua 20 pek animasi.
+                    ✓ Akaun anda telah disahkan! Anda kini mempunyai akses penuh kepada 3 video tutorial dan semua pek animasi.
                 </div>
 
-                <!-- Video Tutorial -->
+                <!-- 3 Video Tutorial (Google Drive) -->
                 <div class="space-y-3">
                     <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                        <span>🎬</span> Video Panduan: Cara Download &amp; Guna Skill
+                        <span>🎬</span> 3 Video Panduan Pemasangan (Google Drive)
                     </h3>
-                    <div class="relative w-full rounded-2xl overflow-hidden border border-yellow-400 bg-zinc-50 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <div class="space-y-2 text-center sm:text-left">
-                            <span class="inline-block text-[11px] font-semibold text-yellow-800 bg-yellow-400/20 px-3 py-1 rounded-full uppercase">Tutorial Rasmi • Google Drive</span>
-                            <h4 class="text-xl font-bold text-zinc-900">Tonton Video Cara Download &amp; Guna Skill</h4>
-                            <p class="text-sm text-zinc-600 max-w-lg">Klik butang di sebelah untuk membuka folder Google Drive yang mengandungi video panduan lengkap langkah demi langkah.</p>
-                        </div>
-                        <a href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-2">
-                            <span>▶</span> Buka Video Tutorial
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <a id="tutorial-link-1" href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="bento-card group bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3 block">
+                            <div class="w-full aspect-video rounded-xl bg-zinc-900 flex flex-col items-center justify-center gap-2 text-yellow-400">
+                                <div class="w-11 h-11 rounded-full bg-yellow-400 text-zinc-950 flex items-center justify-center font-black pl-0.5">▶</div>
+                                <span class="text-[10px] font-bold uppercase text-white/80">Buka di Google Drive</span>
+                            </div>
+                            <p class="text-xs font-bold text-zinc-900">1. Cara Muat Turun Fail</p>
+                        </a>
+                        <a id="tutorial-link-2" href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="bento-card group bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3 block">
+                            <div class="w-full aspect-video rounded-xl bg-zinc-900 flex flex-col items-center justify-center gap-2 text-yellow-400">
+                                <div class="w-11 h-11 rounded-full bg-yellow-400 text-zinc-950 flex items-center justify-center font-black pl-0.5">▶</div>
+                                <span class="text-[10px] font-bold uppercase text-white/80">Buka di Google Drive</span>
+                            </div>
+                            <p class="text-xs font-bold text-zinc-900">2. Cara Pasang Skill di Plug AI Claude</p>
+                        </a>
+                        <a id="tutorial-link-3" href="https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U" target="_blank" rel="noopener noreferrer" class="bento-card group bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3 block">
+                            <div class="w-full aspect-video rounded-xl bg-zinc-900 flex flex-col items-center justify-center gap-2 text-yellow-400">
+                                <div class="w-11 h-11 rounded-full bg-yellow-400 text-zinc-950 flex items-center justify-center font-black pl-0.5">▶</div>
+                                <span class="text-[10px] font-bold uppercase text-white/80">Buka di Google Drive</span>
+                            </div>
+                            <p class="text-xs font-bold text-zinc-900">3. Cara Buat Animasi</p>
                         </a>
                     </div>
                 </div>
 
-                <!-- Senarai 20 Pek -->
+                <!-- Senarai 20 Pek + Pek Baru -->
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                                <span>📦</span> Koleksi 20 Pek Animasi (Muat Turun Terus)
+                                <span>📦</span> Koleksi Pek Animasi (Muat Turun Terus)
                             </h3>
-                            <p class="text-xs text-zinc-500 mt-0.5">Tekan butang <b>Pilih</b> pada mana-mana kad untuk muat turun &amp; lihat cara pasang di Claude.</p>
+                            <p class="text-xs text-zinc-500 mt-0.5">Tekan butang <b>Muat Turun</b> pada mana-mana kad untuk simpan fail .ZIP terus ke peranti anda.</p>
                         </div>
                         <div class="relative w-full sm:w-64">
                             <input type="text" id="pack-search-input" oninput="filterMemberPacks()" placeholder="🔍 Cari pek (cth: Roblox, Stickman)..." class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
@@ -374,17 +426,18 @@
             </div>
 
             <!-- PANEL ADMIN -->
-            <div id="admin-panel" class="hidden text-left border-t-2 border-dashed border-zinc-300 pt-6 mt-6 space-y-5">
+            <div id="admin-panel" class="hidden text-left border-t-2 border-dashed border-zinc-300 pt-6 mt-6 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <span class="text-[10px] font-black uppercase tracking-widest bg-zinc-900 text-yellow-400 px-2.5 py-1 rounded-full">Admin Mode</span>
-                        <h3 class="text-xl font-bold text-zinc-900 mt-1.5">Pengurusan Ahli &amp; Akses</h3>
+                        <h3 class="text-xl font-bold text-zinc-900 mt-1.5">Pengurusan Website &amp; Ahli</h3>
                     </div>
                     <button onclick="loadAdminUsersList()" class="btn-press w-fit bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-700 font-semibold text-xs px-4 py-2 rounded-xl cursor-pointer shadow-sm">
                         🔄 Muat Semula Senarai
                     </button>
                 </div>
 
+                <!-- Statistik Ahli -->
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-3 text-center">
                         <p class="text-[11px] font-medium text-zinc-500">Jumlah Rekod</p>
@@ -395,11 +448,48 @@
                         <p id="admin-stat-active" class="text-2xl font-black text-emerald-600 mt-0.5">0</p>
                     </div>
                     <div class="bg-red-50 border border-red-200 rounded-2xl p-3 text-center">
-                        <p class="text-[11px] font-medium text-red-700">Disekat / Belum</p>
+                        <p class="text-[11px] font-medium text-red-700">Menunggu / Disekat</p>
                         <p id="admin-stat-blocked" class="text-2xl font-black text-red-600 mt-0.5">0</p>
                     </div>
                 </div>
 
+                <!-- Kemas Kini Statistik & Tambah Pek Baru -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-bold text-zinc-900">📊 Kemas Kini Statistik (Keputusan Sebenar)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <input id="admin-stat-headline" type="text" placeholder="340 juta tontonan" class="sm:col-span-2 bg-white border border-zinc-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-yellow-400">
+                            <input id="admin-stat-tiktok" type="text" placeholder="TikTok Views (250M+)" class="bg-white border border-zinc-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-yellow-400">
+                            <input id="admin-stat-yt" type="text" placeholder="YouTube Shorts (90M+)" class="bg-white border border-zinc-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-yellow-400">
+                            <input id="admin-stat-followers" type="text" placeholder="Pengikut TikTok (750K+)" class="sm:col-span-2 bg-white border border-zinc-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+                        <button onclick="saveSiteStats()" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                            Simpan Statistik
+                        </button>
+                        <p id="admin-stat-msg" class="text-xs font-semibold text-zinc-600"></p>
+                    </div>
+
+                    <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-bold text-zinc-900">➕ Tambah Pek Baru (Terus ke Supabase)</p>
+                        <div class="space-y-2 text-xs">
+                            <input id="new-pack-title" type="text" placeholder="Tajuk Pek Baru" class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-yellow-400">
+                            <div>
+                                <label class="block text-[10px] font-bold text-zinc-500 mb-0.5">Gambar Cover (.jpg / .png)</label>
+                                <input id="new-pack-img" type="file" accept="image/*" class="w-full text-[11px]">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-zinc-500 mb-0.5">Fail Pek (.zip)</label>
+                                <input id="new-pack-zip" type="file" accept=".zip" class="w-full text-[11px]">
+                            </div>
+                        </div>
+                        <button id="btn-upload-pack" onclick="uploadNewPack()" class="btn-press w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                            Muat Naik &amp; Tambah Pek
+                        </button>
+                        <p id="new-pack-msg" class="text-xs font-semibold text-zinc-600"></p>
+                    </div>
+                </div>
+
+                <!-- Tindakan Pantas E-mel -->
                 <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-3">
                     <p class="text-xs font-semibold text-zinc-700">Tindakan Pantas (Masukkan e-mel pembeli):</p>
                     <div class="flex flex-col sm:flex-row gap-2">
@@ -422,472 +512,617 @@
         </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="py-20 px-4 sm:px-6 bg-white/70">
-        <div class="max-w-3xl mx-auto space-y-8">
-            <div class="text-center space-y-2">
-                <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Soalan Lazim</p>
-                <h2 class="text-3xl font-bold text-zinc-900">Ada soalan sebelum bermula?</h2>
-            </div>
-            <div class="space-y-3">
-                <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
-                    <summary class="font-bold text-zinc-900 flex items-center justify-between">
-                        <span>Perlu laptop ke? Guna telefon boleh?</span>
-                        <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
-                    </summary>
-                    <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Boleh! Semua fail pek animasi boleh dimuat turun terus ke telefon atau laptop dan digunakan bersama Claude AI.</p>
-                </details>
-                <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
-                    <summary class="font-bold text-zinc-900 flex items-center justify-between">
-                        <span>Ada bayaran bulanan ke?</span>
-                        <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
-                    </summary>
-                    <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Tiada! Harga RM39 adalah sekali bayar sahaja untuk akses penuh kesemua 20 pek animasi dan video panduan.</p>
-                </details>
-                <details class="bento-card rounded-2xl border border-zinc-200 p-5 cursor-pointer group">
-                    <summary class="font-bold text-zinc-900 flex items-center justify-between">
-                        <span>Macam mana nak dapat akses lepas bayar?</span>
-                        <span class="text-yellow-500 group-open:rotate-45 transition-transform text-xl">+</span>
-                    </summary>
-                    <p class="text-sm text-zinc-600 mt-3 leading-relaxed">Hantar resit pembayaran di WhatsApp bersama e-mel (Gmail) yang anda daftar di website ini. Admin akan aktifkan akaun anda secepat mungkin.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-zinc-200 py-8 px-4 sm:px-6 text-center text-xs text-zinc-500">
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-200 bg-white py-8 px-4 text-center text-xs text-zinc-500">
         <p>© 2026 Bubu Kecoh. Hak cipta terpelihara.</p>
     </footer>
 
-    <!-- Modal Log Masuk / Daftar -->
-    <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
-        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-zinc-200 relative space-y-5">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 cursor-pointer">✕</button>
-            <div>
-                <h3 id="modal-title" class="text-2xl font-black text-zinc-900">Log Masuk Ahli</h3>
-                <p class="text-sm text-zinc-500 mt-1">Gunakan e-mel (Gmail) dan kata laluan anda.</p>
+    <!-- BUTANG WHATSAPP TERAPUNG -->
+    <a href="https://wa.me/60139129062?text=Salam%20Admin%20Bubu%20Kecoh%2C%20saya%20ada%20soalan%20tentang%2020%20Pek%20Animasi." target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.104.544 4.084 1.503 5.805l-1.503 5.495 5.625-1.475c1.663.908 3.575 1.425 5.611 1.425 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/></svg>
+    </a>
+
+    <!-- MODAL LOG MASUK / DAFTAR (3 LANGKAH TAC) -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-animate bg-white border border-zinc-200 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center font-bold text-zinc-600 cursor-pointer">✕</button>
+
+            <div class="text-center space-y-1">
+                <h3 id="modal-title" class="text-2xl font-black text-zinc-900">Log Masuk</h3>
+                <p id="modal-subtitle" class="text-xs text-zinc-500">Masukkan e-mel &amp; kata laluan anda.</p>
             </div>
-            <div class="flex bg-zinc-100 p-1 rounded-xl">
-                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer">Log Masuk</button>
-                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 cursor-pointer">Daftar Akaun Baru</button>
+
+            <div class="grid grid-cols-2 bg-zinc-100 p-1 rounded-xl text-xs font-bold">
+                <button id="tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer">Log Masuk</button>
+                <button id="tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-zinc-500 cursor-pointer">Daftar Baru</button>
             </div>
-            <div id="auth-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
-            <div id="auth-success" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium"></div>
-            <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
-                <input type="email" id="auth-email" required placeholder="emel.anda@gmail.com" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
-                <input type="password" id="auth-password" required placeholder="Kata laluan (min 6 aksara)" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
-                <button type="submit" id="auth-submit-btn" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold py-3.5 rounded-xl cursor-pointer shadow-md">Log Masuk</button>
+
+            <!-- Log Masuk -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-600 mb-1">E-mel (Gmail)</label>
+                    <input id="login-email" type="email" required placeholder="nama@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-600 mb-1">Kata Laluan</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
+                </div>
+                <button type="submit" class="btn-press w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm cursor-pointer">
+                    Log Masuk
+                </button>
+                <p class="text-center text-xs text-zinc-500">
+                    Lupa kata laluan?
+                    <a href="https://wa.me/60139129062?text=Salam%20Admin%2C%20saya%20lupa%20kata%20laluan%20akaun%20Bubu%20Kecoh%20saya." target="_blank" rel="noopener noreferrer" class="font-bold text-green-600 hover:underline">
+                        Hubungi Admin di WhatsApp
+                    </a>
+                </p>
             </form>
-            <p class="text-center text-xs text-zinc-500">
-                <a href="https://wa.me/60138307994?text=Salam%20Admin%2C%20saya%20lupa%20kata%20laluan%20akaun%20Bubu%20Kecoh." target="_blank" class="underline hover:text-zinc-900">Lupa kata laluan? Hubungi Admin di WhatsApp</a>
-            </p>
-        </div>
-    </div>
 
-    <!-- Modal Detail Pek (Tema Cerah Putih & Kuning Bubu Kecoh, Tanpa Nota E-mel) -->
-    <div id="pack-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
-        <div class="modal-animate bg-white text-zinc-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 border-yellow-400 relative space-y-5">
-            <div class="flex items-center justify-between gap-3">
-                <h3 id="detail-modal-title" class="text-xl font-black text-zinc-900 truncate">Nama Pek</h3>
-                <button onclick="closePackDetail()" class="w-9 h-9 rounded-xl border-2 border-yellow-400 bg-yellow-50 hover:bg-yellow-400 text-zinc-900 font-bold flex items-center justify-center cursor-pointer transition">✕</button>
+            <!-- Daftar 3 Langkah (Kod TAC Gmail) -->
+            <div id="register-flow" class="hidden space-y-4">
+                <div id="reg-step-1" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">1. Masukkan Gmail Anda</label>
+                        <input id="reg-email" type="email" placeholder="nama@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <button onclick="sendTacCode()" id="btn-send-tac" class="btn-press w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-extrabold text-sm cursor-pointer">
+                        Hantar Kod TAC ke Gmail
+                    </button>
+                </div>
+                <div id="reg-step-2" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">2. Masukkan Kod TAC (6 Digit dari Gmail)</label>
+                        <input id="reg-tac" type="text" maxlength="6" placeholder="123456" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm tracking-widest font-bold text-center outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-600 mb-1">3. Cipta Kata Laluan</label>
+                        <input id="reg-password" type="password" placeholder="Minima 6 aksara" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                    <button onclick="verifyTacAndRegister()" id="btn-verify-tac" class="btn-press w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm cursor-pointer">
+                        Sahkan &amp; Teruskan ke WhatsApp
+                    </button>
+                </div>
             </div>
 
-            <div class="w-40 sm:w-44 mx-auto aspect-[9/16] rounded-2xl overflow-hidden border-2 border-yellow-400/70 bg-zinc-100 shadow-lg">
-                <img id="detail-modal-img" src="" alt="Pratonton Pek" class="w-full h-full object-cover">
-            </div>
-
-            <a id="detail-modal-download" href="#" download class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-black py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg border-b-2 border-yellow-600/30">
-                <span>⬇</span> Muat Turun Skill
-            </a>
-
-            <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 space-y-2 text-left">
-                <h4 class="font-bold text-zinc-900 text-sm">Cara pasang di Claude</h4>
-                <ol class="text-xs text-zinc-600 space-y-1.5 list-decimal list-inside leading-relaxed">
-                    <li>Muat turun failnya, jangan diekstrak.</li>
-                    <li>Buka Claude, masuk ke menu Skills di tetapan (Settings).</li>
-                    <li>Tambah skill, lalu pilih fail .zip yang tadi dimuat turun.</li>
-                    <li>Mulakan perbualan (chat) baharu dan sebut nama skillnya.</li>
-                </ol>
-            </div>
+            <p id="auth-msg" class="text-xs font-bold text-center text-red-600"></p>
         </div>
     </div>
 
     <script>
         // ============================================================
-        // 1. Konfigurasi Utama (Supabase & Admin)
+        // 1. Konfigurasi Supabase, Admin & WhatsApp
         // ============================================================
         const SUPABASE_URL = 'https://dhppajdxzigbkthfapcp.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_YoUka24wYW9fl7jGWHyMWg_uCNDnPHV';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
         const ADMIN_EMAIL = 'mijannzann@gmail.com';
         const WHATSAPP_NUMBER = '60139129062';
+        const STORAGE_BASE = `${SUPABASE_URL}/storage/v1/object/public/packs`;
 
-        let supabaseClient = null;
-        try {
-            if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (err) {
-            console.error('Supabase init error:', err);
-        }
+        const TUTORIAL_DRIVE_LINKS = {
+            t1: 'https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U',
+            t2: 'https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U',
+            t3: 'https://drive.google.com/drive/folders/1q-T9p_3XDxqthWq60MHoUOJnpeG2zG7U'
+        };
 
         let currentUser = null;
-        let authMode = 'login';
         let allAdminUsers = [];
+        let customPacks = [];
+        let membersChannel = null;
+        let membersPollTimer = null;
 
         // ============================================================
-        // 2. Data 20 Pek Animasi (Muat Turun Terus Supabase Storage)
+        // 2. Senarai 20 Pek Animasi Asal
         // ============================================================
-        const PACK_NAMES = [
-            'Animasi Lowply',
-            'Animasi Block Hangat',
-            'Gaya Stickman',
-            'Kelir Malam',
-            'Animasi Plaza',
-            'Animasi Balok Chibi',
-            'Animasi Stickman',
-            'Animasi Kacaurus',
-            'Roblox Style',
-            'Animal Fact',
-            'Animasi Minecraft',
-            'Animasi Stickman Lidi',
-            'Animasi Chibi',
-            'Kisah Video Animasi',
-            'Animasi Desa Lidi',
-            'Kartun Gaya Story 3D',
-            'Animasi Kartun Kampung',
-            'Animasi Chibi Bulat',
-            'Animasi Roblox Sinematik',
-            'Animasi Boneka Chibi Kacaurus'
+        const PACKS = [
+            { title: 'Animasi Lowply', img: 'pack-01.jpg', file: 'pek-01.zip' },
+            { title: 'Animasi Block Hangat', img: 'pack-02.jpg', file: 'pek-02.zip' },
+            { title: 'Gaya Stickman', img: 'pack-03.jpg', file: 'pek-03.zip' },
+            { title: 'Kelir Malam', img: 'pack-04.jpg', file: 'pek-04.zip' },
+            { title: 'Animasi Plaza', img: 'pack-05.jpg', file: 'pek-05.zip' },
+            { title: 'Animasi Balok Chibi', img: 'pack-06.jpg', file: 'pek-06.zip' },
+            { title: 'Animasi Stickman', img: 'pack-07.jpg', file: 'pek-07.zip' },
+            { title: 'Animasi Kacaurus', img: 'pack-08.jpg', file: 'pek-08.zip' },
+            { title: 'Roblox Style', img: 'pack-09.jpg', file: 'pek-09.zip' },
+            { title: 'Animal Fact', img: 'pack-10.jpg', file: 'pek-10.zip' },
+            { title: 'Animasi Minecraft', img: 'pack-11.jpg', file: 'pek-11.zip' },
+            { title: 'Animasi Stickman Lidi', img: 'pack-12.jpg', file: 'pek-12.zip' },
+            { title: 'Animasi Chibi', img: 'pack-13.jpg', file: 'pek-13.zip' },
+            { title: 'Kisah Video Animasi', img: 'pack-14.jpg', file: 'pek-14.zip' },
+            { title: 'Animasi Desa Lidi', img: 'pack-15.jpg', file: 'pek-15.zip' },
+            { title: 'Kartun Gaya Story 3D', img: 'pack-16.jpg', file: 'pek-16.zip' },
+            { title: 'Animasi Kartun Kampung', img: 'pack-17.jpg', file: 'pek-17.zip' },
+            { title: 'Animasi Chibi Bulat', img: 'pack-18.jpg', file: 'pek-18.zip' },
+            { title: 'Animasi Roblox Sinematik', img: 'pack-19.jpg', file: 'pek-19.zip' },
+            { title: 'Animasi Boneka Chibi Kacaurus', img: 'pack-20.jpg', file: 'pek-20.zip' }
         ];
 
-        const PACKS = PACK_NAMES.map((title, i) => {
-            const num = String(i + 1).padStart(2, '0');
-            return {
-                id: num,
-                title,
-                img: `pack-${num}.jpg`,
-                url: `${SUPABASE_URL}/storage/v1/object/public/packs/pek-${num}.zip?download=pek-${num}.zip`
-            };
-        });
+        function toggleVideoSound(card) {
+            const video = card.querySelector('video');
+            const badge = card.querySelector('.sound-badge');
+            if (!video) return;
+            video.muted = !video.muted;
+            if (badge) {
+                badge.textContent = video.muted ? '🔇 Tekan untuk bunyi' : '🔊 Bunyi diaktifkan';
+            }
+        }
 
         // ============================================================
-        // 3. Render Kad Katalog Awam & Ahli
+        // 3. Paparan Katalog Awam & Papan Pemuka Ahli
         // ============================================================
         function renderPreviewPacks() {
             const grid = document.getElementById('preview-packs-grid');
             if (!grid) return;
-            grid.innerHTML = PACKS.map(p => `
-                <div class="bento-card rounded-2xl overflow-hidden border border-zinc-200 bg-white flex flex-col">
-                    <div class="aspect-[9/16] bg-zinc-200 relative overflow-hidden">
-                        <img src="${p.img}" loading="lazy" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
-                        <span class="absolute top-2 left-2 bg-zinc-900/80 text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-full">#${p.id}</span>
+            const allPacks = [
+                ...PACKS.map((p, idx) => ({
+                    title: p.title,
+                    img: p.img,
+                    badge: `Pek #${idx + 1}`
+                })),
+                ...customPacks.map((p, idx) => ({
+                    title: p.title,
+                    img: p.img_url,
+                    badge: `Baru #${idx + 1}`
+                }))
+            ];
+            grid.innerHTML = allPacks.map(p => `
+                <div class="bento-card rounded-2xl border border-zinc-200/90 overflow-hidden bg-white flex flex-col">
+                    <div class="relative aspect-[4/3] bg-zinc-100 overflow-hidden">
+                        <img src="${p.img}" loading="lazy" alt="${p.title}"
+                            onerror="this.src='https://placehold.co/400x300/f4f4f5/52525b?text=${encodeURIComponent(p.title)}';"
+                            class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-zinc-900/80 text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            ${p.badge}
+                        </span>
                     </div>
-                    <div class="p-2.5 text-left">
-                        <p class="text-xs font-bold text-zinc-900 truncate">${p.title}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderMemberPacks(list = PACKS) {
-            const grid = document.getElementById('packs-grid');
-            if (!grid) return;
-            if (!list.length) {
-                grid.innerHTML = `<p class="col-span-full text-center text-sm text-zinc-500 py-8">Tiada pek yang sepadan dengan carian anda.</p>`;
-                return;
-            }
-            grid.innerHTML = list.map(p => `
-                <div class="bento-card rounded-2xl overflow-hidden border border-zinc-200 bg-white flex flex-col">
-                    <div class="aspect-[9/16] bg-zinc-200 relative overflow-hidden">
-                        <img src="${p.img}" loading="lazy" alt="${p.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
-                        <span class="absolute top-2 left-2 bg-zinc-900/80 text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-full">#${p.id}</span>
-                    </div>
-                    <div class="p-3 space-y-2">
-                        <p class="text-xs font-bold text-zinc-900 truncate">${p.title}</p>
-                        <button onclick="openPackDetail('${p.id}')" class="btn-press w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs py-2 rounded-xl cursor-pointer">
-                            Pilih →
-                        </button>
+                    <div class="p-3 text-left">
+                        <h4 class="text-xs font-bold text-zinc-900 line-clamp-2">${p.title}</h4>
                     </div>
                 </div>
             `).join('');
         }
 
         function filterMemberPacks() {
+            const grid = document.getElementById('packs-grid');
+            if (!grid) return;
             const q = (document.getElementById('pack-search-input')?.value || '').toLowerCase();
-            renderMemberPacks(PACKS.filter(p => p.title.toLowerCase().includes(q) || p.id.includes(q)));
-        }
+            const combined = [
+                ...PACKS.map((p, idx) => ({
+                    title: p.title,
+                    img: p.img,
+                    downloadUrl: `${STORAGE_BASE}/${p.file}?download=${p.file}`,
+                    badge: `Pek #${idx + 1}`
+                })),
+                ...customPacks.map((p, idx) => ({
+                    title: p.title,
+                    img: p.img_url,
+                    downloadUrl: p.zip_url,
+                    badge: `Baru #${idx + 1}`
+                }))
+            ].filter(p => p.title.toLowerCase().includes(q));
 
-        function openPackDetail(id) {
-            const p = PACKS.find(item => item.id === id);
-            if (!p) return;
-            document.getElementById('detail-modal-title').innerText = p.title;
-            document.getElementById('detail-modal-img').src = p.img;
-            document.getElementById('detail-modal-download').href = p.url;
-            document.getElementById('pack-detail-modal').classList.remove('hidden');
-        }
-
-        function closePackDetail() {
-            document.getElementById('pack-detail-modal').classList.add('hidden');
-        }
-
-        // ============================================================
-        // 4. Video Bunyi & WhatsApp
-        // ============================================================
-        function toggleVideoSound(el) {
-            const video = el.querySelector('video');
-            const badge = el.querySelector('.sound-badge');
-            if (!video) return;
-            video.muted = !video.muted;
-            if (badge) badge.innerText = video.muted ? '🔇 Tekan untuk bunyi' : '🔊 Bunyi aktif';
-        }
-
-        function handleBuyClick() {
-            if (!currentUser) {
-                openModal('register');
-                return;
-            }
-            goToWhatsAppPayment();
-        }
-
-        function goToWhatsAppPayment() {
-            const email = currentUser ? currentUser.email : '';
-            const text = encodeURIComponent(`Salam Admin Bubu Kecoh, saya nak beli Akses Penuh 20 Pek Animasi (RM39).\nE-mel akaun saya: ${email}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
-        }
-
-        // ============================================================
-        // 5. Auth Modal & Supabase Login/Register
-        // ============================================================
-        function openModal(mode = 'login') {
-            if (currentUser) {
-                if (confirm('Anda pasti mahu log keluar?')) {
-                    handleLogout();
-                }
-                return;
-            }
-            document.getElementById('auth-modal').classList.remove('hidden');
-            switchAuthTab(mode);
-        }
-
-        function closeModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
-        }
-
-        function switchAuthTab(mode) {
-            authMode = mode;
-            const err = document.getElementById('auth-error');
-            const ok = document.getElementById('auth-success');
-            err.classList.add('hidden');
-            ok.classList.add('hidden');
-            const isLogin = mode === 'login';
-            document.getElementById('modal-title').innerText = isLogin ? 'Log Masuk Ahli' : 'Daftar Akaun Baru';
-            document.getElementById('auth-submit-btn').innerText = isLogin ? 'Log Masuk' : 'Daftar Sekarang';
-            document.getElementById('tab-login').className = isLogin
-                ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer'
-                : 'flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 cursor-pointer';
-            document.getElementById('tab-register').className = !isLogin
-                ? 'flex-1 py-2 text-xs font-bold rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer'
-                : 'flex-1 py-2 text-xs font-bold rounded-lg text-zinc-500 cursor-pointer';
-        }
-
-        async function handleAuthSubmit(e) {
-            e.preventDefault();
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
-            const errBox = document.getElementById('auth-error');
-            const okBox = document.getElementById('auth-success');
-            errBox.classList.add('hidden');
-            okBox.classList.add('hidden');
-
-            if (!supabaseClient) {
-                errBox.innerText = 'Sambungan Supabase gagal. Sila semak SUPABASE_ANON_KEY.';
-                errBox.classList.remove('hidden');
+            if (combined.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-xs text-zinc-500 text-center py-6">Tiada pek ditemui untuk "${q}".</p>`;
                 return;
             }
 
-            try {
-                if (authMode === 'login') {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-                    currentUser = data.user;
-                    closeModal();
-                    updateUIForUser();
-                } else {
-                    const { data, error } = await supabaseClient.auth.signUp({ email, password });
-                    if (error) throw error;
-                    okBox.innerText = 'Pendaftaran berjaya! Sila log masuk (atau semak e-mel pengesahan jika diminta).';
-                    okBox.classList.remove('hidden');
-                    if (data.user) {
-                        await supabaseClient.from('members').upsert({ email: email.toLowerCase(), is_approved: false }, { onConflict: 'email' });
-                    }
-                }
-            } catch (err) {
-                errBox.innerText = err.message || 'Berlaku ralat semasa log masuk.';
-                errBox.classList.remove('hidden');
-            }
-        }
-
-        async function handleLogout() {
-            if (supabaseClient) await supabaseClient.auth.signOut();
-            currentUser = null;
-            updateUIForUser();
-        }
-
-        async function updateUIForUser() {
-            const navBtn = document.getElementById('nav-auth-btn');
-            const dashboard = document.getElementById('member-dashboard');
-            const adminPanel = document.getElementById('admin-panel');
-
-            if (!currentUser) {
-                navBtn.innerText = 'Log Masuk';
-                dashboard.classList.add('hidden');
-                adminPanel.classList.add('hidden');
-                return;
-            }
-
-            navBtn.innerText = 'Log Keluar';
-            dashboard.classList.remove('hidden');
-            document.getElementById('member-email-display').innerText = currentUser.email;
-            dashboard.scrollIntoView({ behavior: 'smooth' });
-
-            const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-            if (isAdmin) {
-                adminPanel.classList.remove('hidden');
-                loadAdminUsersList();
-            } else {
-                adminPanel.classList.add('hidden');
-            }
-
-            await checkAccessStatus();
-        }
-
-        async function checkAccessStatus() {
-            if (!currentUser || !supabaseClient) return;
-            const unpaid = document.getElementById('status-unpaid');
-            const paid = document.getElementById('status-paid');
-
-            if (currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-                unpaid.classList.add('hidden');
-                paid.classList.remove('hidden');
-                renderMemberPacks();
-                return;
-            }
-
-            const { data } = await supabaseClient
-                .from('members')
-                .select('is_approved')
-                .eq('email', currentUser.email.toLowerCase())
-                .maybeSingle();
-
-            if (data && data.is_approved) {
-                unpaid.classList.add('hidden');
-                paid.classList.remove('hidden');
-                renderMemberPacks();
-            } else {
-                unpaid.classList.remove('hidden');
-                paid.classList.add('hidden');
-            }
-        }
-
-        // ============================================================
-        // 6. Panel Admin
-        // ============================================================
-        function showAdminMsg(text, isError = false) {
-            const msg = document.getElementById('admin-msg');
-            msg.innerText = text;
-            msg.className = `text-xs font-semibold ${isError ? 'text-red-600' : 'text-emerald-600'}`;
-            msg.classList.remove('hidden');
-        }
-
-        async function loadAdminUsersList() {
-            if (!supabaseClient) return;
-            const listEl = document.getElementById('admin-users-list');
-            const { data, error } = await supabaseClient
-                .from('members')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) {
-                listEl.innerHTML = `<p class="text-xs text-red-600 p-3 bg-red-50 rounded-xl border border-red-200">Ralat Supabase: ${error.message}</p>`;
-                return;
-            }
-
-            allAdminUsers = data || [];
-            document.getElementById('admin-stat-total').innerText = allAdminUsers.length;
-            document.getElementById('admin-stat-active').innerText = allAdminUsers.filter(u => u.is_approved).length;
-            document.getElementById('admin-stat-blocked').innerText = allAdminUsers.filter(u => !u.is_approved).length;
-            renderAdminUsers(allAdminUsers);
-        }
-
-        function renderAdminUsers(users) {
-            const listEl = document.getElementById('admin-users-list');
-            if (!users.length) {
-                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Belum ada rekod pembeli.</p>`;
-                return;
-            }
-            listEl.innerHTML = users.map(u => `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-zinc-200 rounded-xl p-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0 ${u.is_approved ? 'bg-emerald-500' : 'bg-red-500'}"></span>
-                        <span class="text-xs font-bold text-zinc-900 truncate">${u.email}</span>
+            grid.innerHTML = combined.map(p => `
+                <div class="bento-card rounded-2xl border border-zinc-200 overflow-hidden bg-white flex flex-col">
+                    <div class="relative aspect-[4/3] bg-zinc-100 overflow-hidden">
+                        <img src="${p.img}" loading="lazy" alt="${p.title}"
+                            onerror="this.src='https://placehold.co/400x300/f4f4f5/52525b?text=${encodeURIComponent(p.title)}';"
+                            class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-zinc-900/80 text-yellow-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            ${p.badge}
+                        </span>
                     </div>
-                    <div class="flex gap-1.5 shrink-0">
-                        <button onclick="adminSetEmail('${u.email}', true)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 cursor-pointer">Accept</button>
-                        <button onclick="adminSetEmail('${u.email}', false)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 cursor-pointer">Sekat</button>
-                        <button onclick="adminDeleteSpecific('${u.email}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 cursor-pointer">Hapus</button>
+                    <div class="p-3 flex flex-col flex-1 justify-between gap-2">
+                        <h4 class="text-xs font-bold text-zinc-900 line-clamp-2">${p.title}</h4>
+                        <a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" download
+                            class="btn-press w-full text-center bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-[11px] py-2 rounded-xl">
+                            ⬇ Muat Turun
+                        </a>
                     </div>
                 </div>
             `).join('');
         }
 
+        // ============================================================
+        // 4. Statistik Keputusan Sebenar (Supabase site_stats)
+        // ============================================================
+        async function loadSiteStats() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_stats')
+                    .select('*')
+                    .eq('id', 1)
+                    .maybeSingle();
+                if (error || !data) return;
+
+                if (data.total_views_headline) {
+                    const hl = document.getElementById('stat-headline');
+                    if (hl) hl.textContent = data.total_views_headline;
+                    const adminHl = document.getElementById('admin-stat-headline');
+                    if (adminHl) adminHl.value = data.total_views_headline;
+                }
+                if (data.tiktok_views) {
+                    const el = document.getElementById('stat-tiktok-views');
+                    if (el) { el.textContent = data.tiktok_views; el.dataset.target = data.tiktok_views; }
+                    const adminEl = document.getElementById('admin-stat-tiktok');
+                    if (adminEl) adminEl.value = data.tiktok_views;
+                }
+                if (data.yt_views) {
+                    const el = document.getElementById('stat-yt-views');
+                    if (el) { el.textContent = data.yt_views; el.dataset.target = data.yt_views; }
+                    const adminEl = document.getElementById('admin-stat-yt');
+                    if (adminEl) adminEl.value = data.yt_views;
+                }
+                if (data.total_followers) {
+                    const el = document.getElementById('stat-tiktok-followers');
+                    if (el) { el.textContent = data.total_followers; el.dataset.target = data.total_followers; }
+                    const adminEl = document.getElementById('admin-stat-followers');
+                    if (adminEl) adminEl.value = data.total_followers;
+                }
+            } catch (err) {
+                console.warn('Gagal memuatkan site_stats:', err);
+            }
+        }
+
+        async function saveSiteStats() {
+            const msg = document.getElementById('admin-stat-msg');
+            const payload = {
+                id: 1,
+                total_views_headline: document.getElementById('admin-stat-headline').value.trim() || '340 juta tontonan',
+                tiktok_views: document.getElementById('admin-stat-tiktok').value.trim() || '250M+',
+                yt_views: document.getElementById('admin-stat-yt').value.trim() || '90M+',
+                total_followers: document.getElementById('admin-stat-followers').value.trim() || '750K+',
+                updated_at: new Date().toISOString()
+            };
+            msg.textContent = 'Menyimpan statistik...';
+            const { error } = await supabaseClient.from('site_stats').upsert(payload, { onConflict: 'id' });
+            if (error) {
+                msg.textContent = 'Gagal simpan: ' + error.message;
+                msg.className = 'text-xs font-semibold text-red-600';
+                return;
+            }
+            msg.textContent = '✅ Statistik berjaya dikemas kini!';
+            msg.className = 'text-xs font-semibold text-emerald-600';
+            await loadSiteStats();
+        }
+
+        // ============================================================
+        // 5. Pek Baru dari Admin (Supabase custom_packs + Storage)
+        // ============================================================
+        async function loadCustomPacks() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('custom_packs')
+                    .select('*')
+                    .order('created_at', { ascending: true });
+                if (!error && Array.isArray(data)) {
+                    customPacks = data;
+                    renderPreviewPacks();
+                }
+            } catch (err) {
+                console.warn('Gagal memuatkan custom_packs:', err);
+            }
+        }
+
+        async function uploadNewPack() {
+            const title = document.getElementById('new-pack-title').value.trim();
+            const imgFile = document.getElementById('new-pack-img').files[0];
+            const zipFile = document.getElementById('new-pack-zip').files[0];
+            const msg = document.getElementById('new-pack-msg');
+            const btn = document.getElementById('btn-upload-pack');
+
+            if (!title || !imgFile || !zipFile) {
+                msg.textContent = 'Sila isi tajuk, pilih gambar cover, dan pilih fail .zip.';
+                msg.className = 'text-xs font-semibold text-red-600';
+                return;
+            }
+
+            btn.disabled = true;
+            msg.textContent = 'Memuat naik fail ke Supabase...';
+            msg.className = 'text-xs font-semibold text-zinc-600';
+
+            try {
+                const stamp = Date.now();
+                const imgPath = `custom-${stamp}-${imgFile.name.replace(/\s+/g, '_')}`;
+                const zipPath = `custom-${stamp}-${zipFile.name.replace(/\s+/g, '_')}`;
+
+                const { error: imgErr } = await supabaseClient.storage.from('packs').upload(imgPath, imgFile, { upsert: true });
+                if (imgErr) throw imgErr;
+
+                const { error: zipErr } = await supabaseClient.storage.from('packs').upload(zipPath, zipFile, { upsert: true });
+                if (zipErr) throw zipErr;
+
+                const img_url = `${STORAGE_BASE}/${imgPath}`;
+                const zip_url = `${STORAGE_BASE}/${zipPath}?download=${zipPath}`;
+
+                const { error: dbErr } = await supabaseClient.from('custom_packs').insert({ title, img_url, zip_url });
+                if (dbErr) throw dbErr;
+
+                document.getElementById('new-pack-title').value = '';
+                document.getElementById('new-pack-img').value = '';
+                document.getElementById('new-pack-zip').value = '';
+                msg.textContent = '✅ Pek baru berjaya ditambah!';
+                msg.className = 'text-xs font-semibold text-emerald-600';
+
+                await loadCustomPacks();
+                filterMemberPacks();
+            } catch (err) {
+                msg.textContent = 'Gagal muat naik: ' + err.message;
+                msg.className = 'text-xs font-semibold text-red-600';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // 6. Pengurusan Ahli (Admin Mode + Real-Time Sync / Polling Fallback)
+        // ============================================================
+        function subscribeMembersRealtime() {
+            if (membersChannel || membersPollTimer) return;
+            // Canvas preview menyekat WebSocket (wss://), jadi guna auto-refresh polling terus
+            const isCanvasPreview = window.location.protocol === 'blob:' ||
+                window.location.href.includes('googleusercontent') ||
+                window.location.href.includes('canvas');
+            if (isCanvasPreview) {
+                startMembersPolling();
+                return;
+            }
+            try {
+                if (typeof WebSocket === 'undefined') {
+                    throw new Error('WebSocket unavailable');
+                }
+                membersChannel = supabaseClient
+                    .channel('admin-members-realtime')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => {
+                        if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                            loadAdminUsersList();
+                        }
+                    })
+                    .subscribe((status) => {
+                        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+                            startMembersPolling();
+                        }
+                    });
+            } catch (e) {
+                console.warn('Realtime WebSocket tidak disokong dalam persekitaran ini, guna auto-refresh:', e.message);
+                startMembersPolling();
+            }
+        }
+
+        function startMembersPolling() {
+            if (membersPollTimer) return;
+            membersPollTimer = setInterval(() => {
+                if (currentUser && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                    loadAdminUsersList();
+                }
+            }, 15000);
+        }
+
+        async function loadAdminUsersList() {
+            const { data, error } = await supabaseClient.from('members').select('*').order('created_at', { ascending: false });
+            if (!error && data) {
+                allAdminUsers = data;
+                document.getElementById('admin-stat-total').textContent = data.length;
+                document.getElementById('admin-stat-active').textContent = data.filter(u => u.is_approved).length;
+                document.getElementById('admin-stat-blocked').textContent = data.filter(u => !u.is_approved).length;
+                filterAdminUsers();
+            }
+        }
+
         function filterAdminUsers() {
+            const box = document.getElementById('admin-users-list');
             const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
-            renderAdminUsers(allAdminUsers.filter(u => (u.email || '').toLowerCase().includes(q)));
+            const filtered = allAdminUsers.filter(u => (u.email || '').toLowerCase().includes(q));
+            if (filtered.length === 0) {
+                box.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Tiada rekod pemohon ditemui.</p>`;
+                return;
+            }
+            box.innerHTML = filtered.map(u => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
+                    <div class="min-w-0">
+                        <p class="font-bold text-zinc-900 truncate">${u.email}</p>
+                        <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full font-bold text-[10px] ${u.is_approved ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                            ${u.is_approved ? 'Aktif (Diterima)' : 'Menunggu / Ditolak'}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${u.is_approved
+                            ? `<button onclick="setUserApproval('${u.email}', false)" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-white font-bold cursor-pointer">Tolak / Sekat</button>`
+                            : `<button onclick="setUserApproval('${u.email}', true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-bold cursor-pointer">✓ Terima</button>`
+                        }
+                        <button onclick="deleteUserRecord('${u.email}')" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer">Keluarkan</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        async function adminApproveEmail(status) {
-            const email = document.getElementById('admin-target-email').value.trim().toLowerCase();
-            if (!email) return showAdminMsg('Sila masukkan e-mel pembeli.', true);
-            await adminSetEmail(email, status);
-        }
-
-        async function adminSetEmail(email, status) {
-            const { error } = await supabaseClient
-                .from('members')
-                .upsert({ email: email.toLowerCase(), is_approved: status }, { onConflict: 'email' });
-            if (error) return showAdminMsg(`Ralat: ${error.message}`, true);
-            showAdminMsg(`Berjaya ${status ? 'aktifkan' : 'sekat'} ${email}`);
+        async function setUserApproval(email, approved) {
+            await supabaseClient.from('members').update({ is_approved: approved }).eq('email', email);
             loadAdminUsersList();
         }
-
+        async function deleteUserRecord(email) {
+            await supabaseClient.from('members').delete().eq('email', email);
+            loadAdminUsersList();
+        }
+        async function adminApproveEmail(approved) {
+            const email = document.getElementById('admin-target-email').value.trim().toLowerCase();
+            if (!email) return;
+            await supabaseClient.from('members').upsert({ email, is_approved: approved }, { onConflict: 'email' });
+            showAdminMsg(approved ? `✅ ${email} diterima & diaktifkan!` : `⊘ ${email} ditolak / disekat.`);
+            loadAdminUsersList();
+        }
         async function adminDeleteEmail() {
             const email = document.getElementById('admin-target-email').value.trim().toLowerCase();
-            if (!email) return showAdminMsg('Sila masukkan e-mel pembeli.', true);
-            await adminDeleteSpecific(email);
-        }
-
-        async function adminDeleteSpecific(email) {
-            if (!confirm(`Keluarkan rekod ${email}?`)) return;
-            const { error } = await supabaseClient.from('members').delete().eq('email', email.toLowerCase());
-            if (error) return showAdminMsg(`Ralat: ${error.message}`, true);
-            showAdminMsg(`Berjaya keluarkan ${email}`);
+            if (!email) return;
+            await supabaseClient.from('members').delete().eq('email', email);
+            showAdminMsg(`🗑 ${email} telah dikeluarkan.`);
             loadAdminUsersList();
         }
+        function showAdminMsg(text) {
+            const el = document.getElementById('admin-msg');
+            el.textContent = text;
+            el.classList.remove('hidden');
+        }
 
         // ============================================================
-        // 7. Inisialisasi
+        // 7. Modal Log Masuk & Daftar TAC 3 Langkah
         // ============================================================
-        document.addEventListener('DOMContentLoaded', async () => {
-            renderPreviewPacks();
-            if (supabaseClient) {
-                const { data } = await supabaseClient.auth.getSession();
-                if (data?.session?.user) {
-                    currentUser = data.session.user;
-                    updateUIForUser();
-                }
+        function handleBuyClick() {
+            if (currentUser) {
+                goToWhatsAppPayment();
+            } else {
+                openModal('register');
             }
-        });
+        }
+        function goToWhatsAppPayment() {
+            const email = currentUser ? currentUser.email : '';
+            const msg = encodeURIComponent(`Salam Admin Bubu Kecoh, saya dah daftar akaun (${email}). Saya nak buat pembayaran RM39 untuk aktifkan akses 20 Pek Animasi.`);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        }
+        function openModal(mode = 'login') {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-msg').textContent = '';
+            switchAuthMode(mode);
+        }
+        function closeModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+        function switchAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('modal-title').textContent = isLogin ? 'Log Masuk' : 'Daftar Akaun Baru';
+            document.getElementById('modal-subtitle').textContent = isLogin ? 'Masukkan e-mel & kata laluan anda.' : 'Sahkan Gmail dengan Kod TAC sebelum ke WhatsApp.';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-flow').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').className = isLogin ? 'py-2 rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer' : 'py-2 rounded-lg text-zinc-500 cursor-pointer';
+            document.getElementById('tab-register').className = !isLogin ? 'py-2 rounded-lg bg-white text-zinc-900 shadow-sm cursor-pointer' : 'py-2 rounded-lg text-zinc-500 cursor-pointer';
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const msg = document.getElementById('auth-msg');
+            msg.textContent = 'Menyemak...';
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+                msg.textContent = 'Gagal log masuk: ' + error.message;
+                return;
+            }
+            closeModal();
+            updateUIForUser(data.user);
+        }
+
+        async function sendTacCode() {
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const msg = document.getElementById('auth-msg');
+            if (!email) { msg.textContent = 'Sila masukkan Gmail anda.'; return; }
+            msg.textContent = 'Menghantar Kod TAC...';
+            const { error } = await supabaseClient.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+            if (error) { msg.textContent = 'Gagal hantar TAC: ' + error.message; return; }
+
+            // Rekod Gmail pemohon ke jadual members (status menunggu) supaya Admin nampak segera
+            await supabaseClient.from('members').upsert({ email, is_approved: email === ADMIN_EMAIL }, { onConflict: 'email', ignoreDuplicates: true });
+
+            msg.textContent = '✅ Kod TAC 6 digit telah dihantar ke Gmail anda!';
+            msg.className = 'text-xs font-bold text-center text-emerald-600';
+            document.getElementById('reg-step-1').classList.add('hidden');
+            document.getElementById('reg-step-2').classList.remove('hidden');
+        }
+
+        async function verifyTacAndRegister() {
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const token = document.getElementById('reg-tac').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const msg = document.getElementById('auth-msg');
+            if (!token || password.length < 6) {
+                msg.textContent = 'Sila isi Kod TAC & kata laluan (minima 6 aksara).';
+                msg.className = 'text-xs font-bold text-center text-red-600';
+                return;
+            }
+            msg.textContent = 'Mengesahkan Kod TAC...';
+            const { data, error } = await supabaseClient.auth.verifyOtp({ email, token, type: 'email' });
+            if (error) { msg.textContent = 'Kod TAC tidak sah: ' + error.message; return; }
+            await supabaseClient.auth.updateUser({ password });
+            await supabaseClient.from('members').upsert({ email, is_approved: email === ADMIN_EMAIL }, { onConflict: 'email', ignoreDuplicates: true });
+            closeModal();
+            updateUIForUser(data.user);
+            goToWhatsAppPayment();
+        }
+
+        async function handleLogout() {
+            await supabaseClient.auth.signOut();
+            updateUIForUser(null);
+        }
+
+        async function checkAccessStatus() {
+            if (currentUser) updateUIForUser(currentUser);
+        }
+
+        // ============================================================
+        // 8. Kemas Kini Paparan Mengikut Status Log Masuk
+        // ============================================================
+        async function updateUIForUser(user) {
+            currentUser = user;
+            const landing = document.getElementById('landing-content');
+            const publicNav = document.getElementById('public-nav');
+            const dash = document.getElementById('member-dashboard');
+            const navAuth = document.getElementById('nav-auth-btn');
+            const navLogout = document.getElementById('nav-logout-btn');
+            const navBuy = document.getElementById('nav-buy-btn');
+
+            if (!user) {
+                landing.classList.remove('hidden');
+                publicNav.classList.remove('hidden');
+                dash.classList.add('hidden');
+                navAuth.classList.remove('hidden');
+                navBuy.classList.remove('hidden');
+                navLogout.classList.add('hidden');
+                return;
+            }
+
+            landing.classList.add('hidden');
+            publicNav.classList.add('hidden');
+            dash.classList.remove('hidden');
+            navAuth.classList.add('hidden');
+            navBuy.classList.add('hidden');
+            navLogout.classList.remove('hidden');
+
+            document.getElementById('member-email-display').textContent = user.email;
+            const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            document.getElementById('admin-panel').classList.toggle('hidden', !isAdmin);
+
+            let isApproved = isAdmin;
+            if (!isAdmin) {
+                const { data } = await supabaseClient.from('members').select('is_approved').eq('email', user.email).maybeSingle();
+                isApproved = !!(data && data.is_approved);
+            } else {
+                subscribeMembersRealtime();
+                loadAdminUsersList();
+            }
+
+            document.getElementById('status-paid').classList.toggle('hidden', !isApproved);
+            document.getElementById('status-unpaid').classList.toggle('hidden', isApproved);
+            if (isApproved) filterMemberPacks();
+        }
+
+        // Inisialisasi
+        (async function init() {
+            document.getElementById('tutorial-link-1').href = TUTORIAL_DRIVE_LINKS.t1;
+            document.getElementById('tutorial-link-2').href = TUTORIAL_DRIVE_LINKS.t2;
+            document.getElementById('tutorial-link-3').href = TUTORIAL_DRIVE_LINKS.t3;
+
+            renderPreviewPacks();
+            await loadSiteStats();
+            await loadCustomPacks();
+
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            updateUIForUser(session?.user || null);
+        })();
     </script>
 </body>
 </html>
