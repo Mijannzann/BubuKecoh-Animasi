@@ -573,7 +573,7 @@
 
                 <!-- Langkah 2: Sahkan Kod TAC & Cipta Kata Laluan -->
                 <div id="reg-step-2" class="hidden space-y-3">
-                    <div>
+                    <div id="reg-tac-wrap">
                         <label class="block text-xs font-bold text-zinc-600 mb-1">2. Kod TAC 6 Digit (Semak Gmail)</label>
                         <input id="reg-tac" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-sm text-center tracking-widest font-bold outline-none focus:ring-2 focus:ring-yellow-400">
                     </div>
@@ -617,7 +617,7 @@
         let customPacks = [];
         let membersChannel = null;
         let membersPollTimer = null;
-
+        let useDirectSignUpFallback = false;
         // ============================================================
         // 2. Senarai 20 Pek Animasi Asal
         // ============================================================
@@ -1011,10 +1011,15 @@
         }
 
         function resetRegisterFlow() {
+            useDirectSignUpFallback = false;
             const s1 = document.getElementById('reg-step-1');
             const s2 = document.getElementById('reg-step-2');
+            const tacWrap = document.getElementById('reg-tac-wrap');
+            const verifyBtn = document.getElementById('btn-verify-tac');
             if (s1) s1.classList.remove('hidden');
             if (s2) s2.classList.add('hidden');
+            if (tacWrap) tacWrap.classList.remove('hidden');
+            if (verifyBtn) verifyBtn.textContent = 'Sahkan TAC & Daftar Akaun';
             const tacInput = document.getElementById('reg-tac');
             if (tacInput) tacInput.value = '';
         }
@@ -1065,16 +1070,26 @@
 
             if (error) {
                 if ((error.message || '').toLowerCase().includes('magic link')) {
-                    msg.textContent = 'Gagal hantar TAC: Sila pastikan "Enable Email OTP / Magic Link" dihidupkan (ON) di Supabase → Authentication → Sign In / Providers → Email.';
-                } else {
-                    msg.textContent = 'Gagal hantar TAC: ' + error.message;
+                    // Auto-fallback: teruskan ke langkah cipta kata laluan (signUp) supaya pelanggan tidak tersekat
+                    useDirectSignUpFallback = true;
+                    document.getElementById('reg-step-1').classList.add('hidden');
+                    document.getElementById('reg-step-2').classList.remove('hidden');
+                    document.getElementById('reg-tac-wrap').classList.add('hidden');
+                    document.getElementById('btn-verify-tac').textContent = 'Daftar Akaun & Teruskan ke WhatsApp';
+                    msg.textContent = '✅ Sila cipta kata laluan untuk terus mendaftar akaun anda.';
+                    msg.className = 'text-xs font-bold text-center text-emerald-600';
+                    return;
                 }
+                msg.textContent = 'Gagal hantar TAC: ' + error.message;
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
 
+            useDirectSignUpFallback = false;
             document.getElementById('reg-step-1').classList.add('hidden');
             document.getElementById('reg-step-2').classList.remove('hidden');
+            document.getElementById('reg-tac-wrap').classList.remove('hidden');
+            document.getElementById('btn-verify-tac').textContent = 'Sahkan TAC & Daftar Akaun';
             msg.textContent = '✅ Kod TAC 6 digit telah dihantar! Sila semak Gmail anda.';
             msg.className = 'text-xs font-bold text-center text-emerald-600';
         }
@@ -1086,13 +1101,47 @@
             const msg = document.getElementById('auth-msg');
             const btn = document.getElementById('btn-verify-tac');
 
-            if (token.length !== 6) {
-                msg.textContent = 'Sila masukkan Kod TAC 6 digit dari Gmail anda.';
+            if (password.length < 6) {
+                msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 6 aksara.';
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
-            if (password.length < 6) {
-                msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 6 aksara.';
+
+            // Mod Auto-Fallback (signUp biasa jika Magic Link masih disekat Supabase)
+            if (useDirectSignUpFallback) {
+                btn.disabled = true;
+                msg.textContent = 'Mendaftarkan akaun anda...';
+                msg.className = 'text-xs font-bold text-center text-zinc-600';
+
+                const { data, error } = await supabaseClient.auth.signUp({ email, password });
+                btn.disabled = false;
+
+                if (error) {
+                    msg.textContent = 'Gagal daftar: ' + error.message;
+                    msg.className = 'text-xs font-bold text-center text-red-600';
+                    return;
+                }
+
+                await supabaseClient.from('members').upsert(
+                    { email, is_approved: email === ADMIN_EMAIL },
+                    { onConflict: 'email', ignoreDuplicates: true }
+                );
+
+                msg.textContent = '✅ Pendaftaran berjaya! Membuka WhatsApp...';
+                msg.className = 'text-xs font-bold text-center text-emerald-600';
+
+                setTimeout(() => {
+                    closeModal();
+                    if (data?.user) {
+                        updateUIForUser(data.user);
+                    }
+                    goToWhatsAppPayment();
+                }, 600);
+                return;
+            }
+
+            if (token.length !== 6) {
+                msg.textContent = 'Sila masukkan Kod TAC 6 digit dari Gmail anda.';
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
