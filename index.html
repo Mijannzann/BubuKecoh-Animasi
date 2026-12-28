@@ -1056,12 +1056,19 @@
 
             const { error } = await supabaseClient.auth.signInWithOtp({
                 email,
-                options: { shouldCreateUser: true }
+                options: {
+                    shouldCreateUser: true,
+                    emailRedirectTo: window.location.origin
+                }
             });
             btn.disabled = false;
 
             if (error) {
-                msg.textContent = 'Gagal hantar TAC: ' + error.message;
+                if ((error.message || '').toLowerCase().includes('magic link')) {
+                    msg.textContent = 'Gagal hantar TAC: Sila pastikan "Enable Email OTP / Magic Link" dihidupkan (ON) di Supabase → Authentication → Sign In / Providers → Email.';
+                } else {
+                    msg.textContent = 'Gagal hantar TAC: ' + error.message;
+                }
                 msg.className = 'text-xs font-bold text-center text-red-600';
                 return;
             }
