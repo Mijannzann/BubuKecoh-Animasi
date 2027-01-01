@@ -528,12 +528,18 @@
 
                 <!-- Dashboard Khas Affiliate (Hanya yang sudah aktifkan mode affiliate) -->
                 <div class="border-t-2 border-dashed border-emerald-300 pt-5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-widest bg-emerald-600 text-white px-2.5 py-1 rounded-full">Dashboard Affiliate</span>
                             <h4 class="text-lg font-bold text-zinc-900 mt-1">Senarai Penaja Aktif &amp; Komisen RM5</h4>
+                            <p class="text-[11px] text-zinc-500">Bayaran komisen dibuat setiap <b>Ahad</b>. Tekan reset selepas selesai bayar minggu ini.</p>
                         </div>
-                        <span id="admin-aff-count" class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">0 Penaja</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span id="admin-aff-count" class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">0 Penaja</span>
+                            <button type="button" onclick="adminResetWeeklyAffiliates()" class="btn-press text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded-xl cursor-pointer shadow-sm">
+                                🔄 Reset Minggu Ini
+                            </button>
+                        </div>
                     </div>
                     <div id="admin-affiliates-list" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
                 </div>
@@ -1196,9 +1202,7 @@
                 const savedRef = localStorage.getItem('bk_ref_code') || null;
                 const payload = { email, is_approved: false };
                 if (savedRef) payload.referred_by = savedRef;
-                await supabaseClient
-                    .from('members')
-                    .upsert(payload, { onConflict: 'email' });
+                // Rekod tidak lagi dimasukkan automatik ke jadual members; hanya Admin yang isi & sahkan / sekat sahaja akan dicatat.
 
                 currentUser = userData;
                 closeModal();
@@ -1343,11 +1347,40 @@
             }
 
             allAdminUsers = data || [];
-            document.getElementById('admin-stat-total').innerText = allAdminUsers.length;
-            document.getElementById('admin-stat-active').innerText = allAdminUsers.filter(u => u.is_approved).length;
-            document.getElementById('admin-stat-blocked').innerText = allAdminUsers.filter(u => !u.is_approved).length;
+            const activeCount = allAdminUsers.filter(u => u.is_approved === true).length;
+            document.getElementById('admin-stat-total').innerText = activeCount;
+            document.getElementById('admin-stat-active').innerText = activeCount;
+            document.getElementById('admin-stat-blocked').innerText = 0;
             renderAdminUsers(allAdminUsers);
             renderAdminAffiliates(allAdminUsers);
+        }
+
+        function renderAdminUsers(users) {
+            const listEl = document.getElementById('admin-users-list');
+            if (!listEl) return;
+            const approvedOnly = (users || []).filter(u => u.is_approved === true);
+            if (!approvedOnly.length) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4 bg-zinc-50 rounded-xl border border-zinc-200">Tiada ahli aktif yang sepadan.</p>`;
+                return;
+            }
+            listEl.innerHTML = approvedOnly.map(u => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-zinc-200 rounded-xl px-4 py-3 shadow-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                        <span class="text-xs sm:text-sm font-bold text-zinc-900 truncate">${u.email}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="adminApproveSpecific('${u.email}', false)" class="btn-press bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-[11px] px-3 py-1.5 rounded-lg cursor-pointer">Sekat</button>
+                        <button onclick="adminDeleteSpecific('${u.email}')" class="btn-press bg-red-100 hover:bg-red-200 text-red-700 font-bold text-[11px] px-3 py-1.5 rounded-lg cursor-pointer">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterAdminUsers() {
+            const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
+            const filtered = allAdminUsers.filter(u => u.is_approved === true && u.email.toLowerCase().includes(q));
+            renderAdminUsers(filtered);
         }
 
         function renderAdminAffiliates(users) {
@@ -1355,8 +1388,7 @@
             const countEl = document.getElementById('admin-aff-count');
             if (!listEl) return;
 
-            // Hanya papar ahli yang SUDAH aktifkan mode affiliate (mempunyai ref_code)
-            const affiliates = users.filter(u => u.ref_code);
+            const affiliates = (users || []).filter(u => u.ref_code && u.ref_code.trim() !== '');
             if (countEl) countEl.innerText = `${affiliates.length} Penaja`;
 
             if (!affiliates.length) {
@@ -1365,37 +1397,40 @@
             }
 
             listEl.innerHTML = affiliates.map(aff => {
-                const invited = users.filter(u => u.referred_by === aff.ref_code);
-                const paidCount = invited.filter(u => u.is_approved).length;
-                const commission = paidCount * 5;
-                const waDigits = formatWaPhone(aff.affiliate_phone);
-                const waMsg = encodeURIComponent(`Salam ${aff.affiliate_name || 'Partner'}, komisen affiliate Bubu Kecoh anda (${aff.ref_code}) berjumlah RM${commission} (${paidCount} jemputan berjaya).`);
+                const invited = (users || []).filter(u => u.referred_by === aff.ref_code);
+                const paidInvited = invited.filter(u => u.is_approved === true);
+                const commission = paidInvited.length * 5;
+                const waPhone = formatWaPhone(aff.affiliate_phone);
+                const waMsg = encodeURIComponent(`Salam ${aff.affiliate_name || 'Penaja'}, ini komisen affiliate Bubu Kecoh anda sebanyak RM${commission} untuk ${paidInvited.length} jemputan berjaya minggu ini.`);
 
                 const invitedHtml = invited.length
                     ? invited.map(inv => `
-                        <div class="flex items-center justify-between text-[11px] py-1 border-b border-zinc-100 last:border-0">
-                            <span class="font-medium text-zinc-700 truncate">${inv.email}</span>
-                            <span class="shrink-0 font-bold ${inv.is_approved ? 'text-emerald-600' : 'text-amber-600'}">
+                        <div class="flex items-center justify-between text-[11px] py-1 px-2 rounded-lg bg-zinc-50 border border-zinc-100">
+                            <span class="font-mono text-zinc-700 truncate">${inv.email}</span>
+                            <span class="font-bold shrink-0 ml-2 ${inv.is_approved ? 'text-emerald-600' : 'text-amber-600'}">
                                 ${inv.is_approved ? '✓ Aktif (RM5)' : '⏳ Belum Bayar'}
                             </span>
                         </div>
                     `).join('')
-                    : `<p class="text-[11px] text-zinc-400 italic">Belum ada Gmail yang dijemput.</p>`;
+                    : `<p class="text-[11px] text-zinc-400 italic">Tiada jemputan direkodkan minggu ini.</p>`;
 
                 return `
                     <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 space-y-3 shadow-sm">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
                             <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-sm font-black text-zinc-900">${aff.affiliate_name || 'Tiada Nama'}</span>
-                                    <span class="text-[10px] font-mono font-bold bg-zinc-900 text-yellow-400 px-2 py-0.5 rounded-full">${aff.ref_code}</span>
-                                </div>
-                                <p class="text-xs text-zinc-600 mt-0.5">📱 ${aff.affiliate_phone || '-'} • <span class="font-bold text-emerald-700">Komisen: RM${commission}</span> (${paidCount} aktif / ${invited.length} jemputan)</p>
+                                <p class="text-sm font-black text-zinc-900">${aff.affiliate_name || 'Tanpa Nama'}</p>
+                                <p class="text-xs text-zinc-600 font-mono">📱 ${aff.affiliate_phone || '-'} • Kod: <span class="font-bold text-emerald-700">${aff.ref_code}</span></p>
                             </div>
-                            ${waDigits ? `<a href="https://wa.me/${waDigits}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-press shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-3 py-2 rounded-xl text-center">💬 WhatsApp</a>` : ''}
+                            <div class="text-right">
+                                <p class="text-[10px] font-bold uppercase text-zinc-500">Komisen Minggu Ini</p>
+                                <p class="text-xl font-black text-emerald-600">RM${commission}</p>
+                            </div>
                         </div>
-                        <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 space-y-1">
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Senarai Gmail yang Dijemput:</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm">💬 WhatsApp Penaja</a>` : ''}
+                        </div>
+                        <div class="space-y-1.5 pt-2 border-t border-zinc-100">
+                            <p class="text-[11px] font-bold text-zinc-700">Senarai Gmail Dijemput (${invited.length}):</p>
                             ${invitedHtml}
                         </div>
                     </div>
@@ -1403,45 +1438,31 @@
             }).join('');
         }
 
-        function renderAdminUsers(users) {
-            const listEl = document.getElementById('admin-users-list');
-            const approvedUsers = (users || []).filter(u => u.is_approved === true);
-            if (!approvedUsers.length) {
-                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Belum ada ahli yang disahkan.</p>`;
-                return;
-            }
-            listEl.innerHTML = approvedUsers.map(u => `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-zinc-200 rounded-xl p-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-500"></span>
-                        <span class="text-xs font-bold text-zinc-900 truncate">${u.email}</span>
-                    </div>
-                    <div class="flex gap-1.5 shrink-0">
-                        <button onclick="adminSetEmail('${u.email}', true)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 cursor-pointer">Accept</button>
-                        <button onclick="adminSetEmail('${u.email}', false)" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200 cursor-pointer">Sekat</button>
-                        <button onclick="adminDeleteSpecific('${u.email}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 cursor-pointer">Hapus</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterAdminUsers() {
-            const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
-            renderAdminUsers(allAdminUsers.filter(u => u.is_approved === true && (u.email || '').toLowerCase().includes(q)));
-        }
-
-        async function adminApproveEmail(status) {
+        async function adminApproveEmail(isApproved) {
             const email = document.getElementById('admin-target-email').value.trim().toLowerCase();
             if (!email) return showAdminMsg('Sila masukkan e-mel pembeli.', true);
-            await adminSetEmail(email, status);
+            await adminApproveSpecific(email, isApproved);
         }
 
-        async function adminSetEmail(email, status) {
+        async function adminApproveSpecific(email, isApproved) {
+            if (!supabaseClient) return;
             const { error } = await supabaseClient
                 .from('members')
-                .upsert({ email: email.toLowerCase(), is_approved: status }, { onConflict: 'email' });
+                .upsert({ email: email.toLowerCase(), is_approved: isApproved }, { onConflict: 'email' });
             if (error) return showAdminMsg(`Ralat: ${error.message}`, true);
-            showAdminMsg(`Berjaya ${status ? 'aktifkan' : 'sekat'} ${email}`);
+            showAdminMsg(isApproved ? `Berjaya sahkan akses untuk ${email}` : `Berjaya sekat akses untuk ${email}`);
+            loadAdminUsersList();
+        }
+
+        async function adminResetWeeklyAffiliates() {
+            if (!supabaseClient) return;
+            if (!confirm('Anda pasti mahu RESET semua senarai Gmail jemputan minggu ini? (Pastikan komisen hari Ahad sudah dibayar dahulu. Akaun ahli tidak akan dipadam.)')) return;
+            const { error } = await supabaseClient
+                .from('members')
+                .update({ referred_by: null })
+                .not('referred_by', 'is', null);
+            if (error) return showAdminMsg(`Gagal reset minggu: ${error.message}`, true);
+            showAdminMsg('Berjaya reset senarai Gmail jemputan untuk minggu baharu!');
             loadAdminUsersList();
         }
 
