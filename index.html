@@ -105,6 +105,7 @@
                 <a href="#kurikulum" class="hover:text-zinc-950 transition-colors duration-200">Koleksi Pek</a>
                 <a href="#faq" class="hover:text-zinc-950 transition-colors duration-200">FAQ</a>
                 <a href="#harga" class="hover:text-zinc-950 transition-colors duration-200">Harga</a>
+                <a href="#program-affiliate" class="hover:text-emerald-600 font-semibold text-emerald-700 transition-colors duration-200">Program Affiliate</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -309,6 +310,20 @@
                     Beli via WhatsApp Sekarang (RM39) →
                 </button>
             </div>
+
+            <!-- Info Program Affiliate RM5 (Halaman Preview) -->
+            <div id="program-affiliate" class="bento-card max-w-xl mx-auto bg-emerald-50/90 border-2 border-emerald-400 rounded-3xl p-6 text-center space-y-2.5 shadow-md scroll-mt-24">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+                    💰 Peluang Jana Pendapatan
+                </span>
+                <h3 class="text-xl font-black text-zinc-900">Ajak Kawan Dapat RM5 / Orang!</h3>
+                <p class="text-sm text-zinc-600 leading-relaxed">
+                    Selepas anda <b>join Bubu Kecoh</b> dan akaun disahkan, anda akan dapat <b>Kod Khas Affiliate</b>. Setiap kawan yang daftar &amp; bayar guna link anda, anda dapat komisen <b>RM5 terus ke WhatsApp</b>!
+                </p>
+                <button onclick="handleBuyClick()" class="btn-press inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-5 py-2.5 rounded-xl cursor-pointer shadow-sm mt-1">
+                    Join Bubu Kecoh Sekarang →
+                </button>
+            </div>
         </div>
     </section>
     </div>
@@ -392,6 +407,51 @@
                     </div>
                     <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
                 </div>
+
+                <!-- Bahagian Affiliate RM5 (Ajak Kawan) -->
+                <div id="affiliate-section" class="border-t-2 border-dashed border-zinc-200 pt-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">💰 Program Affiliate</span>
+                            <h3 class="text-lg font-bold text-zinc-900 mt-1.5">Ajak Kawan Dapat RM5 / Orang</h3>
+                            <p class="text-xs text-zinc-500">Setiap kawan yang daftar guna link khas anda &amp; sah pembayaran, anda dapat <b>RM5</b> terus ke WhatsApp anda.</p>
+                        </div>
+                    </div>
+
+                    <!-- Borang Aktifkan Affiliate (Jika belum aktif) -->
+                    <div id="affiliate-register-box" class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-bold text-emerald-900">Isi Nama &amp; No. WhatsApp untuk dapatkan Kod Khas anda (privasi terjaga):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="aff-name" placeholder="Nama Penuh / Panggilan" class="bg-white border border-emerald-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <input type="tel" id="aff-phone" placeholder="No. WhatsApp (cth: 0123456789)" class="bg-white border border-emerald-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        </div>
+                        <button type="button" id="btn-activate-aff" onclick="activateAffiliate()" class="btn-press w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-6 py-3 rounded-xl cursor-pointer shadow-sm">
+                            Aktifkan Kod Affiliate Saya →
+                        </button>
+                        <p id="aff-msg" class="hidden text-xs font-semibold"></p>
+                    </div>
+
+                    <!-- Kotak Link Khas Affiliate (Jika sudah aktif) -->
+                    <div id="affiliate-active-box" class="hidden bg-white border-2 border-emerald-400 rounded-2xl p-4 space-y-3 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] font-semibold text-zinc-500">Kod Khas Anda</p>
+                                <p id="aff-my-code" class="text-xl font-black text-emerald-600 font-mono tracking-wider">BK-0000</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] font-semibold text-zinc-500">Jumlah Komisen</p>
+                                <p id="aff-my-commission" class="text-xl font-black text-zinc-900">RM0</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="aff-my-link" readonly class="flex-1 bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs font-mono text-zinc-700">
+                            <button type="button" onclick="copyAffiliateLink()" class="btn-press bg-yellow-400 hover:bg-yellow-300 text-zinc-950 font-bold text-xs px-4 py-2 rounded-xl cursor-pointer">
+                                📋 Salin Link
+                            </button>
+                        </div>
+                        <p id="aff-copy-msg" class="hidden text-xs font-semibold text-emerald-600">✓ Link jemputan berjaya disalin!</p>
+                    </div>
+                </div>
             </div>
 
             <!-- PANEL ADMIN -->
@@ -465,6 +525,18 @@
                     <input type="text" id="admin-search-input" oninput="filterAdminUsers()" placeholder="🔍 Cari e-mel pembeli..." class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2 text-xs text-zinc-900 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                     <div id="admin-users-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
                 </div>
+
+                <!-- Dashboard Khas Affiliate (Hanya yang sudah aktifkan mode affiliate) -->
+                <div class="border-t-2 border-dashed border-emerald-300 pt-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest bg-emerald-600 text-white px-2.5 py-1 rounded-full">Dashboard Affiliate</span>
+                            <h4 class="text-lg font-bold text-zinc-900 mt-1">Senarai Penaja Aktif &amp; Komisen RM5</h4>
+                        </div>
+                        <span id="admin-aff-count" class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">0 Penaja</span>
+                    </div>
+                    <div id="admin-affiliates-list" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -509,6 +581,12 @@
 
     <!-- Butang Terapung: YouTube, TikTok & WhatsApp -->
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+        <!-- Group Info / Saluran WhatsApp Bubu Kecoh -->
+        <a href="https://whatsapp.com/channel/0029VbEFmvVKgsNlmlhJTv0Z" target="_blank" rel="noopener noreferrer" aria-label="Group Info Bubu Kecoh" title="Group Info Bubu Kecoh" class="w-12 h-12 rounded-full bg-teal-600 hover:bg-teal-500 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.4 4.5-1.18A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 7.93 7.93 0 0 1-4.1-1.13l-.3-.18-2.66.7.71-2.59-.2-.31A8 8 0 0 1 12 4zm-1 4v6h2V8h-2zm0 8v2h2v-2h-2z"/>
+            </svg>
+        </a>
         <!-- YouTube -->
         <a href="https://youtube.com/@bubukecoh?si=UasbaUV7-hPEf1Gx" target="_blank" rel="noopener noreferrer" aria-label="YouTube Bubu Kecoh" title="YouTube Bubu Kecoh" class="w-12 h-12 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -827,8 +905,122 @@
 
         function goToWhatsAppPayment() {
             const email = currentUser ? currentUser.email : '';
-            const text = encodeURIComponent(`Salam Admin Bubu Kecoh, saya nak beli Akses Penuh 30 Pek Animasi (RM39).\nE-mel akaun saya: ${email}`);
+            const savedRef = localStorage.getItem('bk_ref_code') || '';
+            const refLine = savedRef ? `\nKod Jemputan: ${savedRef}` : '';
+            const text = encodeURIComponent(`Salam Admin Bubu Kecoh, saya nak beli Akses Penuh 30 Pek Animasi (RM39).\nE-mel akaun saya: ${email}${refLine}`);
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+        }
+
+        // ============================================================
+        // 4B. Sistem Affiliate RM5 (Kod Khas BK-XXXX)
+        // ============================================================
+        function captureReferralFromUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const ref = (params.get('ref') || '').trim().toUpperCase();
+                if (ref && ref.startsWith('BK-')) {
+                    localStorage.setItem('bk_ref_code', ref);
+                }
+            } catch (err) {
+                console.warn('captureReferralFromUrl error:', err);
+            }
+        }
+
+        function generateRefCode() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `BK-${num}`;
+        }
+
+        async function loadMyAffiliateInfo() {
+            if (!currentUser || !supabaseClient) return;
+            const regBox = document.getElementById('affiliate-register-box');
+            const activeBox = document.getElementById('affiliate-active-box');
+            if (!regBox || !activeBox) return;
+
+            const { data } = await supabaseClient
+                .from('members')
+                .select('ref_code, affiliate_name, affiliate_phone')
+                .eq('email', currentUser.email.toLowerCase())
+                .maybeSingle();
+
+            if (data && data.ref_code) {
+                regBox.classList.add('hidden');
+                activeBox.classList.remove('hidden');
+                document.getElementById('aff-my-code').innerText = data.ref_code;
+                const cleanUrl = new URL(window.location.href);
+                cleanUrl.search = '';
+                cleanUrl.hash = '';
+                cleanUrl.searchParams.set('ref', data.ref_code);
+                document.getElementById('aff-my-link').value = cleanUrl.toString();
+
+                // Kira komisen daripada ahli yang guna kod ini & sudah approved
+                const { data: invited } = await supabaseClient
+                    .from('members')
+                    .select('email, is_approved')
+                    .eq('referred_by', data.ref_code);
+                const paidCount = (invited || []).filter(u => u.is_approved).length;
+                document.getElementById('aff-my-commission').innerText = `RM${paidCount * 5}`;
+            } else {
+                regBox.classList.remove('hidden');
+                activeBox.classList.add('hidden');
+            }
+        }
+
+        async function activateAffiliate() {
+            if (!currentUser || !supabaseClient) return;
+            const name = document.getElementById('aff-name').value.trim();
+            const phone = document.getElementById('aff-phone').value.trim();
+            const msg = document.getElementById('aff-msg');
+            const btn = document.getElementById('btn-activate-aff');
+
+            const showMsg = (text, isErr = false) => {
+                msg.innerText = text;
+                msg.className = `text-xs font-semibold ${isErr ? 'text-red-600' : 'text-emerald-600'}`;
+                msg.classList.remove('hidden');
+            };
+
+            if (!name) return showMsg('Sila masukkan Nama anda.', true);
+            if (!phone || phone.length < 9) return showMsg('Sila masukkan No. WhatsApp yang sah.', true);
+
+            btn.disabled = true;
+            btn.innerText = 'Mengaktifkan...';
+            try {
+                const refCode = generateRefCode();
+                const { error } = await supabaseClient
+                    .from('members')
+                    .upsert({
+                        email: currentUser.email.toLowerCase(),
+                        affiliate_name: name,
+                        affiliate_phone: phone,
+                        ref_code: refCode
+                    }, { onConflict: 'email' });
+                if (error) throw error;
+                await loadMyAffiliateInfo();
+            } catch (err) {
+                showMsg('Gagal aktifkan kod affiliate: ' + (err.message || 'Ralat.'), true);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Aktifkan Kod Affiliate Saya →';
+            }
+        }
+
+        function copyAffiliateLink() {
+            const input = document.getElementById('aff-my-link');
+            if (!input) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            const msg = document.getElementById('aff-copy-msg');
+            if (msg) {
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 2500);
+            }
+        }
+
+        function formatWaPhone(phone) {
+            let digits = String(phone || '').replace(/\D/g, '');
+            if (digits.startsWith('0')) digits = '60' + digits.slice(1);
+            return digits;
         }
 
         // ============================================================
@@ -1000,10 +1192,13 @@
                     userData = data.user;
                 }
 
-                // Auto masukkan Gmail pemohon ke jadual members (Admin Mode)
+                // Auto masukkan Gmail pemohon ke jadual members (Admin Mode) beserta kod jemputan jika ada
+                const savedRef = localStorage.getItem('bk_ref_code') || null;
+                const payload = { email, is_approved: false };
+                if (savedRef) payload.referred_by = savedRef;
                 await supabaseClient
                     .from('members')
-                    .upsert({ email, is_approved: false }, { onConflict: 'email' });
+                    .upsert(payload, { onConflict: 'email' });
 
                 currentUser = userData;
                 closeModal();
@@ -1081,11 +1276,14 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            const affSection = document.getElementById('affiliate-section');
             if (isAdmin) {
                 adminPanel.classList.remove('hidden');
+                if (affSection) affSection.classList.add('hidden');
                 loadAdminUsersList();
             } else {
                 adminPanel.classList.add('hidden');
+                if (affSection) affSection.classList.remove('hidden');
             }
 
             await checkAccessStatus();
@@ -1100,6 +1298,7 @@
                 unpaid.classList.add('hidden');
                 paid.classList.remove('hidden');
                 renderMemberPacks();
+                loadMyAffiliateInfo();
                 return;
             }
 
@@ -1113,6 +1312,7 @@
                 unpaid.classList.add('hidden');
                 paid.classList.remove('hidden');
                 renderMemberPacks();
+                loadMyAffiliateInfo();
             } else {
                 unpaid.classList.remove('hidden');
                 paid.classList.add('hidden');
@@ -1147,6 +1347,60 @@
             document.getElementById('admin-stat-active').innerText = allAdminUsers.filter(u => u.is_approved).length;
             document.getElementById('admin-stat-blocked').innerText = allAdminUsers.filter(u => !u.is_approved).length;
             renderAdminUsers(allAdminUsers);
+            renderAdminAffiliates(allAdminUsers);
+        }
+
+        function renderAdminAffiliates(users) {
+            const listEl = document.getElementById('admin-affiliates-list');
+            const countEl = document.getElementById('admin-aff-count');
+            if (!listEl) return;
+
+            // Hanya papar ahli yang SUDAH aktifkan mode affiliate (mempunyai ref_code)
+            const affiliates = users.filter(u => u.ref_code);
+            if (countEl) countEl.innerText = `${affiliates.length} Penaja`;
+
+            if (!affiliates.length) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4 bg-zinc-50 rounded-xl border border-zinc-200">Belum ada ahli yang mengaktifkan mode affiliate.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = affiliates.map(aff => {
+                const invited = users.filter(u => u.referred_by === aff.ref_code);
+                const paidCount = invited.filter(u => u.is_approved).length;
+                const commission = paidCount * 5;
+                const waDigits = formatWaPhone(aff.affiliate_phone);
+                const waMsg = encodeURIComponent(`Salam ${aff.affiliate_name || 'Partner'}, komisen affiliate Bubu Kecoh anda (${aff.ref_code}) berjumlah RM${commission} (${paidCount} jemputan berjaya).`);
+
+                const invitedHtml = invited.length
+                    ? invited.map(inv => `
+                        <div class="flex items-center justify-between text-[11px] py-1 border-b border-zinc-100 last:border-0">
+                            <span class="font-medium text-zinc-700 truncate">${inv.email}</span>
+                            <span class="shrink-0 font-bold ${inv.is_approved ? 'text-emerald-600' : 'text-amber-600'}">
+                                ${inv.is_approved ? '✓ Aktif (RM5)' : '⏳ Belum Bayar'}
+                            </span>
+                        </div>
+                    `).join('')
+                    : `<p class="text-[11px] text-zinc-400 italic">Belum ada Gmail yang dijemput.</p>`;
+
+                return `
+                    <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm font-black text-zinc-900">${aff.affiliate_name || 'Tiada Nama'}</span>
+                                    <span class="text-[10px] font-mono font-bold bg-zinc-900 text-yellow-400 px-2 py-0.5 rounded-full">${aff.ref_code}</span>
+                                </div>
+                                <p class="text-xs text-zinc-600 mt-0.5">📱 ${aff.affiliate_phone || '-'} • <span class="font-bold text-emerald-700">Komisen: RM${commission}</span> (${paidCount} aktif / ${invited.length} jemputan)</p>
+                            </div>
+                            ${waDigits ? `<a href="https://wa.me/${waDigits}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-press shrink-0 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-3 py-2 rounded-xl text-center">💬 WhatsApp</a>` : ''}
+                        </div>
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-2.5 space-y-1">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Senarai Gmail yang Dijemput:</p>
+                            ${invitedHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderAdminUsers(users) {
@@ -1305,6 +1559,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
+            captureReferralFromUrl();
             renderPreviewPacks();
             if (supabaseClient) {
                 // Kesan jika pengguna datang dari link Reset Password di Gmail
