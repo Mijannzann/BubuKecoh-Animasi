@@ -1405,14 +1405,15 @@
 
         function renderAdminUsers(users) {
             const listEl = document.getElementById('admin-users-list');
-            if (!users.length) {
-                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Belum ada rekod pembeli.</p>`;
+            const approvedUsers = (users || []).filter(u => u.is_approved === true);
+            if (!approvedUsers.length) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-500 text-center py-4">Belum ada ahli yang disahkan.</p>`;
                 return;
             }
-            listEl.innerHTML = users.map(u => `
+            listEl.innerHTML = approvedUsers.map(u => `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-zinc-200 rounded-xl p-3">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0 ${u.is_approved ? 'bg-emerald-500' : 'bg-red-500'}"></span>
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-500"></span>
                         <span class="text-xs font-bold text-zinc-900 truncate">${u.email}</span>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
@@ -1426,7 +1427,7 @@
 
         function filterAdminUsers() {
             const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
-            renderAdminUsers(allAdminUsers.filter(u => (u.email || '').toLowerCase().includes(q)));
+            renderAdminUsers(allAdminUsers.filter(u => u.is_approved === true && (u.email || '').toLowerCase().includes(q)));
         }
 
         async function adminApproveEmail(status) {
